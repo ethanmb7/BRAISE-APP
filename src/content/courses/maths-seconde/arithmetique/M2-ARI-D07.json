@@ -4,13 +4,18 @@
   "order": 7,
   "title": "Multiple ou pas : la question que pose la machine",
   "version": "1.0",
-  "targetDurationSec": [240, 420],
+  "targetDurationSec": [
+    240,
+    420
+  ],
   "difficulty": {
     "level": 2,
     "label": "Un test, pas une liste"
   },
   "objective": "Je sais décider si un entier est un multiple d'un autre, et lire l'algorithme qui le décide.",
-  "prerequisites": ["M2-ARI-D02"],
+  "prerequisites": [
+    "M2-ARI-D02"
+  ],
   "detailedObjectives": [
     "Reformuler « a est un multiple de b » en « le reste de a divisé par b vaut 0 ».",
     "Prouver qu'un nombre est un multiple en exhibant le facteur entier.",
@@ -97,7 +102,9 @@
         "min": 0,
         "max": 105,
         "step": 15,
-        "marks": [90],
+        "marks": [
+          90
+        ],
         "caption": "Les récompenses tombent de 15 en 15 : 90 est un arrêt",
         "ariaLabel": "Droite graduée de 15 en 15 jusqu'à 105, sur laquelle le niveau 90 est mis en évidence."
       },
@@ -826,5 +833,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-ARI-D07-REV"
+  "deckId": "M2-ARI-D07-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

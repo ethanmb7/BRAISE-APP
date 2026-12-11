@@ -1,0 +1,174 @@
+// Le fichier à trous des extraits officiels, et son import.
+//
+//   npm run extraits:creer -- M2-REE        écrit content-briefs/extraits/M2-REE.txt
+//   npm run extraits:importer -- M2-REE     le relit dans chapter.json
+//
+// Pourquoi ce détour. Un modèle de langage qui cite un programme scolaire le cite de mémoire : il
+// invente une tournure, ou donne la version de 2019 pour celle de 2026, et rien dans le résultat ne
+// le signale. Le seul texte qui fait foi est celui que quelqu'un a copié du PDF officiel. Ce script
+// fabrique l'endroit où le coller, et le range au bon endroit ensuite — il ne remplit jamais un
+// trou lui-même, et il n'écrase jamais un extrait déjà posé par un vide.
+//
+// Le format est fait pour être rempli à la main sans se tromper : tout ce qui commence par # est un
+// commentaire, « ## <identifiant> » ouvre une exigence, et tout ce qui suit jusqu'à la suivante est
+// le texte officiel.
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DOSSIER = join(ROOT, "content-briefs", "extraits");
+
+const args = process.argv.slice(2);
+const mode = args.find((a) => a === "--creer" || a === "--importer") ?? "--creer";
+const chapitreId = args.find((a) => !a.startsWith("--"));
+
+if (!chapitreId) {
+  console.error(
+    "Usage : npm run extraits:creer -- M2-REE   |   npm run extraits:importer -- M2-REE",
+  );
+  process.exit(1);
+}
+
+/** Retrouve le chapter.json d'un chapitre, par son id, sans le lister nulle part. */
+function trouverChapitre(id) {
+  const base = join(ROOT, "src", "content", "courses");
+  const pile = [base];
+  while (pile.length > 0) {
+    const dir = pile.pop();
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) pile.push(p);
+      else if (e.name === "chapter.json") {
+        const d = JSON.parse(readFileSync(p, "utf8"));
+        if (d.id === id) return { chemin: p, data: d };
+      }
+    }
+  }
+  return null;
+}
+
+const trouve = trouverChapitre(chapitreId);
+if (!trouve) {
+  console.error(`Chapitre "${chapitreId}" introuvable sous src/content/courses/.`);
+  process.exit(1);
+}
+const { chemin, data } = trouve;
+const fichier = join(DOSSIER, `${chapitreId}.txt`);
+
+// ------------------------------------------------------------------------------------------- créer
+if (mode === "--creer") {
+  const s = data.source ?? {};
+  const deja = existsSync(fichier) ? lire(fichier).extraits : {};
+  const lignes = [
+    `# Extraits officiels — ${data.title} (${data.id})`,
+    "#",
+    "# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin",
+    "# officiel. Ne reformule pas, ne résume pas, ne complète pas.",
+    "#",
+    "# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.",
+    "# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être",
+    "# validé tant qu'elle le reste.",
+    "#",
+    `# Source : ${s.bulletin ?? "?"} · NOR ${s.nor ?? "?"} · programme applicable ${s.applicationYear ?? "?"}`,
+    "",
+    `page: ${s.page ?? ""}`,
+    `archive: ${s.archive ?? "content-briefs/_sources/BO26-maths-seconde.pdf"}`,
+    "",
+  ];
+  for (const m of data.mappings ?? []) {
+    lignes.push(`## ${m.id}`);
+    lignes.push(`# relevé actuel (à remplacer) : ${m.requirement}`);
+    if (m.type === "transversal") lignes.push("# (exigence transversale)");
+    lignes.push("");
+    lignes.push(deja[m.id] ?? m.extrait ?? "");
+    lignes.push("");
+    lignes.push("");
+  }
+  mkdirSync(DOSSIER, { recursive: true });
+  // Trois sauts de ligne au plus : il faut une ligne vide bien visible où coller, sous chaque
+  // exigence, sans que le fichier se transforme en désert.
+  writeFileSync(fichier, lignes.join("\n").replace(/\n{4,}/g, "\n\n\n") + "\n", "utf8");
+
+  const vides = (data.mappings ?? []).filter((m) => !m.extrait).length;
+  console.log(`\nFichier à trous : content-briefs/extraits/${chapitreId}.txt`);
+  console.log(`${data.mappings?.length ?? 0} exigences, dont ${vides} sans extrait officiel.`);
+  console.log(`\nQuand c'est collé :  npm run extraits:importer -- ${chapitreId}\n`);
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------------------- importer
+function lire(f) {
+  const texte = readFileSync(f, "utf8");
+  const entete = {};
+  const extraits = {};
+  let courant = null;
+  let bloc = [];
+  const poser = () => {
+    if (courant) {
+      const v = bloc.join("\n").trim();
+      if (v) extraits[courant] = v;
+    }
+    bloc = [];
+  };
+  for (const ligne of texte.split("\n")) {
+    const titre = /^##\s+(\S+)\s*$/.exec(ligne);
+    if (titre) {
+      poser();
+      courant = titre[1];
+      continue;
+    }
+    if (ligne.startsWith("#")) continue;
+    if (courant === null) {
+      const kv = /^(page|archive):\s*(.*)$/.exec(ligne);
+      if (kv) entete[kv[1]] = kv[2].trim();
+      continue;
+    }
+    bloc.push(ligne);
+  }
+  poser();
+  return { entete, extraits };
+}
+
+if (!existsSync(fichier)) {
+  console.error(
+    `Pas de fichier à importer. Lance d'abord : npm run extraits:creer -- ${chapitreId}`,
+  );
+  process.exit(1);
+}
+
+const { entete, extraits } = lire(fichier);
+const connus = new Set((data.mappings ?? []).map((m) => m.id));
+const inconnus = Object.keys(extraits).filter((id) => !connus.has(id));
+if (inconnus.length > 0) {
+  console.error(`Identifiants inconnus dans le fichier : ${inconnus.join(", ")}`);
+  process.exit(1);
+}
+
+let posés = 0;
+let inchangés = 0;
+for (const m of data.mappings ?? []) {
+  const v = extraits[m.id];
+  if (!v) continue;
+  if (m.extrait === v) inchangés++;
+  else {
+    m.extrait = v;
+    posés++;
+  }
+}
+data.source ??= {};
+if (entete.page) data.source.page = entete.page;
+if (entete.archive) data.source.archive = entete.archive;
+
+writeFileSync(chemin, JSON.stringify(data, null, 2) + "\n", "utf8");
+
+const restants = (data.mappings ?? []).filter((m) => !m.extrait);
+console.log(`\n${posés} extrait(s) posé(s), ${inchangés} inchangé(s).`);
+if (restants.length > 0) {
+  console.log(`\nIl manque encore ${restants.length} extrait(s) :`);
+  for (const m of restants) console.log(`  ${m.id} — ${m.requirement.slice(0, 70)}`);
+  console.log("\nLeurs Déclics ne pourront pas passer à « valide ».");
+} else {
+  console.log("\nToutes les exigences du chapitre ont leur texte officiel.");
+}
+console.log("");

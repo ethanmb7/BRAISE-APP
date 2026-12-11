@@ -4,7 +4,10 @@
   "order": 1,
   "title": "Tous les nombres ne vivent pas dans la même boîte",
   "version": "1.0",
-  "targetDurationSec": [150, 210],
+  "targetDurationSec": [
+    150,
+    210
+  ],
   "difficulty": {
     "level": 1,
     "label": "introduction"
@@ -549,5 +552,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-ARI-D01-REV"
+  "deckId": "M2-ARI-D01-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

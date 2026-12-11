@@ -24,7 +24,7 @@ const BARE_FEEDBACK =
 const FORBIDDEN_WORDS = /échec/i;
 
 // Le surlignage sert à dire « c'est ça qu'il faut attraper ». Au-delà de deux par carte il ne dit
-// plus rien : mesuré sur M2-REE-D02, dont la fiche en portait neuf et où plus rien ne ressortait.
+// plus rien : mesuré sur une fiche qui en portait neuf, où plus rien ne ressortait.
 // Une fiche de fin a droit à un de plus : elle résume la règle ET le piège de contrôle.
 const MAX_HIGHLIGHTS = 2;
 const MAX_HIGHLIGHTS_SUMMARY = 3;
@@ -106,6 +106,46 @@ export function validateChapter(
   return errors;
 }
 
+const ETATS = new Set(["non_relu", "en_relecture", "valide"]);
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** La barrière de relecture. Tout ce qu'une machine peut faire ici, c'est refuser un « validé » que
+ *  personne n'a signé : elle ne saura jamais si les maths sont justes. */
+function checkStatut(d: DeclicDef, chapter: ChapterDef, err: (where: string, msg: string) => void) {
+  const st = d.statut;
+  if (!st) {
+    err(d.id, "pas de statut de relecture (etat, valide_par, date_validation)");
+    return;
+  }
+  if (!ETATS.has(st.etat)) {
+    err(d.id, `statut.etat "${st.etat}" inconnu : non_relu, en_relecture ou valide`);
+  }
+  if (st.etat === "valide") {
+    if (!st.valide_par?.trim())
+      err(d.id, "statut : « valide » sans valide_par — un humain signe, pas un script");
+    if (!st.date_validation || !ISO_DAY.test(st.date_validation))
+      err(d.id, "statut : « valide » sans date_validation au format AAAA-MM-JJ");
+  } else if (st.valide_par?.trim() || st.date_validation) {
+    err(d.id, `statut : signé mais laissé en « ${st.etat} » — mettre etat à « valide »`);
+  }
+
+  // On ne valide pas un Déclic dont on n'a pas sous les yeux le texte officiel de ce qu'il couvre.
+  // Le relevé `requirement` ne compte pas : il a été écrit par un auteur, pas copié du Bulletin.
+  if (st.etat === "valide") {
+    const sansTexte = d.coverage
+      .map((c) => chapter.mappings.find((m) => m.id === c.mappingId))
+      .filter((m): m is NonNullable<typeof m> => !!m && !m.extrait?.trim())
+      .map((m) => m.id);
+    if (sansTexte.length > 0) {
+      err(
+        d.id,
+        `validé, mais sans texte officiel pour ${sansTexte.join(", ")} — ` +
+          `npm run extraits:creer -- ${chapter.id}`,
+      );
+    }
+  }
+}
+
 function validateDeclic(
   d: DeclicDef,
   chapter: ChapterDef,
@@ -116,6 +156,7 @@ function validateDeclic(
 ) {
   const at = (cardId?: string) => (cardId ? `${d.id} › ${cardId}` : d.id);
   if (d.chapterId !== chapter.id) err(d.id, `chapterId "${d.chapterId}" ≠ "${chapter.id}"`);
+  checkStatut(d, chapter, err);
   if (!d.version.trim()) err(d.id, "version manquante");
   if (!(d.targetDurationSec[0] > 0 && d.targetDurationSec[0] <= d.targetDurationSec[1])) {
     err(d.id, "durée cible incohérente");

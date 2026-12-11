@@ -20,7 +20,7 @@ import { reportCard } from "@/lib/reports";
 import { MASTERED_AT_REPETITIONS, reviewReward, type RewardKind } from "@/lib/progress";
 import { FLASHCARDS, SUBJECTS, SUBJECT_SHORT_NAMES } from "@/data";
 import type { Flashcard, Confidence, CardReview } from "@/types";
-import { COURSE_REGISTRY } from "@/lib/course/registry";
+import { visibleRegistry } from "@/lib/course/registry";
 import { focusSubjectId } from "@/lib/world/soon";
 import { courseProgressStore } from "@/lib/course/progressStore";
 import { useCourseProgress } from "@/lib/course/useCourseProgress";
@@ -59,10 +59,9 @@ const SESSION_SIZE = 15;
 
 // Réviser meets the Déclics: a handful of cards from the course decks, where the student had trouble,
 // are slipped among the older deck (see lib/revision/courseCards.ts). The look is unchanged.
-const COURSE_SOURCE: CourseSource = {
-  chapters: COURSE_REGISTRY.chapters,
-  declics: COURSE_REGISTRY.declics,
-  decks: COURSE_REGISTRY.decks,
+const courseSource = (): CourseSource => {
+  const { chapters, declics, decks } = visibleRegistry();
+  return { chapters, declics, decks };
 };
 
 // The joker (×2) has to be earned, not free: available on every card at no cost it strictly
@@ -119,7 +118,7 @@ export function RevisionsView() {
         .map((id) => {
           const old = byId.get(id);
           if (old) return old;
-          const fromCourse = findCourseCard(id, COURSE_SOURCE);
+          const fromCourse = findCourseCard(id, courseSource());
           return fromCourse ? courseCardToFlashcard(fromCourse) : undefined;
         })
         .filter((c): c is Flashcard => !!c);
@@ -127,11 +126,11 @@ export function RevisionsView() {
     }
     // The island card asked for one chapter: its own cards, tried before any lesson.
     if (theme) {
-      const chapterCards = themeDeck(theme.chapterId, COURSE_SOURCE);
+      const chapterCards = themeDeck(theme.chapterId, courseSource());
       if (chapterCards.length > 0) return chapterCards;
     }
     // A few cards from the Déclics where the student had trouble, if there are any.
-    const fromCourse = pickCourseCards(COURSE_SOURCE, courseProgressStore.get(), Date.now()).map(
+    const fromCourse = pickCourseCards(courseSource(), courseProgressStore.get(), Date.now()).map(
       courseCardToFlashcard,
     );
     const dueIds = new Set(getDueCards());
@@ -170,7 +169,7 @@ export function RevisionsView() {
   const { addXp, setTab } = useApp();
   const onReview = (card: Flashcard, confidence: Confidence) => {
     if (!card.course) return reviewCard(card.id, confidence);
-    const found = findCourseCard(card.id, COURSE_SOURCE);
+    const found = findCourseCard(card.id, courseSource());
     if (!found) return;
     const { reward } = recordCourseReview(
       found.def,

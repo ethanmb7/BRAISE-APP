@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { buildRegistry } from "../src/lib/course/buildRegistry.ts";
 import { coverageReport } from "../src/lib/course/validate.ts";
+import { toneWarnings } from "../src/lib/course/tone.ts";
 
 const ROOT = join(import.meta.dirname, "..", "src", "content", "courses");
 
@@ -18,6 +19,7 @@ function jsonFiles(dir: string): string[] {
 
 const files: Record<string, unknown> = {};
 let broken = 0;
+let tone = 0;
 for (const path of jsonFiles(ROOT)) {
   const name = path.slice(ROOT.length + 1);
   try {
@@ -41,8 +43,24 @@ for (const chapter of registry.chapters) {
   );
   for (const d of declics) {
     const deck = registry.decks.get(d.deckId)!;
+    const etat = d.statut?.etat === "valide" ? `relu par ${d.statut.valide_par}` : "BROUILLON";
     console.log(
-      `    ${d.id} v${d.version} — ${d.cards.length} cartes, deck ${deck.id} (${deck.cards.length} cartes)`,
+      `    ${d.id} v${d.version} — ${d.cards.length} cartes, deck ${deck.id} (${deck.cards.length} cartes) · ${etat}`,
+    );
+  }
+  // Le ton, en avertissement : il ne refuse rien, il dit où regarder.
+  for (const d of declics) {
+    for (const w of toneWarnings(d)) {
+      tone++;
+      console.log(`    ~ ${w.where} — ${w.message}${w.extrait ? ` : "${w.extrait}"` : ""}`);
+    }
+  }
+  // Le décompte des textes officiels : ce qui bloque la validation, visible sans le chercher.
+  const sansTexte = chapter.mappings.filter((m) => !m.extrait?.trim());
+  if (sansTexte.length > 0) {
+    console.log(
+      `    ⚠ ${sansTexte.length}/${chapter.mappings.length} exigences sans texte officiel — ` +
+        `npm run extraits:creer -- ${chapter.id}`,
     );
   }
   for (const row of coverageReport(chapter, declics)) {
@@ -50,6 +68,13 @@ for (const chapter of registry.chapters) {
       row.coveredBy.map((c) => `${c.declicId}: ${c.coverage}`).join(", ") || "pas encore couvert";
     console.log(`    ${row.mappingId} — ${by}`);
   }
+}
+
+if (tone > 0) {
+  console.log(
+    `\n~ ${tone} avertissement${tone > 1 ? "s" : ""} de ton. Ils ne bloquent rien : c'est une` +
+      ` relecture humaine qui décide.`,
+  );
 }
 
 if (broken > 0) {

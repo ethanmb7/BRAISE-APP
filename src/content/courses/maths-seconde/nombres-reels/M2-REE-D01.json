@@ -5,13 +5,18 @@
   "notion": "La droite des réels",
   "title": "La droite où tout tient",
   "version": "1.0",
-  "targetDurationSec": [240, 420],
+  "targetDurationSec": [
+    240,
+    420
+  ],
   "difficulty": {
     "level": 1,
     "label": "On remplit les trous"
   },
   "objective": "Je sais lire et placer un nombre sur une droite graduée, et dire s'il est dans ℕ, dans ℤ ou seulement dans ℝ.",
-  "prerequisites": ["M2-ARI-D01"],
+  "prerequisites": [
+    "M2-ARI-D01"
+  ],
   "detailedObjectives": [
     "Savoir qu'entre deux décimaux voisins il y a toujours d'autres nombres.",
     "Lire l'abscisse d'un point quand le pas de la graduation n'est pas 1.",
@@ -226,7 +231,9 @@
         "min": 0,
         "max": 1,
         "step": 0.2,
-        "marks": [0.6],
+        "marks": [
+          0.6
+        ],
         "caption": "pas = 1 ÷ 5 = 0,2 ; 3 pas = 0,6",
         "ariaLabel": "Droite graduée de 0 à 1 par pas de 0,2 ; la graduation 0,6 est mise en évidence."
       },
@@ -297,7 +304,9 @@
         "min": 0,
         "max": 2,
         "step": 0.25,
-        "marks": [1.25],
+        "marks": [
+          1.25
+        ],
         "caption": "pas = 2 ÷ 8 = 0,25 ; 5 pas = 1,25",
         "ariaLabel": "Droite graduée de 0 à 2 par pas de 0,25 ; la graduation 1,25 est mise en évidence."
       },
@@ -887,5 +896,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-REE-D01-REV"
+  "deckId": "M2-REE-D01-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

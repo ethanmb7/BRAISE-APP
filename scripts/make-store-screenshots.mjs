@@ -99,7 +99,8 @@ async function launch() {
     }
     await sleep(250);
   }
-  if (!wsUrl) throw new Error(`Chrome n'a pas démarré (${CHROME}). CHROME=/chemin pour en viser un autre.`);
+  if (!wsUrl)
+    throw new Error(`Chrome n'a pas démarré (${CHROME}). CHROME=/chemin pour en viser un autre.`);
 
   const ws = new WebSocket(wsUrl);
   await new Promise((r) => (ws.onopen = r));
@@ -119,7 +120,11 @@ async function launch() {
       ws.send(JSON.stringify({ id: n, method, params }));
     });
   const ev = async (expression) => {
-    const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+    const r = await send("Runtime.evaluate", {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
     if (r.result?.exceptionDetails) {
       throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
     }
@@ -159,7 +164,10 @@ async function launch() {
       await sleep(4500);
     },
     async shot(name) {
-      const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      const r = await send("Page.captureScreenshot", {
+        format: "png",
+        captureBeyondViewport: false,
+      });
       writeFileSync(join(OUT, `${name}.png`), Buffer.from(r.result.data, "base64"));
       console.log("  ", `${OUT}/${name}.png`);
     },

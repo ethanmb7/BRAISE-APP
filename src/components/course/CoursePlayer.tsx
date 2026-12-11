@@ -25,6 +25,7 @@ import {
   type Run,
 } from "@/lib/course/engine";
 import { courseProgressStore } from "@/lib/course/progressStore";
+import { DraftBanner } from "@/components/course/DraftBanner";
 import {
   beginFollowUp,
   beginRetry,
@@ -248,6 +249,7 @@ export function CoursePlayer({
 
   return (
     <div className={`declic-stage declic-stage--${stageKind}`}>
+      <DraftBanner declic={def} />
       <div className="declic-hud">
         <div className="declic-hud-copy">
           <span className="declic-hud-brand">

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { FLASHCARDS } from "@/data";
 import { useApp } from "@/store";
-import { COURSE_REGISTRY } from "@/lib/course/registry";
+import { visibleRegistry } from "@/lib/course/registry";
 import { useCourseProgress } from "@/lib/course/useCourseProgress";
 import { buildPlannerInput } from "./input";
 import { getDelivery } from "./delivery";
@@ -9,10 +9,10 @@ import { planNotifications } from "./model";
 import { notifStore, recordOpen, savePlan } from "./store";
 import { useNotifState } from "./useNotifState";
 
-const SOURCE = {
-  chapters: COURSE_REGISTRY.chapters,
-  declics: COURSE_REGISTRY.declics,
-  decks: COURSE_REGISTRY.decks,
+/** Jamais de rappel pour un Déclic que personne n'a relu. */
+const source = () => {
+  const { chapters, declics, decks } = visibleRegistry();
+  return { chapters, declics, decks };
 };
 
 /** Keeps Braise's reminders in step with the student: notes that the app was opened, and, whenever their
@@ -44,7 +44,7 @@ export function useNotificationSync(): void {
           flashcards: FLASHCARDS,
           cardReviews: state.cardReviews,
           course,
-          source: SOURCE,
+          source: source(),
         }),
       );
       const delivery = getDelivery();

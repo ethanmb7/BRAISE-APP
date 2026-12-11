@@ -311,6 +311,11 @@ pas mesurer du tout.
   ligne qu'on puisse citer sur ce point.
 - **Rien sur les troubles dys ou TDAH en rappel actif**, déjà noté en octobre 2026 ; rien trouvé
   depuis.
+- **Aucun chiffre de ce document ne va dans l'application ni dans une présentation** tant que
+  l'article complet n'a pas été lu. Décision du 11 décembre 2026. Les quatre références à vérifier
+  en premier sont celles qui portent une décision, la plus importante étant Rohrer, Dedrick,
+  Hartwig & Cheung (2020), *A randomized controlled trial of interleaved mathematics practice*,
+  *Journal of Educational Psychology* 112(1), 40–52 — d'où vient le d = 0,83.
 - **Les chiffres du §1 viennent de résumés et d'abrégés** pour la plupart. Les quatre qui portent une
   décision de ce document (l'entremêlement 0,83 ; l'exemple résolu 0,48 ; le modérateur négatif des
   invites d'auto-explication ; le rappel non concluant en maths) doivent être lus dans l'article

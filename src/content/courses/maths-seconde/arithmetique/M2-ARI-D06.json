@@ -4,13 +4,18 @@
   "order": 6,
   "title": "Même fraction, autres nombres",
   "version": "1.0",
-  "targetDurationSec": [240, 420],
+  "targetDurationSec": [
+    240,
+    420
+  ],
   "difficulty": {
     "level": 2,
     "label": "Deux écritures pour la même part"
   },
   "objective": "Je sais simplifier une fraction en divisant ses deux termes par un même diviseur commun, et dire pourquoi la valeur ne change pas.",
-  "prerequisites": ["M2-ARI-D02"],
+  "prerequisites": [
+    "M2-ARI-D02"
+  ],
   "detailedObjectives": [
     "Reconnaître que deux écritures différentes peuvent désigner la même part.",
     "Diviser les deux termes par un même diviseur commun non nul.",
@@ -767,5 +772,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-ARI-D06-REV"
+  "deckId": "M2-ARI-D06-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

@@ -5,6 +5,7 @@ import { sfx } from "@/lib/sound";
 import { GlossarySheet } from "@/components/GlossarySheet";
 import { TopBar } from "@/components/TopBar";
 import { DemoSettings } from "@/components/DemoSettings";
+import { DraftSettings } from "@/components/DraftSettings";
 import { ResetSettings } from "@/components/ResetSettings";
 import { NotificationSettings } from "@/components/notifications/NotificationSettings";
 import { BackupSettings } from "@/components/BackupSettings";
@@ -81,6 +82,7 @@ export function SettingsView() {
 
         <ResetSettings />
 
+        <DraftSettings />
         <DemoSettings />
 
         <p

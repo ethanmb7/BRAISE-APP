@@ -34,6 +34,10 @@ export type CurriculumSource = {
   applicationYear: string;
   bulletin: string;
   nor: string;
+  /** Où le chapitre se lit dans le PDF officiel ("p. 3-4"). */
+  page?: string;
+  /** Le PDF archivé dans le dépôt, qui fait foi. */
+  archive?: string;
   /** Path through the programme, outermost first. */
   path: string[];
 };
@@ -41,7 +45,14 @@ export type CurriculumSource = {
 /** One requirement of the official programme, with the internal id that traces it. */
 export type CurriculumMapping = {
   id: string;
+  /** Un relevé lisible, écrit par l'auteur. Pratique pour s'y retrouver, **ce n'est pas la source** :
+   *  rien ne garantit qu'il colle au texte officiel. C'est `extrait` qui fait foi. */
   requirement: string;
+  /** Le texte officiel, copié mot pour mot depuis le PDF du Bulletin officiel par un humain.
+   *  Rempli par `npm run extraits:creer` puis `extraits:importer`, jamais par un modèle — un modèle
+   *  cite le programme de mémoire et se trompe de version. Un Déclic ne peut pas être validé tant
+   *  que les exigences qu'il couvre n'ont pas le leur. */
+  extrait?: string;
   /** "direct": the chapter's own content. "transversal": a skill used across chapters. */
   type: "direct" | "transversal";
 };
@@ -307,6 +318,20 @@ export type MasteryDef = {
   requiredCardRatio: number;
 };
 
+/** Où en est la relecture humaine d'un Déclic. Passer le validateur veut dire « la structure tient »,
+ *  pas « quelqu'un dont c'est le métier l'a lu » : ce sont deux choses, et seule la seconde autorise
+ *  un élève à le voir. Aucun script ne met jamais `etat` à "valide" — le validateur refuse un
+ *  "valide" sans nom ni date écrits à la main. */
+export type ReviewStatus = {
+  etat: "non_relu" | "en_relecture" | "valide";
+  /** Qui a relu, écrit à la main. */
+  valide_par: string | null;
+  /** Le jour de la relecture, AAAA-MM-JJ. */
+  date_validation: string | null;
+  /** Ce dont l'auteur n'est pas sûr et qu'un humain doit trancher. */
+  a_verifier?: string[];
+};
+
 export type DeclicDef = {
   id: string;
   chapterId: string;
@@ -325,6 +350,10 @@ export type DeclicDef = {
   assessment: AssessmentDef;
   mastery: MasteryDef;
   deckId: string;
+  /** Un nom court de la notion, deux ou trois mots, tel qu'il peut servir de réponse à choisir
+   *  (« Les intervalles »). Le titre ne convient pas : c'est une accroche, pas une étiquette. */
+  notion?: string;
+  statut: ReviewStatus;
 };
 
 // ---------------------------------------------------------------------------------------------

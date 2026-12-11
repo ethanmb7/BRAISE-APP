@@ -1,0 +1,70 @@
+# Extraits officiels — Arithmétique (M2-ARI)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde.pdf
+
+## BO26-M2-ARI-CONT-01
+# relevé actuel (à remplacer) : Notations ℕ et ℤ
+
+
+## BO26-M2-VEL-APP-01
+# relevé actuel (à remplacer) : notions d’élément d’un ensemble et d’appartenance ; utilisation du symbole ∈
+# (exigence transversale)
+
+
+## BO26-M2-VEL-INC-01
+# relevé actuel (à remplacer) : notions de sous-ensemble et d’inclusion ; utilisation du symbole ⊂
+# (exigence transversale)
+
+
+## BO26-M2-VEL-NUMSET-01
+# relevé actuel (à remplacer) : utiliser la notation des ensembles de nombres
+# (exigence transversale)
+
+
+## BO26-M2-ARI-CONT-02
+# relevé actuel (à remplacer) : Définir un multiple par une égalité avec un facteur entier : a est multiple de b s’il existe un entier k tel que a = kb
+
+
+## BO26-M2-ARI-CONT-03
+# relevé actuel (à remplacer) : Définir un diviseur : b est un diviseur de a lorsque a est un multiple de b
+
+
+## BO26-M2-ARI-CAP-01
+# relevé actuel (à remplacer) : Modéliser et résoudre un problème mobilisant les notions de multiple et de diviseur
+
+
+## BO26-M2-ARI-CONT-04
+# relevé actuel (à remplacer) : Définir un entier pair
+
+
+## BO26-M2-ARI-CONT-05
+# relevé actuel (à remplacer) : Définir un entier impair
+
+
+## BO26-M2-ARI-CAP-02
+# relevé actuel (à remplacer) : Modéliser et résoudre un problème de parité
+
+
+## BO26-M2-ARI-ALG-01
+# relevé actuel (à remplacer) : Déterminer si un entier naturel a est multiple d’un entier naturel b
+
+
+## BO26-M2-ARI-ALG-02
+# relevé actuel (à remplacer) : Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b
+
+
+## BO26-M2-ARI-CAP-03
+# relevé actuel (à remplacer) : Présenter les fractions sous forme irréductible
+
+
+

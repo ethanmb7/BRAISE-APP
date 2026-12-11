@@ -1,0 +1,80 @@
+# Extraits officiels — Nombres réels (M2-REE)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde.pdf
+
+## BO26-M2-REE-CONT-01
+# relevé actuel (à remplacer) : Ensemble ℝ des nombres réels, droite numérique.
+
+
+## BO26-M2-REE-CONT-02
+# relevé actuel (à remplacer) : Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ]–∞, a], [a, b].
+
+
+## BO26-M2-REE-CONT-03
+# relevé actuel (à remplacer) : Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels.
+
+
+## BO26-M2-REE-CONT-04
+# relevé actuel (à remplacer) : Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r].
+
+
+## BO26-M2-REE-CONT-05
+# relevé actuel (à remplacer) : Ensemble 𝔻 des nombres décimaux. Encadrement décimal d'un nombre réel à 10⁻ⁿ près.
+
+
+## BO26-M2-REE-CONT-06
+# relevé actuel (à remplacer) : Ensemble ℚ des nombres rationnels. Nombres irrationnels ; exemples fournis par la géométrie, par exemple √2 et π.
+
+
+## BO26-M2-REE-CAP-01
+# relevé actuel (à remplacer) : Lire l'abscisse d'un nombre réel sur une droite graduée et placer un nombre réel d'abscisse donnée.
+
+
+## BO26-M2-REE-CAP-02
+# relevé actuel (à remplacer) : Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné.
+
+
+## BO26-M2-REE-CAP-03
+# relevé actuel (à remplacer) : Donner un encadrement, d'amplitude donnée, d'un nombre réel par des décimaux.
+
+
+## BO26-M2-REE-CAP-04
+# relevé actuel (à remplacer) : Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée.
+
+
+## BO26-M2-REE-DEM-01
+# relevé actuel (à remplacer) : Le nombre rationnel 1/3 n'est pas décimal.
+
+
+## BO26-M2-REE-DEM-02
+# relevé actuel (à remplacer) : Le nombre réel √2 est irrationnel.
+
+
+## BO26-M2-REE-ALG-01
+# relevé actuel (à remplacer) : Déterminer par balayage un encadrement de √2 d'amplitude inférieure ou égale à 10⁻ⁿ.
+
+
+## BO26-M2-REE-APF-01
+# relevé actuel (à remplacer) : Développement décimal illimité d'un nombre réel.
+
+
+## BO26-M2-REE-APF-02
+# relevé actuel (à remplacer) : Observation, sur des exemples, de la périodicité du développement décimal de nombres rationnels.
+
+
+## BO26-M2-VEL-CONT-01
+# relevé actuel (à remplacer) : Appartenance à un ensemble, notation ∈. Inclusion d'ensembles, notation ⊂.
+# (exigence transversale)
+
+
+

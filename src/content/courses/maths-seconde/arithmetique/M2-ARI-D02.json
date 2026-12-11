@@ -4,13 +4,18 @@
   "order": 2,
   "title": "Ça tombe pile",
   "version": "0.1",
-  "targetDurationSec": [420, 600],
+  "targetDurationSec": [
+    420,
+    600
+  ],
   "difficulty": {
     "level": 1,
     "label": "introduction"
   },
   "objective": "Je sais dire si un nombre est un multiple d’un autre et lister tous les diviseurs d’un nombre sans en oublier.",
-  "prerequisites": ["savoir multiplier et diviser"],
+  "prerequisites": [
+    "savoir multiplier et diviser"
+  ],
   "detailedObjectives": [
     "reconnaître un multiple et un diviseur à partir d’une égalité a = k × b",
     "ne pas retourner multiple et diviseur",
@@ -228,7 +233,15 @@
         "kind": "number-line",
         "min": -12,
         "max": 12,
-        "marks": [-12, -8, -4, 0, 4, 8, 12],
+        "marks": [
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12
+        ],
         "jumps": true,
         "caption": "Les multiples de 4, de 4 en 4",
         "ariaLabel": "Droite graduée de −12 à 12 sur laquelle les multiples de 4 sont mis en relief : −12, −8, −4, 0, 4, 8 et 12."
@@ -780,5 +793,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-ARI-D02-REV"
+  "deckId": "M2-ARI-D02-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

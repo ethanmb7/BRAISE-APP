@@ -70,7 +70,7 @@ function build(): { chapter: ChapterDef; declic: DeclicDef; deck: ReviewDeckDef 
       nor: "n",
       path: ["x"],
     },
-    mappings: [{ id: "BO-Z-1", requirement: "r", type: "direct" }],
+    mappings: [{ id: "BO-Z-1", requirement: "r", extrait: "texte officiel", type: "direct" }],
     misconceptions: [{ id: "m_z", label: "z" }],
     declicIds: [ID],
   };
@@ -122,6 +122,7 @@ function build(): { chapter: ChapterDef; declic: DeclicDef; deck: ReviewDeckDef 
   const declic: DeclicDef = {
     id: ID,
     chapterId: "Z9-TEST",
+    statut: { etat: "valide", valide_par: "test", date_validation: "2026-12-11" },
     order: 1,
     title: "t",
     version: "1.0",

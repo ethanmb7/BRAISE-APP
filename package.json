@@ -8,6 +8,8 @@
     "check:conflicts": "node scripts/check-conflict-markers.mjs",
     "declic:check": "node scripts/check-declic-content.ts",
     "course:check": "node scripts/check-course-content.ts",
+    "extraits:creer": "node scripts/extraits.mjs --creer",
+    "extraits:importer": "node scripts/extraits.mjs --importer",
     "declic:play": "node scripts/play-declic.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "prebuild": "npm run check:conflicts && npm run declic:check && npm run course:check",

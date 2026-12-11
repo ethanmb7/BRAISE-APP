@@ -327,12 +327,22 @@ try {
     });
     localStorage.setItem("sapie_progress", JSON.stringify(s));
     localStorage.setItem("sapie_seen_rank", "bronze");
+    // Les Déclics non relus par un humain ne sont pas servis à un élève (lib/course/drafts.ts).
+    // L'outil de mesure, lui, est fait pour les brouillons : c'est avant la relecture qu'il sert.
+    localStorage.setItem("sapie_show_drafts", "1");
   })()`);
   await send("Page.reload");
   await waitFor(
     `document.querySelectorAll(".course-item").length > 0`,
     "la liste des Déclics du chapitre",
   );
+  // Le bandeau « BROUILLON » n'existe qu'en développement : le laisser décalerait tout d'une ligne
+  // et on mesurerait un écran que personne ne verra jamais.
+  await ev(`(() => {
+    const st = document.createElement("style");
+    st.textContent = ".declic-draft { display: none !important; }";
+    document.head.appendChild(st);
+  })()`);
 
   const num = String(declic.order).padStart(2, "0");
   const opened = await ev(`(() => {

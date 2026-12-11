@@ -5,13 +5,18 @@
   "notion": "Les intervalles",
   "title": "Dire « entre », proprement",
   "version": "1.0",
-  "targetDurationSec": [240, 420],
+  "targetDurationSec": [
+    240,
+    420
+  ],
   "difficulty": {
     "level": 2,
     "label": "Un crochet qui change tout"
   },
   "objective": "Je sais écrire un intervalle avec les bons crochets, et dire si un nombre lui appartient.",
-  "prerequisites": ["M2-REE-D01"],
+  "prerequisites": [
+    "M2-REE-D01"
+  ],
   "detailedObjectives": [
     "Traduire « au moins », « strictement plus que », « jusqu'à » par le bon crochet.",
     "Lire un intervalle et dire si une borne en fait partie.",
@@ -830,5 +835,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-REE-D02-REV"
+  "deckId": "M2-REE-D02-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }

@@ -850,13 +850,17 @@ describe("the engine is generic", () => {
         nor: "n",
         path: ["x"],
       },
-      mappings: [{ id: "BO-X-1", requirement: "r", type: "direct" }],
+      mappings: [
+        // `extrait` est le texte officiel : sans lui, aucun Déclic ne peut être validé.
+        { id: "BO-X-1", requirement: "r", extrait: "texte officiel", type: "direct" },
+      ],
       misconceptions: [{ id: "m_x", label: "x" }],
       declicIds: ["X1-TEST-D07"],
     };
     const declic: DeclicDef = {
       id: "X1-TEST-D07",
       chapterId: "X1-TEST",
+      statut: { etat: "valide", valide_par: "test", date_validation: "2026-12-11" },
       order: 7,
       title: "t",
       version: "2.3",

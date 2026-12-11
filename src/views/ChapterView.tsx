@@ -12,6 +12,7 @@ import { displayStatus } from "@/lib/course/engine";
 import { courseSlides } from "@/lib/course/slides";
 import { daysUntil, dueCards, soonestDue } from "@/lib/course/review";
 import { declicsOfChapter, getDeck } from "@/lib/course/registry";
+import { DraftBanner } from "@/components/course/DraftBanner";
 import { coverageReport } from "@/lib/course/validate";
 import { useCourseProgress } from "@/lib/course/useCourseProgress";
 import type { ChapterDef } from "@/lib/course/types";
@@ -150,6 +151,7 @@ export function ChapterView({ chapter }: { chapter: ChapterDef }) {
                   <h2>
                     <MathText text={def.title} />
                   </h2>
+                  <DraftBanner declic={def} />
                   <p className="course-item-meta">
                     ~{minutes} min · <MathText text={def.objective} />
                   </p>

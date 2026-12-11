@@ -4,13 +4,18 @@
   "order": 5,
   "title": "Le maximum sans dépasser",
   "version": "1.0",
-  "targetDurationSec": [240, 420],
+  "targetDurationSec": [
+    240,
+    420
+  ],
   "difficulty": {
     "level": 2,
     "label": "Une limite à ne pas franchir"
   },
   "objective": "Je sais trouver le plus grand multiple d'un nombre qui tient sous une limite, et le prouver.",
-  "prerequisites": ["M2-ARI-D02"],
+  "prerequisites": [
+    "M2-ARI-D02"
+  ],
   "detailedObjectives": [
     "Traduire une limite (budget, hauteur, stock) par « a × q doit tenir sous b ».",
     "Utiliser le quotient entier d'une division pour trouver le maximum.",
@@ -87,7 +92,10 @@
         "min": 0,
         "max": 56,
         "step": 7,
-        "marks": [49, 56],
+        "marks": [
+          49,
+          56
+        ],
         "bound": 50,
         "jumps": true,
         "caption": "49 = 7 × 7 passe ; le multiple suivant, 56, dépasse 50",
@@ -249,7 +257,10 @@
         "min": 0,
         "max": 108,
         "step": 12,
-        "marks": [96, 108],
+        "marks": [
+          96,
+          108
+        ],
         "bound": 100,
         "jumps": true,
         "caption": "96 = 12 × 8 passe ; 108 = 12 × 9 dépasse 100",
@@ -798,5 +809,10 @@
     "requiredDeferredSuccesses": 2,
     "requiredCardRatio": 0.8
   },
-  "deckId": "M2-ARI-D05-REV"
+  "deckId": "M2-ARI-D05-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
 }
