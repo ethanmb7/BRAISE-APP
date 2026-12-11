@@ -757,9 +757,9 @@
       "type": "declic-summary",
       "objective": "garder le test, l'écriture qui le prouve et le sens du mot multiple",
       "text": {
-        "text": "🔥 À garder\na est un multiple de b quand le reste de a divisé par b vaut ==0==. Autrement dit : il existe un entier k tel que a = ==k × b==.\nL'algorithme tient en un test : r ← reste de a par b, puis ==si r = 0 alors « multiple », sinon « pas multiple »==.\n⚠️ Piège contrôle : le multiple est le grand, le diviseur est le petit. Et ==0 est un multiple de tous les entiers==.",
+        "text": "🔥 À garder\na est un multiple de b quand le reste de a divisé par b vaut ==0==. Autrement dit : il existe un entier k tel que a = ==k × b==.\nL'algorithme tient en un test : r ← reste de a par b, puis si r = 0 alors « multiple », sinon « pas multiple ».\n⚠️ Piège contrôle : le multiple est le grand, le diviseur est le petit. Et ==0 est un multiple de tous les entiers==.",
         "variants": {
-          "savage": "🔥 Ce qu'on garde\na multiple de b ⟺ reste de a par b égal à ==0== ⟺ un entier k avec a = ==k × b==.\nL'algorithme : r ← reste de a par b, puis ==si r = 0 alors « multiple », sinon « pas multiple »==.\n⚠️ Piège contrôle : le multiple est le grand. Et ==0 est multiple de tout le monde==."
+          "savage": "🔥 Ce qu'on garde\na multiple de b ⟺ reste de a par b égal à ==0== ⟺ un entier k avec a = ==k × b==.\nL'algorithme : r ← reste de a par b, puis si r = 0 alors « multiple », sinon « pas multiple ».\n⚠️ Piège contrôle : le multiple est le grand. Et ==0 est multiple de tout le monde==."
         }
       },
       "actions": [

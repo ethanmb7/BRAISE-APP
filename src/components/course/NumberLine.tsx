@@ -46,6 +46,12 @@ export function NumberLine({ visual }: { visual: NumberLineVisual }) {
       ? markSet.has(v) || v === 0 || i === 0 || i === count || pointSet.has(v)
       : i % every === 0 || pointSet.has(v) || v === 0;
 
+  // The interval band: a `null` end runs off the track, so the chevron already there reads as
+  // "and it keeps going". A finite end gets a disc, filled when the end is included.
+  const span2 = visual.interval;
+  const spanFrom = span2 ? (span2.from === null ? trackX : x(span2.from)) : 0;
+  const spanTo = span2 ? (span2.to === null ? trackX + trackW : x(span2.to)) : 0;
+
   const zeroX = x(Math.min(Math.max(0, visual.min), visual.max));
   const hasNegatives = visual.min < 0;
   const hasPositives = visual.max > 0;
@@ -111,6 +117,15 @@ export function NumberLine({ visual }: { visual: NumberLineVisual }) {
               x={zeroX}
               y={axisY - TRACK_H / 2}
               width={trackX + trackW - zeroX}
+              height={TRACK_H}
+            />
+          )}
+          {span2 && (
+            <rect
+              className="course-line-span"
+              x={Math.min(spanFrom, spanTo)}
+              y={axisY - TRACK_H / 2}
+              width={Math.abs(spanTo - spanFrom)}
               height={TRACK_H}
             />
           )}
@@ -217,6 +232,24 @@ export function NumberLine({ visual }: { visual: NumberLineVisual }) {
               </g>
             );
           })}
+
+        {span2 &&
+          (
+            [
+              [span2.from, span2.fromClosed ?? true, spanFrom],
+              [span2.to, span2.toClosed ?? true, spanTo],
+            ] as const
+          )
+            .filter(([v]) => v !== null)
+            .map(([v, closed, cx], i) => (
+              <circle
+                key={`end-${i}`}
+                className={closed ? "course-line-end" : "course-line-end course-line-end--open"}
+                cx={cx}
+                cy={axisY}
+                r={8}
+              />
+            ))}
 
         {visual.bound !== undefined && (
           <g>

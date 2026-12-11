@@ -1,0 +1,150 @@
+{
+  "id": "M2-REE",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Nombres réels",
+  "hook": "Entre 1,41 et 1,42, il y a combien de nombres ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "path": [
+      "Programme de mathématiques",
+      "Nombres et calculs, algèbre",
+      "Nombres réels",
+      "Contenus",
+      "Ensemble ℝ des nombres réels, droite numérique"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-REE-CONT-01",
+      "requirement": "Ensemble ℝ des nombres réels, droite numérique.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CONT-02",
+      "requirement": "Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ]–∞, a], [a, b].",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CONT-03",
+      "requirement": "Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CONT-04",
+      "requirement": "Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r].",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CONT-05",
+      "requirement": "Ensemble 𝔻 des nombres décimaux. Encadrement décimal d'un nombre réel à 10⁻ⁿ près.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CONT-06",
+      "requirement": "Ensemble ℚ des nombres rationnels. Nombres irrationnels ; exemples fournis par la géométrie, par exemple √2 et π.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CAP-01",
+      "requirement": "Lire l'abscisse d'un nombre réel sur une droite graduée et placer un nombre réel d'abscisse donnée.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CAP-02",
+      "requirement": "Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CAP-03",
+      "requirement": "Donner un encadrement, d'amplitude donnée, d'un nombre réel par des décimaux.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-CAP-04",
+      "requirement": "Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-DEM-01",
+      "requirement": "Le nombre rationnel 1/3 n'est pas décimal.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-DEM-02",
+      "requirement": "Le nombre réel √2 est irrationnel.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-ALG-01",
+      "requirement": "Déterminer par balayage un encadrement de √2 d'amplitude inférieure ou égale à 10⁻ⁿ.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-APF-01",
+      "requirement": "Développement décimal illimité d'un nombre réel.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-REE-APF-02",
+      "requirement": "Observation, sur des exemples, de la périodicité du développement décimal de nombres rationnels.",
+      "type": "direct"
+    },
+    {
+      "id": "BO26-M2-VEL-CONT-01",
+      "requirement": "Appartenance à un ensemble, notation ∈. Inclusion d'ensembles, notation ⊂.",
+      "type": "transversal"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "reals_are_only_decimals",
+      "label": "deux décimaux voisins se suivent, il n'y a rien entre eux"
+    },
+    {
+      "id": "finitely_many_between",
+      "label": "entre deux décimaux il n'y a qu'un nombre fini de nombres"
+    },
+    {
+      "id": "all_sets_are_dense",
+      "label": "ℤ aussi est plein : il y a des nombres entre 1 et 2 dans ℤ"
+    },
+    {
+      "id": "reads_tick_number_as_abscissa",
+      "label": "l'abscisse est le numéro de la graduation, pas sa valeur"
+    },
+    {
+      "id": "step_assumed_unit_fraction",
+      "label": "le pas d'une graduation vaut forcément 1/nombre de parts"
+    },
+    {
+      "id": "larger_digits_means_larger_negative",
+      "label": "−2,5 est plus grand que −2 parce que 2,5 > 2"
+    },
+    {
+      "id": "positive_means_natural",
+      "label": "un nombre positif appartient forcément à ℕ"
+    },
+    {
+      "id": "open_bound_includes_value",
+      "label": "une borne ouverte contient quand même sa valeur"
+    },
+    {
+      "id": "bracket_direction_confused",
+      "label": "le sens des crochets est inversé sur une des deux bornes"
+    },
+    {
+      "id": "infinity_is_a_number",
+      "label": "l'infini est un nombre qu'on peut inclure, [a ; +∞]"
+    },
+    {
+      "id": "interval_written_backwards",
+      "label": "l'intervalle est écrit de la plus grande borne à la plus petite"
+    }
+  ],
+  "declicIds": ["M2-REE-D01", "M2-REE-D02"]
+}

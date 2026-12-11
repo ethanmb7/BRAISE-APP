@@ -59,10 +59,15 @@ describe("buildLibrary", () => {
     const lib = buildLibrary("maths", fresh())!;
     expect(lib.themes.map((t) => t.official)).toEqual([true, false]);
     expect(lib.themes[0].label).toBe("Nombres et calculs, algèbre");
-    expect(lib.themes[0].entries.map((e) => e.key)).toEqual(["course:M2-ARI"]);
+    // Chaque chapitre officiel écrit s'ajoute ici tout seul : on vérifie que ce sont bien tous des
+    // chapitres de cours et qu'Arithmétique ouvre la marche, pas la liste exacte — sinon ce test
+    // casse à chaque chapitre livré sans rien apprendre.
+    const official = lib.themes[0].entries.map((e) => e.key);
+    expect(official[0]).toBe("course:M2-ARI");
+    expect(official.every((k) => k.startsWith("course:"))).toBe(true);
     expect(lib.themes[1].id).toBe(LEGACY_THEME_ID);
     expect(lib.themes[1].entries.map((e) => e.chapterId)).toEqual(["m1", "m2", "m3", "m4", "m5"]);
-    expect(lib.counts).toMatchObject({ total: 6, started: 0, mastered: 0 });
+    expect(lib.counts).toMatchObject({ total: official.length + 5, started: 0, mastered: 0 });
   });
 
   it("shows only the older chapters for a subject with no official course yet", () => {

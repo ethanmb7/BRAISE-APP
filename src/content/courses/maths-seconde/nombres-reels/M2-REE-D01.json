@@ -1,0 +1,891 @@
+{
+  "id": "M2-REE-D01",
+  "chapterId": "M2-REE",
+  "order": 1,
+  "notion": "La droite des réels",
+  "title": "La droite où tout tient",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 1,
+    "label": "On remplit les trous"
+  },
+  "objective": "Je sais lire et placer un nombre sur une droite graduée, et dire s'il est dans ℕ, dans ℤ ou seulement dans ℝ.",
+  "prerequisites": ["M2-ARI-D01"],
+  "detailedObjectives": [
+    "Savoir qu'entre deux décimaux voisins il y a toujours d'autres nombres.",
+    "Lire l'abscisse d'un point quand le pas de la graduation n'est pas 1.",
+    "Distinguer le numéro d'une graduation de sa valeur.",
+    "Ranger deux nombres négatifs sur la droite.",
+    "Dire si un nombre appartient à ℕ, à ℤ ou seulement à ℝ."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-01",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CAP-01",
+      "coverage": "introduced_and_practised"
+    },
+    {
+      "mappingId": "BO26-M2-VEL-CONT-01",
+      "coverage": "introduced"
+    }
+  ],
+  "misconceptionIds": [
+    "reals_are_only_decimals",
+    "finitely_many_between",
+    "all_sets_are_dense",
+    "reads_tick_number_as_abscissa",
+    "step_assumed_unit_fraction",
+    "larger_digits_means_larger_negative",
+    "positive_means_natural"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D01-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par la densité, sans l'avoir nommée",
+      "text": {
+        "text": "Entre 1,41 et 1,42, il y a un nombre ?",
+        "variants": {
+          "savage": "1,41 et 1,42. Il y a quelque chose entre les deux ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non, ils se suivent.",
+          "feedback": {
+            "text": "1,415 est plus grand que 1,41 et plus petit que 1,42 : il est bien entre les deux. Deux décimaux ne se suivent jamais, il y a toujours de la place.",
+            "variants": {
+              "savage": "1,415. Plus grand que 1,41, plus petit que 1,42. Il y a du monde entre les deux."
+            }
+          },
+          "misconceptionId": "reals_are_only_decimals"
+        },
+        {
+          "id": "B",
+          "label": "Oui, un seul : 1,415.",
+          "feedback": {
+            "text": "1,415 en est un, mais pas le seul : 1,4151 marche aussi, et 1,41501, et 1,415001. On peut toujours rajouter un chiffre.",
+            "variants": {
+              "savage": "1,415, oui. Et 1,4151. Et 1,41501. Tu veux que je continue longtemps ?"
+            }
+          },
+          "misconceptionId": "finitely_many_between"
+        },
+        {
+          "id": "C",
+          "label": "Oui, et autant qu'on veut.",
+          "correct": true,
+          "feedback": {
+            "text": "1,415 ; 1,4151 ; 1,41501… à chaque fois qu'on rajoute un chiffre, on en fabrique un nouveau. Il n'y a jamais de trou entre deux nombres.",
+            "variants": {
+              "savage": "1,415 ; 1,4151 ; 1,41501… un chiffre de plus, un nombre de plus. Sans fin."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D01-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "dérouler la fabrication d'un nombre entre deux autres",
+      "text": {
+        "text": "Comment on en fabrique un, étape par étape.\nIl faut un nombre entre 1,41 et 1,42.\nJ'écris 1,41 et je rajoute un chiffre : 1,415.\n1,41 < 1,415 < 1,42 ✅\nJ'en veux un autre : 1,4151. Encore : 1,41501.\nRien ne m'arrête : il y a toujours une place pour un chiffre de plus.\nC'est pour ça que la droite des nombres n'a ==aucun trou==. Cette droite-là, c'est ==ℝ==.",
+        "variants": {
+          "savage": "La recette, étape par étape.\nIl faut un nombre entre 1,41 et 1,42.\nJe pars de 1,41, je colle un chiffre : 1,415.\n1,41 < 1,415 < 1,42 ✅\nUn autre ? 1,4151. Un autre ? 1,41501.\nIl y a toujours la place pour un chiffre de plus.\nD'où : la droite n'a ==aucun trou==. Cette droite, c'est ==ℝ==."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D01-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster avec ℤ, qui saute",
+      "text": {
+        "text": "Et dans ℤ, les entiers relatifs : entre 1 et 2, il y a quoi ?",
+        "variants": {
+          "savage": "Même question dans ℤ. Entre 1 et 2, il y a quoi ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Rien du tout.",
+          "correct": true,
+          "feedback": {
+            "text": "ℤ ne contient que des entiers : après 1 vient 2, sans rien au milieu. 1,5 existe, mais il n'est pas dans ℤ.",
+            "variants": {
+              "savage": "ℤ saute. Après 1, c'est 2. 1,5 existe bien, mais pas dans ℤ."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Une infinité, comme tout à l'heure.",
+          "feedback": {
+            "text": "C'était vrai dans ℝ, pas dans ℤ. ℤ ne garde que les entiers : 1 puis 2, avec un saut entre les deux. Les deux droites ne se ressemblent pas.",
+            "variants": {
+              "savage": "Vrai dans ℝ, faux dans ℤ. ℤ ne garde que les entiers : 1, puis 2, et un trou au milieu."
+            }
+          },
+          "misconceptionId": "all_sets_are_dense"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D01-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser les trois ensembles emboîtés",
+      "text": {
+        "text": "Trois droites, l'une dans l'autre.\nℕ : 0, 1, 2, 3… des sauts de 1, et jamais de négatif.\nℤ : les mêmes sauts, mais dans les deux sens — …, −2, −1, 0, 1, 2, …\nℝ : tout le reste en plus — 1,415, −0,5, √2, π.\nDonc ==tout entier est un réel==, et l'inverse est faux : 1,5 est réel, il n'est pas entier.",
+        "variants": {
+          "savage": "Trois droites emboîtées.\nℕ : 0, 1, 2, 3… des sauts de 1, zéro négatif.\nℤ : mêmes sauts, les deux sens.\nℝ : plus tout le reste — 1,415, −0,5, √2, π.\n==Tout entier est un réel.== L'inverse, non : 1,5 est réel et pas entier."
+        }
+      },
+      "visual": {
+        "kind": "nested-boxes",
+        "boxes": [
+          {
+            "label": "ℝ",
+            "children": [
+              {
+                "label": "ℤ",
+                "children": [
+                  {
+                    "label": "ℕ"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "caption": "ℕ ⊂ ℤ ⊂ ℝ",
+        "ariaLabel": "Trois boîtes emboîtées : ℕ est à l'intérieur de ℤ, qui est à l'intérieur de ℝ."
+      }
+    },
+    {
+      "id": "M2-REE-D01-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "séparer le numéro d'une graduation de sa valeur",
+      "text": {
+        "text": "Une droite va de 0 à 1, coupée en 5 parts égales. Un point est sur la 3ᵉ graduation. Son abscisse ?",
+        "variants": {
+          "savage": "Droite de 0 à 1, coupée en 5. Le point est sur la 3ᵉ graduation. Son abscisse ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "3",
+          "feedback": {
+            "text": "Deux façons de lire, une seule qui marche :\n— compter les graduations → la 3ᵉ → 3\n— compter les pas → 3 pas de 0,2 → 3 × 0,2 = ==0,6==\nCe qui les sépare : une graduation n'a pas de valeur, c'est le ==pas== qui en a une. Ici le pas vaut 0,2, pas 1. Et 3 serait de toute façon hors de la droite, qui s'arrête à 1.",
+            "variants": {
+              "savage": "Les deux lectures, côte à côte :\n— les graduations → 3ᵉ → 3\n— les pas → 3 × 0,2 = ==0,6==\nLa différence : une graduation ne vaut rien, c'est le ==pas== qui vaut. Ici 0,2. Et 3, sur une droite qui finit à 1, ça n'existe pas."
+            }
+          },
+          "misconceptionId": "reads_tick_number_as_abscissa"
+        },
+        {
+          "id": "B",
+          "label": "0,6",
+          "correct": true,
+          "feedback": {
+            "text": "Le pas vaut 1 ÷ 5 = 0,2, et trois pas font 3 × 0,2 = 0,6. On compte des pas, pas des graduations.",
+            "variants": {
+              "savage": "Pas = 1 ÷ 5 = 0,2. Trois pas = 0,6. On compte les pas, pas les traits."
+            }
+          }
+        },
+        {
+          "id": "C",
+          "label": "0,3",
+          "feedback": {
+            "text": "0,3 supposerait un pas de 0,1, donc 10 parts. Il n'y en a que 5 : le pas vaut 1 ÷ 5 = 0,2, et la 3ᵉ graduation tombe sur 0,6.",
+            "variants": {
+              "savage": "0,3, ce serait 10 parts. Il y en a 5. Pas = 0,2, et la 3ᵉ graduation tombe sur 0,6."
+            }
+          },
+          "misconceptionId": "step_assumed_unit_fraction"
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 1,
+        "step": 0.2,
+        "marks": [0.6],
+        "caption": "pas = 1 ÷ 5 = 0,2 ; 3 pas = 0,6",
+        "ariaLabel": "Droite graduée de 0 à 1 par pas de 0,2 ; la graduation 0,6 est mise en évidence."
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D01-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer l'abscisse et l'écriture d'appartenance",
+      "text": {
+        "text": "Le mot : le nombre qui repère un point sur la droite s'appelle son ==abscisse==. On écrit A(0,6) : le point A a pour abscisse 0,6.\nL'écriture attendue en contrôle : 0,6 ==∈== ℝ se lit « 0,6 appartient à ℝ », et ℕ ⊂ ℤ se lit « ℕ est inclus dans ℤ ».\nLe bord à ne pas oublier : 0 est un entier naturel, et un réel peut être négatif — −2,5 se place à gauche de 0.",
+        "variants": {
+          "savage": "Le mot : ==abscisse==, le nombre qui repère un point. A(0,6) : A a pour abscisse 0,6.\nL'écriture qui rapporte des points : 0,6 ==∈== ℝ, « appartient à ». ℕ ⊂ ℤ, « est inclus dans ».\nLe bord : 0 est dans ℕ, et −2,5 est un réel, posé à gauche de 0."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D01-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "lire une abscisse seule, même décor",
+      "text": {
+        "text": "Autre droite : de 0 à 2, coupée en 8 parts égales. Un point est sur la 5ᵉ graduation. Son abscisse ?",
+        "variants": {
+          "savage": "Droite de 0 à 2, coupée en 8. Point sur la 5ᵉ graduation. Abscisse ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "1,25",
+          "correct": true,
+          "feedback": {
+            "text": "Le pas vaut 2 ÷ 8 = 0,25, et cinq pas font 5 × 0,25 = 1,25. La longueur de la droite compte autant que le nombre de parts.",
+            "variants": {
+              "savage": "Pas = 2 ÷ 8 = 0,25. Cinq pas = 1,25. La longueur compte autant que le découpage."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "0,625",
+          "feedback": {
+            "text": "0,625 = 5 ÷ 8 : c'est la réponse si la droite allait de 0 à 1. Elle va jusqu'à 2, donc le pas vaut 2 ÷ 8 = 0,25 et la réponse est 1,25.",
+            "variants": {
+              "savage": "5 ÷ 8 = 0,625 : juste si la droite finissait à 1. Elle finit à 2. Pas = 0,25, réponse 1,25."
+            }
+          },
+          "misconceptionId": "step_assumed_unit_fraction"
+        },
+        {
+          "id": "C",
+          "label": "5",
+          "feedback": {
+            "text": "5 est le numéro de la graduation, pas sa valeur. Sa valeur est 5 × 0,25 = 1,25 — et la droite s'arrête à 2, donc 5 n'y est même pas.",
+            "variants": {
+              "savage": "5, c'est le numéro du trait. Sa valeur, c'est 5 × 0,25 = 1,25. Et la droite s'arrête à 2."
+            }
+          },
+          "misconceptionId": "reads_tick_number_as_abscissa"
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 2,
+        "step": 0.25,
+        "marks": [1.25],
+        "caption": "pas = 2 ÷ 8 = 0,25 ; 5 pas = 1,25",
+        "ariaLabel": "Droite graduée de 0 à 2 par pas de 0,25 ; la graduation 1,25 est mise en évidence."
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D01-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "ranger deux négatifs, autre forme du même geste",
+      "text": {
+        "text": "Lequel de ces trois est le plus à gauche sur la droite : −1,5 ; −2 ; −2,5 ?",
+        "variants": {
+          "savage": "Le plus à gauche : −1,5 ; −2 ; −2,5 ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "−2,5",
+          "correct": true,
+          "feedback": {
+            "text": "−2,5 est à 2,5 de 0, c'est le plus loin vers la gauche. Chez les négatifs, plus le nombre paraît « gros », plus il est petit.",
+            "variants": {
+              "savage": "−2,5 est à 2,5 de 0 : le plus loin à gauche. Chez les négatifs, plus gros veut dire plus petit."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "−1,5",
+          "feedback": {
+            "text": "−1,5 n'est qu'à 1,5 de 0 : c'est le plus proche, donc le plus à droite des trois. Le plus à gauche est −2,5.",
+            "variants": {
+              "savage": "−1,5 est à 1,5 de 0 : le plus proche, donc le plus à droite. Le plus à gauche, c'est −2,5."
+            }
+          },
+          "misconceptionId": "larger_digits_means_larger_negative"
+        },
+        {
+          "id": "C",
+          "label": "−2",
+          "feedback": {
+            "text": "−2 est entre les deux autres : −2,5 est encore plus à gauche, puisqu'il est plus loin de 0.",
+            "variants": {
+              "savage": "−2 est au milieu. −2,5 est plus loin de 0, donc plus à gauche."
+            }
+          },
+          "misconceptionId": "larger_digits_means_larger_negative"
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": -3,
+        "max": 0,
+        "step": 0.5,
+        "points": [
+          {
+            "value": -2.5,
+            "label": "le plus à gauche"
+          },
+          {
+            "value": -2
+          },
+          {
+            "value": -1.5
+          }
+        ],
+        "caption": "−2,5 < −2 < −1,5",
+        "ariaLabel": "Droite graduée de −3 à 0 : trois points placés en −2,5, −2 et −1,5 ; le plus à gauche est −2,5."
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D01-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer l'ordre des négatifs à une profondeur",
+      "text": {
+        "text": "Deux plongeurs. L'un est à −12,5 m, l'autre à −12 m. Lequel est le plus profond ?",
+        "variants": {
+          "savage": "Deux plongeurs : −12,5 m et −12 m. Qui est le plus profond ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Celui à −12,5 m.",
+          "correct": true,
+          "feedback": {
+            "text": "−12,5 est à 12,5 m sous la surface, contre 12 m pour l'autre : un demi-mètre plus bas. Plus profond, c'est plus loin de 0 vers le bas.",
+            "variants": {
+              "savage": "12,5 m sous l'eau contre 12 : un demi-mètre de plus. Plus profond = plus loin de 0."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Celui à −12 m.",
+          "feedback": {
+            "text": "−12 est au-dessus de −12,5 : il lui reste un demi-mètre à descendre. C'est le piège de tout à l'heure, en mètres.",
+            "variants": {
+              "savage": "−12 est au-dessus. Il lui reste 50 cm à faire. Même piège qu'il y a deux cartes."
+            }
+          },
+          "misconceptionId": "larger_digits_means_larger_negative"
+        },
+        {
+          "id": "C",
+          "label": "Les deux pareil : 12 et 12,5, c'est la même profondeur à 0,5 près.",
+          "feedback": {
+            "text": "Un demi-mètre d'écart reste un écart : −12,5 est strictement plus bas que −12. Deux nombres différents occupent deux places différentes sur la droite.",
+            "variants": {
+              "savage": "0,5 m, c'est un écart quand même. Deux nombres différents, deux places différentes."
+            }
+          },
+          "misconceptionId": "finitely_many_between"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Deux villes. Il fait −3 °C dans l'une, −3,5 °C dans l'autre. Où fait-il le plus froid ?",
+            "variants": {
+              "savage": "−3 °C ici, −3,5 °C là. Où est-ce qu'on gèle le plus ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "Là où il fait −3,5 °C.",
+              "correct": true,
+              "feedback": {
+                "text": "−3,5 est plus bas que −3 sur la droite : un demi-degré de moins. Plus froid, c'est plus à gauche de 0.",
+                "variants": {
+                  "savage": "−3,5 est plus bas que −3. Un demi-degré de moins. Plus froid = plus à gauche."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Là où il fait −3 °C.",
+              "feedback": {
+                "text": "−3 est au-dessus de −3,5 : il y fait un demi-degré de plus. Chez les négatifs, le nombre qui paraît plus gros est le plus petit.",
+                "variants": {
+                  "savage": "−3 est au-dessus : un demi-degré de plus. Plus gros chiffre, plus petit nombre."
+                }
+              },
+              "misconceptionId": "larger_digits_means_larger_negative"
+            },
+            {
+              "id": "C",
+              "label": "Pareil, un demi-degré ne compte pas.",
+              "feedback": {
+                "text": "Un demi-degré est un écart, même s'il est petit : −3,5 est strictement plus froid que −3.",
+                "variants": {
+                  "savage": "Petit écart, écart quand même. −3,5 < −3."
+                }
+              },
+              "misconceptionId": "finitely_many_between"
+            }
+          ]
+        },
+        {
+          "id": "v3",
+          "text": {
+            "text": "Deux comptes dans le rouge : −45 € et −45,20 €. Lequel doit le plus ?",
+            "variants": {
+              "savage": "Deux comptes dans le rouge : −45 € et −45,20 €. Qui doit le plus ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "Celui à −45,20 €.",
+              "correct": true,
+              "feedback": {
+                "text": "−45,20 est plus à gauche que −45 : 20 centimes de dette en plus. Devoir plus, c'est être plus loin de 0 du côté négatif.",
+                "variants": {
+                  "savage": "−45,20 est plus à gauche : 20 centimes de dette en plus. Loin de 0 côté négatif = devoir plus."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Celui à −45 €.",
+              "feedback": {
+                "text": "−45 est au-dessus de −45,20 : il doit 20 centimes de moins. Le signe change le sens de la comparaison.",
+                "variants": {
+                  "savage": "−45 doit 20 centimes de moins. Le signe retourne la comparaison."
+                }
+              },
+              "misconceptionId": "larger_digits_means_larger_negative"
+            },
+            {
+              "id": "C",
+              "label": "Pareil, 20 centimes ne changent rien.",
+              "feedback": {
+                "text": "20 centimes restent un écart : −45,20 est strictement plus bas que −45 sur la droite.",
+                "variants": {
+                  "savage": "20 centimes, c'est un écart. −45,20 < −45."
+                }
+              },
+              "misconceptionId": "finitely_many_between"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D01-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : lire une abscisse, situer dans les ensembles, ranger des négatifs",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D01-C10-V01-E01",
+          "question": {
+            "text": "Droite de 0 à 3, coupée en 6 parts égales. Un point est sur la 4ᵉ graduation. Son abscisse ?",
+            "variants": {
+              "savage": "0 à 3, coupée en 6. Point sur la 4ᵉ graduation. Abscisse ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "2",
+              "correct": true,
+              "feedback": {
+                "text": "Le pas vaut 3 ÷ 6 = 0,5, et quatre pas font 4 × 0,5 = 2.",
+                "variants": {
+                  "savage": "Pas = 0,5. Quatre pas = 2."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "4",
+              "feedback": {
+                "text": "4 est le numéro de la graduation. Sa valeur est 4 × 0,5 = 2, et la droite s'arrête à 3.",
+                "variants": {
+                  "savage": "4, c'est le numéro du trait. Sa valeur : 2."
+                }
+              },
+              "misconceptionId": "reads_tick_number_as_abscissa"
+            },
+            {
+              "id": "C",
+              "label": "0,66",
+              "feedback": {
+                "text": "0,66 ≈ 4 ÷ 6 : ce serait juste si la droite allait de 0 à 1. Elle va jusqu'à 3, donc le pas vaut 0,5 et la réponse est 2.",
+                "variants": {
+                  "savage": "4 ÷ 6 : juste pour une droite qui finit à 1. Ici elle finit à 3."
+                }
+              },
+              "misconceptionId": "step_assumed_unit_fraction"
+            }
+          ],
+          "conceptId": "reads_abscissa",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C05",
+            "toCardId": "M2-REE-D01-C06"
+          }
+        },
+        {
+          "id": "M2-REE-D01-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Lequel de ces nombres est dans ℤ mais pas dans ℕ ?",
+            "variants": {
+              "savage": "Dans ℤ, mais pas dans ℕ. Lequel ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "−4",
+              "correct": true,
+              "feedback": {
+                "text": "−4 est un entier, donc dans ℤ ; mais ℕ n'a pas de négatifs, donc il n'y est pas. C'est exactement ce que ℤ ajoute à ℕ.",
+                "variants": {
+                  "savage": "−4 : entier, donc dans ℤ. Négatif, donc pas dans ℕ. C'est tout ce que ℤ ajoute."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "7",
+              "feedback": {
+                "text": "7 est dans ℤ, mais il est aussi dans ℕ : c'est un entier positif. On cherchait un nombre que ℕ refuse.",
+                "variants": {
+                  "savage": "7 est dans les deux. On cherchait ce que ℕ refuse."
+                }
+              },
+              "misconceptionId": "positive_means_natural"
+            },
+            {
+              "id": "C",
+              "label": "2,5",
+              "feedback": {
+                "text": "2,5 n'est dans aucun des deux : ce n'est pas un entier. Il est dans ℝ seulement.",
+                "variants": {
+                  "savage": "2,5 n'est entier ni ici ni là. ℝ seulement."
+                }
+              },
+              "misconceptionId": "all_sets_are_dense"
+            }
+          ],
+          "conceptId": "set_inclusion",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C03",
+            "toCardId": "M2-REE-D01-C04"
+          }
+        },
+        {
+          "id": "M2-REE-D01-C10-V01-E03",
+          "question": {
+            "text": "Quel signe va entre −7,2 et −7 ?",
+            "variants": {
+              "savage": "−7,2 … −7. Quel signe ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "−7,2 < −7",
+              "correct": true,
+              "feedback": {
+                "text": "−7,2 est plus loin de 0 vers la gauche, donc plus petit. Chez les négatifs, l'ordre est inversé par rapport aux chiffres.",
+                "variants": {
+                  "savage": "−7,2 est plus à gauche, donc plus petit. L'ordre s'inverse."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "−7,2 > −7",
+              "feedback": {
+                "text": "C'est le piège : 7,2 > 7, mais avec le signe moins tout se retourne. −7,2 est à gauche de −7, donc plus petit.",
+                "variants": {
+                  "savage": "7,2 > 7, oui. Avec le moins, ça se retourne : −7,2 < −7."
+                }
+              },
+              "misconceptionId": "larger_digits_means_larger_negative"
+            }
+          ],
+          "conceptId": "order_on_the_line",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C08",
+            "toCardId": "M2-REE-D01-C09"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D01-C10-V02-E01",
+              "question": {
+                "text": "Droite de 0 à 5, coupée en 10 parts égales. Un point est sur la 7ᵉ graduation. Son abscisse ?",
+                "variants": {
+                  "savage": "0 à 5, coupée en 10. Point sur la 7ᵉ graduation. Abscisse ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "3,5",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Le pas vaut 5 ÷ 10 = 0,5, et sept pas font 7 × 0,5 = 3,5.",
+                    "variants": {
+                      "savage": "Pas = 0,5. Sept pas = 3,5."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "7",
+                  "feedback": {
+                    "text": "7 est le numéro de la graduation. Sa valeur est 7 × 0,5 = 3,5, et la droite s'arrête à 5.",
+                    "variants": {
+                      "savage": "7, c'est le numéro du trait. Sa valeur : 3,5."
+                    }
+                  },
+                  "misconceptionId": "reads_tick_number_as_abscissa"
+                },
+                {
+                  "id": "C",
+                  "label": "0,7",
+                  "feedback": {
+                    "text": "0,7 = 7 ÷ 10 : ce serait juste si la droite allait de 0 à 1. Elle va jusqu'à 5, donc le pas vaut 0,5 et la réponse est 3,5.",
+                    "variants": {
+                      "savage": "7 ÷ 10 : juste pour une droite qui finit à 1. Ici, 5."
+                    }
+                  },
+                  "misconceptionId": "step_assumed_unit_fraction"
+                }
+              ],
+              "conceptId": "reads_abscissa",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D01-C05",
+                "toCardId": "M2-REE-D01-C06"
+              }
+            },
+            {
+              "id": "M2-REE-D01-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "Lequel de ces nombres est dans ℝ mais pas dans ℤ ?",
+                "variants": {
+                  "savage": "Dans ℝ, pas dans ℤ. Lequel ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "−0,5",
+                  "correct": true,
+                  "feedback": {
+                    "text": "−0,5 est un réel, mais ce n'est pas un entier : il tombe entre −1 et 0, là où ℤ n'a rien.",
+                    "variants": {
+                      "savage": "−0,5 : réel, oui. Entier, non. Il tombe pile dans un trou de ℤ."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "−6",
+                  "feedback": {
+                    "text": "−6 est un entier relatif : il est dans ℤ, et donc aussi dans ℝ. On cherchait un nombre que ℤ refuse.",
+                    "variants": {
+                      "savage": "−6 est dans ℤ. On cherchait ce que ℤ refuse."
+                    }
+                  },
+                  "misconceptionId": "all_sets_are_dense"
+                },
+                {
+                  "id": "C",
+                  "label": "0",
+                  "feedback": {
+                    "text": "0 est un entier : il est dans ℕ, dans ℤ et dans ℝ. Il n'est exclu de nulle part.",
+                    "variants": {
+                      "savage": "0 est partout : ℕ, ℤ, ℝ. Exclu de rien."
+                    }
+                  },
+                  "misconceptionId": "positive_means_natural"
+                }
+              ],
+              "conceptId": "set_inclusion",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D01-C03",
+                "toCardId": "M2-REE-D01-C04"
+              }
+            },
+            {
+              "id": "M2-REE-D01-C10-V02-E03",
+              "question": {
+                "text": "Quel signe va entre −0,8 et −0,75 ?",
+                "variants": {
+                  "savage": "−0,8 … −0,75. Quel signe ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "−0,8 < −0,75",
+                  "correct": true,
+                  "feedback": {
+                    "text": "0,8 est plus loin de 0 que 0,75, donc −0,8 est plus à gauche, donc plus petit.",
+                    "variants": {
+                      "savage": "0,8 est plus loin de 0 que 0,75 : −0,8 est plus à gauche."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "−0,8 > −0,75",
+                  "feedback": {
+                    "text": "Le piège marche aussi sous 1 : 0,8 > 0,75, mais avec le signe moins l'ordre se retourne et −0,8 est le plus petit.",
+                    "variants": {
+                      "savage": "Même piège sous 1 : avec le moins, ça se retourne."
+                    }
+                  },
+                  "misconceptionId": "larger_digits_means_larger_negative"
+                }
+              ],
+              "conceptId": "order_on_the_line",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D01-C08",
+                "toCardId": "M2-REE-D01-C09"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D01-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder la droite pleine, la lecture par le pas, et l'ordre des négatifs",
+      "text": {
+        "text": "🔥 À garder\nLa droite ℝ n'a aucun trou : entre deux nombres, il y en a toujours d'autres. ℕ et ℤ, eux, sautent.\n==ℕ ⊂ ℤ ⊂ ℝ== : tout entier est un réel, l'inverse est faux.\nPour lire une abscisse, on calcule le ==pas== : longueur ÷ nombre de parts. Puis abscisse = numéro × pas.\nÉcriture attendue : 0,6 ∈ ℝ, et ℕ ⊂ ℤ.\n⚠️ Piège contrôle : chez les négatifs l'ordre s'inverse. ==−7,2 < −7==, même si 7,2 > 7.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\nℝ n'a pas de trou : entre deux nombres, il y en a toujours. ℕ et ℤ sautent.\n==ℕ ⊂ ℤ ⊂ ℝ==. Tout entier est réel, pas l'inverse.\nLire une abscisse : ==pas== = longueur ÷ parts, puis numéro × pas.\nÉcriture : 0,6 ∈ ℝ, ℕ ⊂ ℤ.\n⚠️ Piège contrôle : ==−7,2 < −7==. Le moins retourne tout."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "plein",
+          "label": "Pourquoi la droite n'a pas de trou",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C01",
+            "toCardId": "M2-REE-D01-C02"
+          }
+        },
+        {
+          "id": "ensembles",
+          "label": "ℕ, ℤ, ℝ : qui contient quoi",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C03",
+            "toCardId": "M2-REE-D01-C04"
+          }
+        },
+        {
+          "id": "pas",
+          "label": "Lire une abscisse avec le pas",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C05",
+            "toCardId": "M2-REE-D01-C07"
+          }
+        },
+        {
+          "id": "negatifs",
+          "label": "L'ordre des nombres négatifs",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D01-C08",
+            "toCardId": "M2-REE-D01-C09"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D01-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont celle qui sépare ℕ de ℤ : la droite est tenue. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "La lecture sur la droite n'est pas encore automatique. On revoit le point qui coince, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D01-REV"
+}

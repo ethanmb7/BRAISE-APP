@@ -500,6 +500,18 @@
   stroke: var(--neo-ink);
   stroke-width: 2.5;
 }
+.course-line-span {
+  fill: var(--sun);
+  opacity: 0.85;
+}
+.course-line-end {
+  fill: var(--neo-ink);
+  stroke: var(--neo-ink);
+  stroke-width: 2.5;
+}
+.course-line-end--open {
+  fill: var(--paper);
+}
 .course-line-bound {
   stroke: var(--coral);
   stroke-width: 4;

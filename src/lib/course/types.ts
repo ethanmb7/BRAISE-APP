@@ -96,6 +96,15 @@ export type NestedBoxesVisual = VisualBase & {
 };
 export type BoxNode = { label: string; children?: BoxNode[] };
 
+/** One stretch of a number line. `null` means the interval goes to infinity on that side, which is
+ *  never "closed": `[a, +∞[`. Ends default to closed. */
+export type IntervalSpan = {
+  from: number | null;
+  to: number | null;
+  fromClosed?: boolean;
+  toClosed?: boolean;
+};
+
 /** A graduated line with some points, some highlighted marks (multiples, say) and an optional bound. */
 export type NumberLineVisual = VisualBase & {
   kind: "number-line";
@@ -109,6 +118,11 @@ export type NumberLineVisual = VisualBase & {
   marks?: number[];
   /** A limit drawn as a vertical bar, e.g. "never go above". */
   bound?: number;
+  /** A stretch of the line drawn as a band, with the ends an interval's notation asks for: a
+   *  filled disc for a closed end ([ or ]), a hollow one for an open end (] or [). A `null` end is
+   *  infinite and the band runs off that side of the track. This is what `[3 ; 7[`, `]–∞ ; 2]` and
+   *  `|x − 5| ⩽ 2` look like, and the open/closed difference is the whole difficulty. */
+  interval?: IntervalSpan;
   /** Draw a jump between each pair of consecutive marks, labelled with its length: what "multiples
    *  of 4" looks like as steps of 4. Needs at least two marks. */
   jumps?: boolean;

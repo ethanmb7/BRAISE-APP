@@ -1,0 +1,109 @@
+{
+  "id": "M2-REE-D01-REV",
+  "declicId": "M2-REE-D01",
+  "chapterId": "M2-REE",
+  "title": "Révision : la droite où tout tient",
+  "cards": [
+    {
+      "id": "M2-REE-D01-REV-01",
+      "order": 1,
+      "statement": "Le nombre qui repère un point sur une droite graduée s'appelle son abscisse.",
+      "answer": "carre",
+      "concept": "reads_abscissa",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "C'est le mot attendu en contrôle : on écrit A(0,6) pour « A a pour abscisse 0,6 ».",
+        "incorrect": "C'est bien le mot : l'abscisse d'un point est le nombre qui le repère sur la droite."
+      }
+    },
+    {
+      "id": "M2-REE-D01-REV-02",
+      "order": 2,
+      "statement": "On écrit ℕ ⊂ ℤ pour dire que ℕ est inclus dans ℤ.",
+      "answer": "carre",
+      "concept": "set_inclusion",
+      "difficulty": 1,
+      "tags": ["Notation"],
+      "feedback": {
+        "correct": "⊂ se lit « est inclus dans », entre deux ensembles. ∈ se lit « appartient à », entre un nombre et un ensemble.",
+        "incorrect": "⊂ se lit bien « est inclus dans ». À ne pas confondre avec ∈, qui va d'un nombre vers un ensemble."
+      }
+    },
+    {
+      "id": "M2-REE-D01-REV-03",
+      "order": 3,
+      "statement": "Tout nombre réel est un entier.",
+      "answer": "intox",
+      "concept": "set_inclusion",
+      "difficulty": 2,
+      "tags": ["Ensembles"],
+      "feedback": {
+        "correct": "C'est dans l'autre sens : tout entier est un réel. 1,5 est réel et n'est pas entier.",
+        "incorrect": "1,5 est un réel, et ce n'est pas un entier. L'inclusion va dans l'autre sens."
+      },
+      "correction": "Tout entier est un nombre réel ; l'inverse est faux.",
+      "misconceptionId": "all_sets_are_dense"
+    },
+    {
+      "id": "M2-REE-D01-REV-04",
+      "order": 4,
+      "statement": "0 n'appartient pas à ℕ.",
+      "answer": "intox",
+      "concept": "set_inclusion",
+      "difficulty": 2,
+      "tags": ["Ensembles"],
+      "feedback": {
+        "correct": "0 est bien un entier naturel : ℕ commence à 0, pas à 1.",
+        "incorrect": "ℕ commence à 0 : on écrit ℕ = {0, 1, 2, 3, …}."
+      },
+      "correction": "0 appartient à ℕ : ℕ commence à 0.",
+      "misconceptionId": "positive_means_natural"
+    },
+    {
+      "id": "M2-REE-D01-REV-05",
+      "order": 5,
+      "statement": "Entre 1,41 et 1,42, il n'y a aucun nombre.",
+      "answer": "intox",
+      "concept": "reals_fill_the_line",
+      "difficulty": 2,
+      "tags": ["La droite"],
+      "feedback": {
+        "correct": "1,415 y est, et 1,4151, et 1,41501 : on peut toujours rajouter un chiffre.",
+        "incorrect": "1,415 est entre les deux, et il est loin d'être le seul : la droite n'a aucun trou."
+      },
+      "correction": "Entre deux nombres, il y en a toujours une infinité d'autres.",
+      "misconceptionId": "reals_are_only_decimals"
+    },
+    {
+      "id": "M2-REE-D01-REV-06",
+      "order": 6,
+      "statement": "Sur une droite de 0 à 1 coupée en 5 parts égales, la 3ᵉ graduation a pour abscisse 3.",
+      "answer": "intox",
+      "concept": "reads_abscissa",
+      "difficulty": 3,
+      "tags": ["Lecture"],
+      "feedback": {
+        "correct": "3 est le numéro de la graduation, pas sa valeur : le pas vaut 0,2, donc l'abscisse est 0,6.",
+        "incorrect": "Le pas vaut 1 ÷ 5 = 0,2. Trois pas font 0,6 — et 3 serait même hors de la droite."
+      },
+      "correction": "Son abscisse est 3 × 0,2 = 0,6.",
+      "misconceptionId": "reads_tick_number_as_abscissa"
+    },
+    {
+      "id": "M2-REE-D01-REV-07",
+      "order": 7,
+      "statement": "−7,2 est plus grand que −7.",
+      "answer": "intox",
+      "concept": "order_on_the_line",
+      "difficulty": 3,
+      "tags": ["Négatifs"],
+      "feedback": {
+        "correct": "7,2 > 7, mais le signe moins retourne l'ordre : −7,2 est à gauche de −7, donc plus petit.",
+        "incorrect": "Chez les négatifs, plus le nombre paraît gros, plus il est petit : −7,2 < −7."
+      },
+      "correction": "−7,2 est plus petit que −7.",
+      "misconceptionId": "larger_digits_means_larger_negative"
+    }
+  ]
+}

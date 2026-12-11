@@ -1,0 +1,834 @@
+{
+  "id": "M2-REE-D02",
+  "chapterId": "M2-REE",
+  "order": 2,
+  "notion": "Les intervalles",
+  "title": "Dire « entre », proprement",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 2,
+    "label": "Un crochet qui change tout"
+  },
+  "objective": "Je sais écrire un intervalle avec les bons crochets, et dire si un nombre lui appartient.",
+  "prerequisites": ["M2-REE-D01"],
+  "detailedObjectives": [
+    "Traduire « au moins », « strictement plus que », « jusqu'à » par le bon crochet.",
+    "Lire un intervalle et dire si une borne en fait partie.",
+    "Écrire un intervalle non borné avec +∞ ou −∞, toujours crochet ouvert.",
+    "Séparer les deux bornes par un point-virgule, jamais par une virgule.",
+    "Dire si un réel appartient à un intervalle donné."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-02",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CAP-02",
+      "coverage": "introduced_and_practised"
+    },
+    {
+      "mappingId": "BO26-M2-VEL-CONT-01",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "open_bound_includes_value",
+    "bracket_direction_confused",
+    "infinity_is_a_number",
+    "interval_written_backwards"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D02-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par une borne incluse, sans notation",
+      "text": {
+        "text": "Un manège : « taille minimum 1,30 m ». Tu mesures 1,30 m pile. Tu passes ?",
+        "variants": {
+          "savage": "Manège, taille minimum 1,30 m. Tu fais 1,30 m pile. Tu montes ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Oui.",
+          "correct": true,
+          "feedback": {
+            "text": "« Minimum 1,30 » veut dire « 1,30 ou plus » : la valeur 1,30 fait partie du lot. C'est une borne incluse.",
+            "variants": {
+              "savage": "« Minimum 1,30 », c'est 1,30 compris. Tu montes. Borne incluse."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Non, il faut faire plus de 1,30 m.",
+          "feedback": {
+            "text": "« Minimum » n'exclut pas la valeur : il faut faire 1,30 m ou plus, et 1,30 m suffit. Si le panneau voulait t'exclure, il dirait « plus de 1,30 m ».",
+            "variants": {
+              "savage": "« Minimum » ne t'exclut pas : 1,30 suffit. Pour t'exclure, le panneau dirait « plus de 1,30 »."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "dérouler la traduction du panneau en notation",
+      "text": {
+        "text": "« Taille minimum 1,30 » → t ⩾ 1,30\n1,30 est accepté → la borne est prise → le crochet l'entoure : [1,30\nPas de taille maximum → ça monte sans fin → +∞\nOn écrit : t ∈ [1,30 ; +∞[\nLa règle tient en une phrase : le crochet qui ==entoure== la borne la prend, celui qui lui ==tourne le dos== la laisse dehors.",
+        "variants": {
+          "savage": "« Minimum 1,30 » → t ⩾ 1,30\n1,30 passe → borne prise → le crochet l'entoure : [1,30\nPas de plafond → +∞\nRésultat : t ∈ [1,30 ; +∞[\nLa règle : le crochet qui ==entoure== prend, celui qui ==tourne le dos== laisse dehors."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D02-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster avec une borne exclue",
+      "text": {
+        "text": "Autre panneau : « réservé aux plus de 18 ans ». Tu as exactement 18 ans. Tu entres ?",
+        "variants": {
+          "savage": "« Réservé aux plus de 18 ans ». Tu as 18 ans pile. Tu entres ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non.",
+          "correct": true,
+          "feedback": {
+            "text": "« Plus de 18 » veut dire strictement plus : 18 lui-même est exclu. Il aurait fallu écrire « 18 ans et plus » pour t'inclure.",
+            "variants": {
+              "savage": "« Plus de 18 », c'est strictement plus. 18 pile, dehors. « 18 ans et plus » t'aurait laissé entrer."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, 18 ans c'est plus de 18 ans.",
+          "feedback": {
+            "text": "18 n'est pas plus que 18, il est égal. Les deux panneaux ne disent pas la même chose : « minimum 1,30 » prend 1,30, « plus de 18 » laisse 18 dehors.",
+            "variants": {
+              "savage": "18 n'est pas plus que 18. Les deux panneaux diffèrent : l'un prend sa borne, l'autre la jette."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser les quatre écritures et le sort de l'infini",
+      "text": {
+        "text": "3 ⩽ x < 7, en une image.\n3 est pris : le crochet ==l'entoure== → [3\n7 est laissé dehors : le crochet ==lui tourne le dos== → 7[\nLes deux ensemble : [3 ; 7[\nEt quand rien n'arrête par le haut, on écrit +∞ : son crochet reste ouvert, parce que l'infini ne s'atteint jamais.",
+        "variants": {
+          "savage": "3 ⩽ x < 7, en image.\n3 est pris : le crochet ==l'entoure== → [3\n7 dégage : le crochet ==lui tourne le dos== → 7[\nLes deux : [3 ; 7[\nPas de plafond ? +∞, crochet ouvert. L'infini ne s'atteint pas."
+        }
+      },
+      "visual": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "interval": {
+          "from": 3,
+          "to": 7,
+          "fromClosed": true,
+          "toClosed": false
+        },
+        "caption": "[3 ; 7[ — 3 est pris, 7 est laissé dehors",
+        "ariaLabel": "Droite graduée de 0 à 10 : la bande va de 3 à 7, avec un point plein en 3 et un point creux en 7."
+      }
+    },
+    {
+      "id": "M2-REE-D02-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser qu'une borne écrite soit une borne incluse",
+      "text": {
+        "text": "Est-ce que 7 appartient à [3 ; 7[ ?",
+        "variants": {
+          "savage": "7 ∈ [3 ; 7[ ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Oui, 7 est écrit dans l'intervalle.",
+          "feedback": {
+            "text": "Deux lectures du même symbole :\n— « 7 est écrit, donc il est dedans » → oui\n— « le crochet ==tourne le dos== à 7, donc il le laisse dehors » → non\nCe qui les sépare : les crochets ne sont pas une liste de bornes, c'est une ==décision prise sur chacune==. [3 : pris. 7[ : laissé. Et 6,9 ; 6,99 ; 6,999 sont bien dedans — mais pas 7.",
+            "variants": {
+              "savage": "Les deux lectures, côte à côte :\n— « 7 est écrit donc il est dedans » → oui\n— « le crochet lui ==tourne le dos== » → non\nLa différence : les crochets ne listent pas les bornes, ils ==décident== pour chacune. 3 pris, 7 jeté. 6,999 est dedans, 7 non."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        },
+        {
+          "id": "B",
+          "label": "Non.",
+          "correct": true,
+          "feedback": {
+            "text": "Le crochet tourne le dos à 7 : la borne est exclue. Tout ce qui est juste en dessous y est — 6,9 ; 6,99 ; 6,999 — mais pas 7.",
+            "variants": {
+              "savage": "Crochet qui tourne le dos : 7 dehors. 6,999 est dedans, 7 non."
+            }
+          }
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "interval": {
+          "from": 3,
+          "to": 7,
+          "fromClosed": true,
+          "toClosed": false
+        },
+        "caption": "le point creux en 7 veut dire « jusqu'ici, mais pas lui »",
+        "ariaLabel": "Droite graduée de 0 à 10 : la bande va de 3 à 7, point plein en 3, point creux en 7."
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D02-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer l'intervalle, le point-virgule et le statut de l'infini",
+      "text": {
+        "text": "Le mot : un intervalle, c'est un morceau de la droite d'un seul tenant, sans trou.\nL'écriture attendue en contrôle : on sépare les deux bornes par un ==point-virgule==, pas par une virgule — la virgule sert déjà aux décimaux. [1,30 ; 2,50] contient deux nombres, pas quatre.\nLe bord : ==∞ n'est pas un nombre==. On n'écrit jamais [2 ; +∞] — rien ne l'atteint, donc son crochet reste ouvert.",
+        "variants": {
+          "savage": "Le mot : un intervalle, un morceau de droite d'un seul tenant.\nL'écriture qui rapporte des points : ==point-virgule== entre les bornes. La virgule est déjà prise par les décimaux : [1,30 ; 2,50] contient deux nombres, pas quatre.\nLe bord : ==∞ n'est pas un nombre==. [2 ; +∞] n'existe pas. Jamais."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D02-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "décider l'appartenance sur les deux bornes à la fois",
+      "text": {
+        "text": "Parmi −2 ; 0 ; 5, combien appartiennent à ]−2 ; 5] ?",
+        "variants": {
+          "savage": "−2 ; 0 ; 5. Combien sont dans ]−2 ; 5] ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Deux : 0 et 5.",
+          "correct": true,
+          "feedback": {
+            "text": "−2 est exclu, le crochet lui tourne le dos. 5 est inclus, le crochet l'entoure. Et 0 est entre les deux, sans discussion.",
+            "variants": {
+              "savage": "−2 dehors, 5 dedans, 0 au milieu. Deux sur trois."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Un seul : 0.",
+          "feedback": {
+            "text": "Les deux bornes n'ont pas le même sort : ]−2 laisse −2 dehors, mais 5] prend 5. Il faut regarder chaque crochet séparément.",
+            "variants": {
+              "savage": "Les deux bornes ne subissent pas le même sort : ]−2 jette, 5] prend. Un crochet à la fois."
+            }
+          },
+          "misconceptionId": "bracket_direction_confused"
+        },
+        {
+          "id": "C",
+          "label": "Les trois.",
+          "feedback": {
+            "text": "−2 est écrit, mais le crochet lui tourne le dos : il est exclu. Une borne écrite n'est pas une borne incluse.",
+            "variants": {
+              "savage": "−2 est écrit, et pourtant dehors : le crochet lui tourne le dos. Écrit ≠ inclus."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "aller dans l'autre sens : de la phrase vers l'écriture",
+      "text": {
+        "text": "Un prix doit être au moins égal à 20 € et strictement inférieur à 50 €. Quel intervalle ?",
+        "variants": {
+          "savage": "Au moins 20 €, strictement moins de 50 €. Quel intervalle ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "[20 ; 50[",
+          "correct": true,
+          "feedback": {
+            "text": "« Au moins 20 » prend 20 → crochet qui l'entoure. « Strictement moins de 50 » laisse 50 dehors → crochet qui lui tourne le dos.",
+            "variants": {
+              "savage": "20 pris, 50 jeté. [20 ; 50[. Chaque mot du énoncé décide d'un crochet."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "]20 ; 50]",
+          "feedback": {
+            "text": "C'est l'inverse des deux côtés : « au moins 20 » prend 20, et « strictement moins de 50 » refuse 50. L'écriture juste est [20 ; 50[.",
+            "variants": {
+              "savage": "Inversé des deux côtés. « Au moins » prend, « strictement moins » jette : [20 ; 50[."
+            }
+          },
+          "misconceptionId": "bracket_direction_confused"
+        },
+        {
+          "id": "C",
+          "label": "[20 ; 50]",
+          "feedback": {
+            "text": "20 est bien pris, mais 50 ne l'est pas : « strictement inférieur à 50 » exclut 50. Le crochet de droite doit lui tourner le dos.",
+            "variants": {
+              "savage": "20 oui, 50 non : « strictement inférieur » exclut. Retourne le crochet de droite."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer à un intervalle non borné",
+      "text": {
+        "text": "Une plante survit tant que la température reste strictement au-dessus de −2 °C. Quel intervalle ?",
+        "variants": {
+          "savage": "Survie strictement au-dessus de −2 °C. Quel intervalle ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "]−2 ; +∞[",
+          "correct": true,
+          "feedback": {
+            "text": "« Strictement au-dessus » exclut −2, et rien ne limite par le haut. Les deux crochets sont ouverts, mais pas pour la même raison : −2 parce qu'on l'exclut, +∞ parce qu'il ne s'atteint pas.",
+            "variants": {
+              "savage": "−2 exclu, pas de plafond. Deux crochets ouverts, deux raisons : l'un exclu, l'autre inatteignable."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "[−2 ; +∞[",
+          "feedback": {
+            "text": "À −2 °C pile, la plante ne survit pas : « strictement au-dessus » l'exclut. Le crochet de gauche doit lui tourner le dos.",
+            "variants": {
+              "savage": "À −2 pile, elle est morte. « Strictement » l'exclut : retourne le crochet de gauche."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        },
+        {
+          "id": "C",
+          "label": "]−2 ; +∞]",
+          "feedback": {
+            "text": "Le crochet de gauche est juste, celui de droite non : on ne ferme jamais sur l'infini, parce qu'aucune température ne vaut +∞.",
+            "variants": {
+              "savage": "Gauche juste, droite fausse : on ne ferme jamais sur l'infini. Rien ne vaut +∞."
+            }
+          },
+          "misconceptionId": "infinity_is_a_number"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Une remise s'applique à partir de 50 € d'achat, 50 € compris. Quel intervalle ?",
+            "variants": {
+              "savage": "Remise à partir de 50 €, 50 compris. Quel intervalle ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "[50 ; +∞[",
+              "correct": true,
+              "feedback": {
+                "text": "« À partir de 50, 50 compris » prend la borne → crochet qui l'entoure. Et rien ne limite par le haut → +∞, crochet ouvert.",
+                "variants": {
+                  "savage": "50 pris, pas de plafond : [50 ; +∞[."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "]50 ; +∞[",
+              "feedback": {
+                "text": "À 50 € pile, la remise s'applique : la borne est prise. Le crochet de gauche doit l'entourer.",
+                "variants": {
+                  "savage": "À 50 € pile, c'est bon. Le crochet doit entourer 50."
+                }
+              },
+              "misconceptionId": "bracket_direction_confused"
+            },
+            {
+              "id": "C",
+              "label": "[50 ; +∞]",
+              "feedback": {
+                "text": "La borne de gauche est juste, mais on ne ferme jamais sur l'infini : aucun achat ne coûte +∞ euros.",
+                "variants": {
+                  "savage": "Gauche juste. Mais aucun panier ne coûte +∞ € : crochet ouvert."
+                }
+              },
+              "misconceptionId": "infinity_is_a_number"
+            }
+          ]
+        },
+        {
+          "id": "v3",
+          "text": {
+            "text": "Un parking est gratuit tant qu'on reste strictement moins de 2 heures. Quel intervalle de durées, en heures ?",
+            "variants": {
+              "savage": "Parking gratuit en dessous de 2 h strictement. Quel intervalle, en heures ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "[0 ; 2[",
+              "correct": true,
+              "feedback": {
+                "text": "Une durée part de 0, qui est possible, et 2 h pile est déjà payant : la borne de droite est exclue.",
+                "variants": {
+                  "savage": "0 possible, 2 h pile payant : [0 ; 2[."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "[0 ; 2]",
+              "feedback": {
+                "text": "À 2 heures pile, ce n'est plus gratuit : « strictement moins de 2 » exclut 2. Le crochet de droite doit lui tourner le dos.",
+                "variants": {
+                  "savage": "2 h pile, tu paies. « Strictement moins » exclut 2."
+                }
+              },
+              "misconceptionId": "open_bound_includes_value"
+            },
+            {
+              "id": "C",
+              "label": "]2 ; 0[",
+              "feedback": {
+                "text": "Un intervalle s'écrit toujours de la plus petite borne à la plus grande : ici [0 ; 2[. Écrit à l'envers, il ne contient rien.",
+                "variants": {
+                  "savage": "On écrit du petit vers le grand. À l'envers, l'intervalle est vide."
+                }
+              },
+              "misconceptionId": "interval_written_backwards"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : appartenance, traduction, borne infinie",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D02-C10-V01-E01",
+          "question": {
+            "text": "Est-ce que 15 appartient à [15 ; 40[ ?",
+            "variants": {
+              "savage": "15 ∈ [15 ; 40[ ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Oui.",
+              "correct": true,
+              "feedback": {
+                "text": "Le crochet entoure 15 : la borne est prise. C'est 40 qui est laissé dehors.",
+                "variants": {
+                  "savage": "Crochet qui entoure : 15 est dedans. C'est 40 qui est dehors."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Non.",
+              "feedback": {
+                "text": "Une borne écrite n'est pas forcément exclue : ici le crochet entoure 15, donc il le prend. Les deux bornes n'ont pas le même sort.",
+                "variants": {
+                  "savage": "Le crochet entoure 15 : il le prend. Chaque borne a son propre sort."
+                }
+              },
+              "misconceptionId": "bracket_direction_confused"
+            }
+          ],
+          "conceptId": "closed_or_open_bound",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C04",
+            "toCardId": "M2-REE-D02-C05"
+          }
+        },
+        {
+          "id": "M2-REE-D02-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "« Entre 10 et 25, 10 exclu, 25 inclus ». Quel intervalle ?",
+            "variants": {
+              "savage": "Entre 10 et 25, 10 dehors, 25 dedans. Écris-le."
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "]10 ; 25]",
+              "correct": true,
+              "feedback": {
+                "text": "10 exclu → crochet qui lui tourne le dos. 25 inclus → crochet qui l'entoure. Chaque borne est décidée séparément.",
+                "variants": {
+                  "savage": "10 jeté, 25 pris. Une borne à la fois."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "[10 ; 25[",
+              "feedback": {
+                "text": "C'est l'inverse des deux côtés : l'énoncé exclut 10 et inclut 25, donc ]10 ; 25].",
+                "variants": {
+                  "savage": "Inversé. L'énoncé jette 10 et prend 25 : ]10 ; 25]."
+                }
+              },
+              "misconceptionId": "bracket_direction_confused"
+            },
+            {
+              "id": "C",
+              "label": "]10 ; 25[",
+              "feedback": {
+                "text": "25 est inclus par l'énoncé : son crochet doit l'entourer. Seul 10 est exclu.",
+                "variants": {
+                  "savage": "25 est inclus. Seul 10 dégage."
+                }
+              },
+              "misconceptionId": "open_bound_includes_value"
+            }
+          ],
+          "conceptId": "interval_notation",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C06",
+            "toCardId": "M2-REE-D02-C08"
+          }
+        },
+        {
+          "id": "M2-REE-D02-C10-V01-E03",
+          "question": {
+            "text": "Comment s'écrit « x est au plus égal à 8 » ?",
+            "variants": {
+              "savage": "« x vaut 8 au maximum ». Écris-le."
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "]−∞ ; 8]",
+              "correct": true,
+              "feedback": {
+                "text": "« Au plus 8 » prend 8 et descend sans fin : crochet fermé sur 8, ouvert sur −∞.",
+                "variants": {
+                  "savage": "8 pris, descente infinie : ]−∞ ; 8]."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "[−∞ ; 8]",
+              "feedback": {
+                "text": "On ne ferme jamais sur l'infini : aucun nombre ne vaut −∞, donc ce crochet reste ouvert.",
+                "variants": {
+                  "savage": "On ne ferme jamais sur l'infini. Aucun nombre ne vaut −∞."
+                }
+              },
+              "misconceptionId": "infinity_is_a_number"
+            },
+            {
+              "id": "C",
+              "label": "[8 ; +∞[",
+              "feedback": {
+                "text": "C'est l'inverse : [8 ; +∞[ veut dire « au moins 8 ». « Au plus 8 » descend, il ne monte pas.",
+                "variants": {
+                  "savage": "Ça, c'est « au moins 8 ». « Au plus », ça descend."
+                }
+              },
+              "misconceptionId": "interval_written_backwards"
+            }
+          ],
+          "conceptId": "infinite_bound",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C06",
+            "toCardId": "M2-REE-D02-C06"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D02-C10-V02-E01",
+              "question": {
+                "text": "Est-ce que −3 appartient à ]−3 ; 12] ?",
+                "variants": {
+                  "savage": "−3 ∈ ]−3 ; 12] ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Non.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Le crochet tourne le dos à −3 : la borne est exclue, même si elle est écrite.",
+                    "variants": {
+                      "savage": "Crochet qui tourne le dos : −3 dehors, écrit ou pas."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Oui.",
+                  "feedback": {
+                    "text": "Une borne écrite n'est pas une borne incluse : ici le crochet lui tourne le dos, donc −3 est exclu.",
+                    "variants": {
+                      "savage": "Écrit ≠ inclus. Le crochet lui tourne le dos."
+                    }
+                  },
+                  "misconceptionId": "open_bound_includes_value"
+                }
+              ],
+              "conceptId": "closed_or_open_bound",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D02-C04",
+                "toCardId": "M2-REE-D02-C05"
+              }
+            },
+            {
+              "id": "M2-REE-D02-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "« Entre 0 et 6, les deux bornes comprises ». Quel intervalle ?",
+                "variants": {
+                  "savage": "Entre 0 et 6, bornes comprises. Écris-le."
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "[0 ; 6]",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Les deux bornes sont prises, donc les deux crochets les entourent.",
+                    "variants": {
+                      "savage": "Deux bornes prises, deux crochets qui entourent."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "]0 ; 6[",
+                  "feedback": {
+                    "text": "Ces crochets-là tournent le dos aux deux bornes, donc ils les excluent. L'énoncé les inclut.",
+                    "variants": {
+                      "savage": "Ces crochets jettent les deux bornes. L'énoncé les garde."
+                    }
+                  },
+                  "misconceptionId": "bracket_direction_confused"
+                },
+                {
+                  "id": "C",
+                  "label": "[6 ; 0]",
+                  "feedback": {
+                    "text": "L'ordre compte : on écrit toujours la plus petite borne en premier, donc [0 ; 6].",
+                    "variants": {
+                      "savage": "Du petit vers le grand, toujours : [0 ; 6]."
+                    }
+                  },
+                  "misconceptionId": "interval_written_backwards"
+                }
+              ],
+              "conceptId": "interval_notation",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D02-C06",
+                "toCardId": "M2-REE-D02-C08"
+              }
+            },
+            {
+              "id": "M2-REE-D02-C10-V02-E03",
+              "question": {
+                "text": "Comment s'écrit « x est strictement plus grand que 4 » ?",
+                "variants": {
+                  "savage": "« x > 4 ». En intervalle ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "]4 ; +∞[",
+                  "correct": true,
+                  "feedback": {
+                    "text": "4 est exclu par « strictement », et +∞ est ouvert parce qu'il ne s'atteint pas.",
+                    "variants": {
+                      "savage": "4 exclu, +∞ inatteignable : deux crochets ouverts."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "[4 ; +∞[",
+                  "feedback": {
+                    "text": "« Strictement plus grand » exclut 4 : le crochet de gauche doit lui tourner le dos.",
+                    "variants": {
+                      "savage": "« Strictement » exclut 4. Retourne le crochet."
+                    }
+                  },
+                  "misconceptionId": "open_bound_includes_value"
+                },
+                {
+                  "id": "C",
+                  "label": "]4 ; +∞]",
+                  "feedback": {
+                    "text": "On ne ferme jamais sur l'infini : aucun nombre ne vaut +∞.",
+                    "variants": {
+                      "savage": "Jamais de crochet fermé sur l'infini."
+                    }
+                  },
+                  "misconceptionId": "infinity_is_a_number"
+                }
+              ],
+              "conceptId": "infinite_bound",
+              "remediation": {
+                "type": "replay",
+                "fromCardId": "M2-REE-D02-C06",
+                "toCardId": "M2-REE-D02-C06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D02-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder la règle des crochets, le point-virgule et le sort de l'infini",
+      "text": {
+        "text": "🔥 À garder\nUn crochet qui ==entoure== la borne la prend ; un crochet qui lui ==tourne le dos== la laisse dehors.\n[3 ; 7] les deux · ]3 ; 7[ aucune · [3 ; 7[ la première seulement.\n« au moins », « au plus », « jusqu'à … compris » → borne prise.\n« plus de », « moins de », « strictement » → borne dehors.\nÉcriture attendue : un point-virgule entre les bornes, et la plus petite en premier.\n⚠️ Piège contrôle : ==on ne ferme jamais sur l'infini==. [2 ; +∞] n'existe pas, c'est [2 ; +∞[.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\nCrochet qui ==entoure== : il prend. Crochet qui ==tourne le dos== : il jette.\n[3 ; 7] · ]3 ; 7[ · [3 ; 7[\n« au moins », « au plus », « compris » → pris.\n« plus de », « moins de », « strictement » → dehors.\nPoint-virgule entre les bornes, petite d'abord.\n⚠️ Piège contrôle : ==jamais fermé sur l'infini==. [2 ; +∞[, point."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "sens",
+          "label": "Le sens des crochets",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C01",
+            "toCardId": "M2-REE-D02-C04"
+          }
+        },
+        {
+          "id": "borne",
+          "label": "Une borne écrite n'est pas une borne incluse",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C05",
+            "toCardId": "M2-REE-D02-C05"
+          }
+        },
+        {
+          "id": "ecriture",
+          "label": "L'écriture : point-virgule, ordre, infini",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C06",
+            "toCardId": "M2-REE-D02-C06"
+          }
+        },
+        {
+          "id": "phrase",
+          "label": "Passer d'une phrase à un intervalle",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D02-C08",
+            "toCardId": "M2-REE-D02-C09"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D02-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont la traduction d'une phrase en intervalle : les crochets sont tenus. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "Le sens des crochets n'est pas encore automatique. On revoit le point qui coince, puis tu refais une série avec d'autres intervalles.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D02-REV"
+}

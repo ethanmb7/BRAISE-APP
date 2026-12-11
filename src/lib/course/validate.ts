@@ -22,6 +22,13 @@ import type {
 const BARE_FEEDBACK =
   /^\s*(?:🔥\s*)?(faux|bravo|incorrect|échec|raté|mauvaise réponse)\s*[.!]*\s*$/i;
 const FORBIDDEN_WORDS = /échec/i;
+
+// Le surlignage sert à dire « c'est ça qu'il faut attraper ». Au-delà de deux par carte il ne dit
+// plus rien : mesuré sur M2-REE-D02, dont la fiche en portait neuf et où plus rien ne ressortait.
+// Une fiche de fin a droit à un de plus : elle résume la règle ET le piège de contrôle.
+const MAX_HIGHLIGHTS = 2;
+const MAX_HIGHLIGHTS_SUMMARY = 3;
+const HIGHLIGHT = /==(?:[^=]|=(?!=))+==/g;
 const MIN_FEEDBACK_CHARS = 24;
 // A picture is drawn in a few centimetres of a phone: past these it is unreadable, not just busy.
 const MAX_LINE_TICKS = 60;
@@ -41,6 +48,23 @@ function allVoices(t: Text): string[] {
 /** Les mots qu'aucune élève ne doit lire, dans aucun ton. La règle vaut partout, pas seulement
  *  dans les deux messages d'évaluation où elle était vérifiée au début : un feedback de carte est
  *  lu bien plus souvent qu'eux. */
+/** Combien de passages une carte envoie l'œil chercher. Chaque ton est compté à part : le `savage`
+ *  est lu par des élèves lui aussi. */
+function checkHighlights(
+  t: Text,
+  isSummary: boolean,
+  where: string,
+  err: (where: string, msg: string) => void,
+) {
+  const max = isSummary ? MAX_HIGHLIGHTS_SUMMARY : MAX_HIGHLIGHTS;
+  for (const voice of allVoices(t)) {
+    const n = voice.match(HIGHLIGHT)?.length ?? 0;
+    if (n > max) {
+      err(where, `${n} surlignages sur la carte : ${max} au plus, sinon plus rien ne ressort`);
+    }
+  }
+}
+
 function checkWords(t: Text, where: string, err: (where: string, msg: string) => void) {
   for (const voice of allVoices(t)) {
     if (FORBIDDEN_WORDS.test(voice)) {
@@ -298,6 +322,24 @@ function checkVisual(
         err(where, "droite graduée : la borne est hors de la droite");
       if (v.jumps && (v.marks ?? []).length < 2)
         err(where, "droite graduée : des sauts demandent au moins deux marques");
+      const span = v.interval;
+      if (span) {
+        // An interval drawn with both ends infinite is the whole line, which says nothing; and a
+        // band whose end falls outside the drawing is a band the student cannot see end.
+        if (span.from === null && span.to === null)
+          err(where, "intervalle : au moins une des deux bornes doit être finie");
+        if (span.from !== null && !inside(span.from))
+          err(where, "intervalle : la borne de gauche est hors de la droite");
+        if (span.to !== null && !inside(span.to))
+          err(where, "intervalle : la borne de droite est hors de la droite");
+        if (span.from !== null && span.to !== null && !(span.from < span.to))
+          err(where, "intervalle : la borne de gauche doit être strictement inférieure à l'autre");
+        // "[a, +∞]" does not exist: infinity is never reached, so that end is always open.
+        if (span.from === null && span.fromClosed)
+          err(where, "intervalle : une borne infinie est toujours ouverte (]–∞ ; a])");
+        if (span.to === null && span.toClosed)
+          err(where, "intervalle : une borne infinie est toujours ouverte ([a ; +∞[)");
+      }
     }
   } else if (v.kind === "groups") {
     if (!(Number.isInteger(v.total) && v.total >= 1 && v.total <= MAX_GROUP_ITEMS))
@@ -346,6 +388,7 @@ function validateCard(
   const where = at(card.id);
   if (!textOf(card.text).trim()) err(where, "texte vide");
   checkWords(card.text, where, err);
+  checkHighlights(card.text, card.type === "declic-summary", where, err);
   if (card.beat !== undefined && !BEATS.includes(card.beat))
     err(where, `temps "${card.beat}" inconnu (${BEATS.join(", ")})`);
   if (card.visualTiming !== undefined && !VISUAL_TIMINGS.includes(card.visualTiming))

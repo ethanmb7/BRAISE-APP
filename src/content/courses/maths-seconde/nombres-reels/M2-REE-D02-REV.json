@@ -1,0 +1,120 @@
+{
+  "id": "M2-REE-D02-REV",
+  "declicId": "M2-REE-D02",
+  "chapterId": "M2-REE",
+  "title": "Révision : dire « entre », proprement",
+  "cards": [
+    {
+      "id": "M2-REE-D02-REV-01",
+      "order": 1,
+      "statement": "Un intervalle est un morceau de la droite d'un seul tenant.",
+      "answer": "carre",
+      "concept": "interval_notation",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "C'est la définition : d'un seul tenant, sans trou au milieu.",
+        "incorrect": "C'est bien la définition : un intervalle ne se coupe pas en deux morceaux."
+      }
+    },
+    {
+      "id": "M2-REE-D02-REV-02",
+      "order": 2,
+      "statement": "Dans un intervalle, les deux bornes se séparent par un point-virgule.",
+      "answer": "carre",
+      "concept": "interval_notation",
+      "difficulty": 1,
+      "tags": ["Notation"],
+      "feedback": {
+        "correct": "La virgule est déjà prise par les décimaux : [1,30 ; 2,50] contient deux nombres, pas quatre.",
+        "incorrect": "C'est bien un point-virgule : la virgule sert déjà à écrire les décimaux."
+      }
+    },
+    {
+      "id": "M2-REE-D02-REV-03",
+      "order": 3,
+      "statement": "Le crochet de [3 est tourné vers 3, donc 3 appartient à l'intervalle.",
+      "answer": "carre",
+      "concept": "closed_or_open_bound",
+      "difficulty": 2,
+      "tags": ["Crochets"],
+      "feedback": {
+        "correct": "Un crochet qui entoure la borne la prend ; un crochet qui lui tourne le dos la laisse dehors.",
+        "incorrect": "Celui-là entoure 3, donc il le prend. C'est ]3 qui l'aurait laissé dehors."
+      }
+    },
+    {
+      "id": "M2-REE-D02-REV-04",
+      "order": 4,
+      "statement": "7 appartient à [3 ; 7[.",
+      "answer": "intox",
+      "concept": "closed_or_open_bound",
+      "difficulty": 2,
+      "tags": ["Crochets"],
+      "feedback": {
+        "correct": "Le crochet tourne le dos à 7 : écrite ou pas, la borne est exclue.",
+        "incorrect": "7 est écrit, mais le crochet lui tourne le dos. 6,99 est dedans, 7 non."
+      },
+      "correction": "7 n'appartient pas à [3 ; 7[ : la borne de droite est exclue.",
+      "misconceptionId": "open_bound_includes_value"
+    },
+    {
+      "id": "M2-REE-D02-REV-05",
+      "order": 5,
+      "statement": "« x est au moins égal à 5 » s'écrit [5 ; +∞[.",
+      "answer": "carre",
+      "concept": "infinite_bound",
+      "difficulty": 2,
+      "tags": ["Traduction"],
+      "feedback": {
+        "correct": "« Au moins » prend la borne, et l'infini reste toujours ouvert.",
+        "incorrect": "« Au moins 5 » prend 5 → crochet fermé ; et le crochet de l'infini reste ouvert."
+      }
+    },
+    {
+      "id": "M2-REE-D02-REV-06",
+      "order": 6,
+      "statement": "On peut écrire [2 ; +∞] quand il n'y a pas de limite par le haut.",
+      "answer": "intox",
+      "concept": "infinite_bound",
+      "difficulty": 3,
+      "tags": ["Infini"],
+      "feedback": {
+        "correct": "∞ n'est pas un nombre : rien ne l'atteint, donc son crochet reste ouvert.",
+        "incorrect": "Un crochet fermé dit « cette valeur fait partie du lot ». Aucun nombre ne vaut +∞."
+      },
+      "correction": "On écrit [2 ; +∞[ : le crochet de l'infini est toujours ouvert.",
+      "misconceptionId": "infinity_is_a_number"
+    },
+    {
+      "id": "M2-REE-D02-REV-07",
+      "order": 7,
+      "statement": "« Strictement inférieur à 50 » se traduit par une borne incluse.",
+      "answer": "intox",
+      "concept": "closed_or_open_bound",
+      "difficulty": 3,
+      "tags": ["Traduction"],
+      "feedback": {
+        "correct": "« Strictement » exclut toujours la valeur : le crochet lui tourne le dos.",
+        "incorrect": "« Strictement inférieur à 50 » laisse 50 dehors : la borne est exclue, donc 50[."
+      },
+      "correction": "« Strictement » exclut la borne : on écrit 50[.",
+      "misconceptionId": "open_bound_includes_value"
+    },
+    {
+      "id": "M2-REE-D02-REV-08",
+      "order": 8,
+      "statement": "L'intervalle ]2 ; 0[ contient tous les nombres entre 0 et 2.",
+      "answer": "intox",
+      "concept": "interval_notation",
+      "difficulty": 3,
+      "tags": ["Ordre"],
+      "feedback": {
+        "correct": "Un intervalle s'écrit de la plus petite borne à la plus grande : ]0 ; 2[. Écrit à l'envers, il ne contient rien.",
+        "incorrect": "L'ordre n'est pas décoratif : écrit à l'envers, l'intervalle est vide. Il faut ]0 ; 2[."
+      },
+      "correction": "On écrit ]0 ; 2[, de la plus petite borne à la plus grande.",
+      "misconceptionId": "interval_written_backwards"
+    }
+  ]
+}
