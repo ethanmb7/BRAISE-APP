@@ -38,6 +38,10 @@ export type CurriculumSource = {
   page?: string;
   /** Le PDF archivé dans le dépôt, qui fait foi. */
   archive?: string;
+  /** Le texte d'introduction de la section dans le programme : ce qu'il dit du cadre, de ce qui
+   *  est nouveau et de ce qui est hors programme. Ce ne sont pas des exigences, mais ce sont des
+   *  contraintes, et le générateur les reçoit avec l'extrait. */
+  cadre?: string;
   /** Path through the programme, outermost first. */
   path: string[];
 };
@@ -48,6 +52,18 @@ export type CurriculumMapping = {
   /** Un relevé lisible, écrit par l'auteur. Pratique pour s'y retrouver, **ce n'est pas la source** :
    *  rien ne garantit qu'il colle au texte officiel. C'est `extrait` qui fait foi. */
   requirement: string;
+  /** Le code de l'exigence dans le texte officiel ("REE-C1", "ARI-K2"), pour retrouver d'où elle
+   *  vient. Nos identifiants ne sont pas ceux du programme : plusieurs des nôtres peuvent sortir
+   *  d'un seul item officiel. */
+  codeOfficiel?: string;
+  /** Quand plusieurs de nos exigences découpent un seul item officiel, une seule porte le texte et
+   *  les autres pointent vers elle. On ne recopie pas quatre fois un texte qu'il faudrait alors
+   *  corriger quatre fois. */
+  extraitDe?: string;
+  /** Un « approfondissement possible » : le programme dit qu'il n'est « en aucun cas obligatoire ».
+   *  Il ne compte pas comme une exigence à couvrir, et le générateur ne le traite jamais comme
+   *  telle. */
+  facultatif?: boolean;
   /** Le texte officiel, copié mot pour mot depuis le PDF du Bulletin officiel par un humain.
    *  Rempli par `npm run extraits:creer` puis `extraits:importer`, jamais par un modèle — un modèle
    *  cite le programme de mémoire et se trompe de version. Un Déclic ne peut pas être validé tant

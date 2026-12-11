@@ -10,6 +10,7 @@ import type {
   ChapterDef,
   Choice,
   CoverageLevel,
+  CurriculumMapping,
   DeclicDef,
   MultiStepCard,
   Remediation,
@@ -82,6 +83,19 @@ export function validateChapter(
   const errors: string[] = [];
   const err = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
 
+  // Une exigence qui partage le texte d'une autre doit pointer quelque part, une seule fois.
+  for (const map of chapter.mappings) {
+    if (!map.extraitDe) continue;
+    const cible = chapter.mappings.find((o) => o.id === map.extraitDe);
+    if (!cible) {
+      err(chapter.id, `${map.id} : extraitDe pointe vers "${map.extraitDe}", qui n'existe pas`);
+    } else if (cible.id === map.id) {
+      err(chapter.id, `${map.id} : extraitDe pointe vers elle-même`);
+    } else if (cible.extraitDe) {
+      err(chapter.id, `${map.id} : extraitDe pointe vers ${cible.id}, qui partage déjà`);
+    }
+  }
+
   // --- chapter
   const mappingIds = new Set<string>();
   for (const m of chapter.mappings) {
@@ -104,6 +118,15 @@ export function validateChapter(
 
   for (const d of declics) validateDeclic(d, chapter, decks, misconceptionIds, mappingIds, err);
   return errors;
+}
+
+/** Le texte officiel d'une exigence : le sien, ou celui de l'exigence dont elle est un morceau.
+ *  Plusieurs de nos exigences peuvent découper un seul item du programme ; le texte n'existe alors
+ *  qu'une fois, et les autres pointent dessus. */
+export function officialText(m: CurriculumMapping, chapter: ChapterDef): string | undefined {
+  if (m.extrait?.trim()) return m.extrait;
+  if (!m.extraitDe) return undefined;
+  return chapter.mappings.find((o) => o.id === m.extraitDe)?.extrait?.trim() || undefined;
 }
 
 const ETATS = new Set(["non_relu", "en_relecture", "valide"]);
@@ -134,7 +157,7 @@ function checkStatut(d: DeclicDef, chapter: ChapterDef, err: (where: string, msg
   if (st.etat === "valide") {
     const sansTexte = d.coverage
       .map((c) => chapter.mappings.find((m) => m.id === c.mappingId))
-      .filter((m): m is NonNullable<typeof m> => !!m && !m.extrait?.trim())
+      .filter((m): m is NonNullable<typeof m> => !!m && !officialText(m, chapter))
       .map((m) => m.id);
     if (sansTexte.length > 0) {
       err(

@@ -20,7 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOSSIER = join(ROOT, "content-briefs", "extraits");
 
 const args = process.argv.slice(2);
-const mode = args.find((a) => a === "--creer" || a === "--importer") ?? "--creer";
+// --verifier : tout ce que ferait --importer, dit à voix haute, sans écrire une ligne.
+const mode =
+  args.find((a) => a === "--creer" || a === "--importer" || a === "--verifier") ?? "--creer";
+const blanc = mode === "--verifier";
 const chapitreId = args.find((a) => !a.startsWith("--"));
 
 if (!chapitreId) {
@@ -94,8 +97,11 @@ if (mode === "--creer") {
     lignes.push(`## ${m.id}`);
     lignes.push(`# relevé actuel (à remplacer) : ${m.requirement}`);
     if (m.type === "transversal") lignes.push("# (exigence transversale)");
+    if (m.codeOfficiel) lignes.push(`@code ${m.codeOfficiel}`);
+    if (m.extraitDe) lignes.push(`@partage ${m.extraitDe}`);
+    if (m.facultatif) lignes.push("@facultatif");
     lignes.push("");
-    lignes.push(deja[m.id] ?? m.extrait ?? "");
+    lignes.push(m.extraitDe ? "" : (deja[m.id] ?? m.extrait ?? ""));
     lignes.push("");
     lignes.push("");
   }
@@ -112,10 +118,16 @@ if (mode === "--creer") {
 }
 
 // ---------------------------------------------------------------------------------------- importer
+// Trois directives, parce que trois faits ne tiennent pas dans un texte collé :
+//   @code REE-C1          d'où vient l'extrait dans le programme officiel
+//   @partage <id>         cette exigence n'a pas de texte à elle : elle partage celui d'une autre
+//   @facultatif           « approfondissement possible », jamais une exigence à couvrir
+// Tout le reste d'une section est le texte officiel. Les lignes # sont des commentaires.
 function lire(f) {
   const texte = readFileSync(f, "utf8");
-  const entete = {};
+  const entete = { cadre: [] };
   const extraits = {};
+  const directives = {};
   let courant = null;
   let bloc = [];
   const poser = () => {
@@ -130,18 +142,25 @@ function lire(f) {
     if (titre) {
       poser();
       courant = titre[1];
+      directives[courant] ??= {};
       continue;
     }
     if (ligne.startsWith("#")) continue;
+    const dir = /^@(\w+)\s*(.*)$/.exec(ligne.trim());
+    if (dir && courant !== null) {
+      directives[courant][dir[1]] = dir[2].trim() || true;
+      continue;
+    }
     if (courant === null) {
       const kv = /^(page|archive):\s*(.*)$/.exec(ligne);
       if (kv) entete[kv[1]] = kv[2].trim();
+      else if (ligne.startsWith("cadre:")) entete.cadre.push(ligne.slice(6).trim());
       continue;
     }
     bloc.push(ligne);
   }
   poser();
-  return { entete, extraits };
+  return { entete, extraits, directives };
 }
 
 if (!existsSync(fichier)) {
@@ -151,16 +170,29 @@ if (!existsSync(fichier)) {
   process.exit(1);
 }
 
-const { entete, extraits } = lire(fichier);
+const { entete, extraits, directives } = lire(fichier);
 const connus = new Set((data.mappings ?? []).map((m) => m.id));
 // Une section du fichier qui ne correspond à aucune exigence du chapitre, c'est soit une faute de
 // frappe, soit — et c'est le cas qui compte — une exigence officielle que mon découpage a oubliée.
 // On ne devine pas laquelle : on pose ce qu'on sait poser, et on le dit.
-const inconnus = Object.keys(extraits).filter((id) => !connus.has(id));
+const inconnus = [...new Set([...Object.keys(extraits), ...Object.keys(directives)])].filter(
+  (id) => !connus.has(id),
+);
 
 let posés = 0;
 let inchangés = 0;
 for (const m of data.mappings ?? []) {
+  const d = directives[m.id] ?? {};
+  if (d.code) m.codeOfficiel = d.code;
+  if (d.facultatif) m.facultatif = true;
+  if (d.partage) {
+    // L'exigence n'a pas de texte à elle : elle partage celui d'une autre. On retire un extrait
+    // recopié s'il y en avait un, pour qu'il n'existe qu'à un seul endroit.
+    m.extraitDe = d.partage;
+    delete m.extrait;
+    continue;
+  }
+  delete m.extraitDe;
   const v = extraits[m.id];
   if (!v) continue;
   if (m.extrait === v) inchangés++;
@@ -172,10 +204,26 @@ for (const m of data.mappings ?? []) {
 data.source ??= {};
 if (entete.page) data.source.page = entete.page;
 if (entete.archive) data.source.archive = entete.archive;
+if (entete.cadre?.length > 0) data.source.cadre = entete.cadre.join("\n");
 
-writeFileSync(chemin, JSON.stringify(data, null, 2) + "\n", "utf8");
+// Une référence @partage qui ne pointe sur rien laisserait une exigence sans texte sans que
+// personne le voie : on refuse avant d'écrire.
+const pendantes = (data.mappings ?? [])
+  .filter((m) => m.extraitDe)
+  .filter((m) => !(data.mappings ?? []).some((o) => o.id === m.extraitDe && o.extrait));
+if (pendantes.length > 0) {
+  console.error("\n@partage pointe vers une exigence qui n'a pas de texte officiel :");
+  for (const m of pendantes) console.error(`  ${m.id} → ${m.extraitDe}`);
+  console.error("Rien n'a été écrit.\n");
+  process.exit(1);
+}
 
-const restants = (data.mappings ?? []).filter((m) => !m.extrait);
+if (blanc) console.log("\n(--verifier : rien n'a été écrit)");
+else writeFileSync(chemin, JSON.stringify(data, null, 2) + "\n", "utf8");
+
+const restants = (data.mappings ?? []).filter((m) => !m.extrait && !m.extraitDe);
+const partagées = (data.mappings ?? []).filter((m) => m.extraitDe);
+const options = (data.mappings ?? []).filter((m) => m.facultatif);
 console.log(`\n${posés} extrait(s) posé(s), ${inchangés} inchangé(s).`);
 
 if (restants.length > 0) {
@@ -191,6 +239,15 @@ if (inconnus.length > 0) {
     "C'est soit une faute de frappe, soit une exigence officielle absente de mon découpage.\n" +
       "Rien n'a été écrit pour celles-là : dis-le-moi et je les ajoute au chapitre.",
   );
+}
+
+if (partagées.length > 0) {
+  console.log(`\n${partagées.length} exigence(s) partagent le texte d'une autre :`);
+  for (const m of partagées) console.log(`  ${m.id} → ${m.extraitDe}`);
+}
+if (options.length > 0) {
+  console.log(`\n${options.length} approfondissement(s) facultatif(s), jamais à couvrir :`);
+  for (const m of options) console.log(`  ${m.id} (${m.codeOfficiel ?? "?"})`);
 }
 
 if (restants.length === 0 && inconnus.length === 0) {
