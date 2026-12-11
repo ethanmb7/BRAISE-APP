@@ -67,6 +67,20 @@ if (mode === "--creer") {
     "# officiel. Ne reformule pas, ne résume pas, ne complète pas.",
     "#",
     "# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.",
+    "#",
+    "# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.",
+    "# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF",
+    "# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent",
+    "# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois",
+    "# été coupé en plusieurs pour qu'il y ait une notion par Déclic.",
+    "#",
+    "# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :",
+    "#     ## BO26-M2-XXX-YYY-NN",
+    "# et colle dessous. L'import te dira qu'elle manque au chapitre.",
+    "#",
+    "# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont",
+    "# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les",
+    "# ai rattachées ici, pas le texte.",
     "# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être",
     "# validé tant qu'elle le reste.",
     "#",
@@ -139,11 +153,10 @@ if (!existsSync(fichier)) {
 
 const { entete, extraits } = lire(fichier);
 const connus = new Set((data.mappings ?? []).map((m) => m.id));
+// Une section du fichier qui ne correspond à aucune exigence du chapitre, c'est soit une faute de
+// frappe, soit — et c'est le cas qui compte — une exigence officielle que mon découpage a oubliée.
+// On ne devine pas laquelle : on pose ce qu'on sait poser, et on le dit.
 const inconnus = Object.keys(extraits).filter((id) => !connus.has(id));
-if (inconnus.length > 0) {
-  console.error(`Identifiants inconnus dans le fichier : ${inconnus.join(", ")}`);
-  process.exit(1);
-}
 
 let posés = 0;
 let inchangés = 0;
@@ -164,11 +177,24 @@ writeFileSync(chemin, JSON.stringify(data, null, 2) + "\n", "utf8");
 
 const restants = (data.mappings ?? []).filter((m) => !m.extrait);
 console.log(`\n${posés} extrait(s) posé(s), ${inchangés} inchangé(s).`);
+
 if (restants.length > 0) {
-  console.log(`\nIl manque encore ${restants.length} extrait(s) :`);
+  console.log(`\nTrous encore vides — ${restants.length} :`);
   for (const m of restants) console.log(`  ${m.id} — ${m.requirement.slice(0, 70)}`);
-  console.log("\nLeurs Déclics ne pourront pas passer à « valide ».");
-} else {
+  console.log("Leurs Déclics ne pourront pas passer à « valide ».");
+}
+
+if (inconnus.length > 0) {
+  console.log(`\n⚠ ${inconnus.length} section(s) sans exigence correspondante dans le chapitre :`);
+  for (const id of inconnus) console.log(`  ${id}`);
+  console.log(
+    "C'est soit une faute de frappe, soit une exigence officielle absente de mon découpage.\n" +
+      "Rien n'a été écrit pour celles-là : dis-le-moi et je les ajoute au chapitre.",
+  );
+}
+
+if (restants.length === 0 && inconnus.length === 0) {
   console.log("\nToutes les exigences du chapitre ont leur texte officiel.");
 }
 console.log("");
+if (inconnus.length > 0) process.exitCode = 1;

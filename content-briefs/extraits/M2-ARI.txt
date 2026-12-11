@@ -4,6 +4,20 @@
 # officiel. Ne reformule pas, ne résume pas, ne complète pas.
 #
 # Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+#
+# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.
+# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF
+# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent
+# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois
+# été coupé en plusieurs pour qu'il y ait une notion par Déclic.
+#
+# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :
+#     ## BO26-M2-XXX-YYY-NN
+# et colle dessous. L'import te dira qu'elle manque au chapitre.
+#
+# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont
+# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les
+# ai rattachées ici, pas le texte.
 # Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
 # validé tant qu'elle le reste.
 #

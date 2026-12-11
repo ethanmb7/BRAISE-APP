@@ -135,9 +135,17 @@ Déclic** — `chapter.json` porte bien les notions voisines, mais sous forme d'
 ni l'un ni l'autre utilisable tel quel comme réponse à choisir. Un champ `notion` de trois mots par
 Déclic suffit, et il se remplit en même temps que les Déclics restants.
 
-**Deux honnêtetés.** L'effet est mesuré sur quatre mois d'exercices en classe, pas sur une appli de
-cinq minutes. Et les enseignants de l'essai ont signalé que les devoirs mélangés **prenaient plus de
-temps** : à temps constant, l'effet serait plus petit que 0,83.
+**Trois honnêtetés, et la première est la plus importante.** Cet essai porte sur des **collégiens
+américains de 7ᵉ année** (l'équivalent de la 5ᵉ), faisant des **devoirs de maths sur feuille**
+pendant quatre mois, en classe, avec leur professeur. Il ne porte pas sur des lycéens français, pas
+sur une application, pas sur cinq minutes dans le bus, et pas sur BRAISE. Le mécanisme est
+plausiblement transportable ; **rien dans cette étude ne le démontre pour nous**.
+
+Ensuite : les enseignants de l'essai ont signalé que les devoirs mélangés **prenaient plus de
+temps**, donc à temps constant l'effet serait plus petit. Et enfin, ce chiffre vient d'un résumé de
+recherche, pas de l'article lu — voir §8.
+
+**Aucun chiffre de ce document ne va dans l'application ni dans une présentation.**
 
 ### Correction 2 — Les révélations deviennent des exemples déroulés
 
@@ -314,8 +322,8 @@ pas mesurer du tout.
 - **Aucun chiffre de ce document ne va dans l'application ni dans une présentation** tant que
   l'article complet n'a pas été lu. Décision du 11 décembre 2026. Les quatre références à vérifier
   en premier sont celles qui portent une décision, la plus importante étant Rohrer, Dedrick,
-  Hartwig & Cheung (2020), *A randomized controlled trial of interleaved mathematics practice*,
-  *Journal of Educational Psychology* 112(1), 40–52 — d'où vient le d = 0,83.
+  Hartwig & Cheung (2020), _A randomized controlled trial of interleaved mathematics practice_,
+  _Journal of Educational Psychology_ 112(1), 40–52 — d'où vient le d = 0,83.
 - **Les chiffres du §1 viennent de résumés et d'abrégés** pour la plupart. Les quatre qui portent une
   décision de ce document (l'entremêlement 0,83 ; l'exemple résolu 0,48 ; le modérateur négatif des
   invites d'auto-explication ; le rappel non concluant en maths) doivent être lus dans l'article

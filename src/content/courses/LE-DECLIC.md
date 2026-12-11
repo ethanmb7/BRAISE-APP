@@ -121,6 +121,21 @@ rejouer le point qui coince.
 Restent **deux dettes de forme**, D01 et D02, et elles doivent être payées **avant le premier
 testeur** : changer un identifiant de carte après coup efface la progression de qui l'a jouée.
 
+### La dette de ton
+
+`npm run course:check` relève aussi, en avertissement, les Déclics qui ne s'adressent presque
+jamais à l'élève. Trois sont dans ce cas, avec **2 cartes sur 11** qui lui parlent :
+
+| Déclic       | Chapitre      |
+| ------------ | ------------- |
+| `M2-ARI-D03` | Arithmétique  |
+| `M2-ARI-D06` | Arithmétique  |
+| `M2-REE-D01` | Nombres réels |
+
+Ce n'est pas une faute de contenu : les cartes sont justes, elles sont simplement écrites comme un
+cours. **À reprendre au moment du chapitre, une fois son extrait officiel collé**, pas avant — une
+réécriture de ton se fait en même temps que la vérification du fond, sinon on passe deux fois.
+
 ### Ce que la forme n'impose pas
 
 Onze cartes est le **patron**, pas une loi. Un Déclic peut porter deux idées jumelles et monter à
@@ -214,14 +229,14 @@ là parce que la notion y vit vraiment, pas pour faire jeune. Un contexte plaqu�
 
 ### Les cartes
 
-| Type                                | Rôle                                                                                                     | État                                                                                                 |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `choice`                            | une question, deux à quatre réponses, un feedback chacune                                                | ✅                                                                                                   |
-| `reveal`                            | Braise explique, un seul geste pour continuer                                                            | ✅                                                                                                   |
-| `multi-step-choice`                 | la validation, plusieurs étapes, un score                                                                | ✅                                                                                                   |
-| `declic-summary`                    | la dernière carte, avec son menu de rattrapage                                                           | ✅                                                                                                   |
-| **preuve à remettre dans l'ordre**  | les étapes d'une démonstration, mélangées                                                                | ❌ **bloque 10 exigences dans 7 chapitres**                                                          |
-| **le tri** (entraînement entremêlé) | « c'est lequel ? » — reconnaître la notion parmi ses voisines, notions mélangées à l'échelle du chapitre | ❌ **le mécanisme le mieux mesuré du projet (d = 0,83) et le seul absent ; voir `LA-METHODE.md` §3** |
+| Type                                | Rôle                                                                                                     | État                                                                                       |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `choice`                            | une question, deux à quatre réponses, un feedback chacune                                                | ✅                                                                                         |
+| `reveal`                            | Braise explique, un seul geste pour continuer                                                            | ✅                                                                                         |
+| `multi-step-choice`                 | la validation, plusieurs étapes, un score                                                                | ✅                                                                                         |
+| `declic-summary`                    | la dernière carte, avec son menu de rattrapage                                                           | ✅                                                                                         |
+| **preuve à remettre dans l'ordre**  | les étapes d'une démonstration, mélangées                                                                | ❌ **bloque 10 exigences dans 7 chapitres**                                                |
+| **le tri** (entraînement entremêlé) | « c'est lequel ? » — reconnaître la notion parmi ses voisines, notions mélangées à l'échelle du chapitre | ❌ **le mécanisme le mieux mesuré du projet, et le seul absent ; voir `LA-METHODE.md` §3** |
 
 Le format `.txt` historique portait aussi une carte **reformulation** (« dis-le avec tes mots »,
 une zone de saisie). Le format de cours ne l'a pas reprise, et **elle ne reviendra pas** : en maths,
