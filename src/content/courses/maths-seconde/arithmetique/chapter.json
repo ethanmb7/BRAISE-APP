@@ -16,73 +16,116 @@
       "Arithmétique",
       "Contenus",
       "Notations ℕ et ℤ"
-    ]
+    ],
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "cadre": "les symboles ∀ et ∃ sont hors programme.",
+    "page": "p. 7 (vocabulaire ensembliste p. 4)"
   },
   "mappings": [
     {
       "id": "BO26-M2-ARI-CONT-01",
       "requirement": "Notations ℕ et ℤ",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-C1",
+      "extrait": "Notations ℕ et ℤ."
     },
     {
       "id": "BO26-M2-VEL-APP-01",
       "requirement": "notions d’élément d’un ensemble et d’appartenance ; utilisation du symbole ∈",
-      "type": "transversal"
+      "type": "transversal",
+      "codeOfficiel": "VEL p.4",
+      "extrait": "Les élèves doivent connaitre les notions d’élément d’un ensemble, de sous-ensemble, d’ensemble vide, d’appartenance et d’inclusion, de réunion, d’intersection et de complémentaire et savoir utiliser les symboles de base correspondants : Ø, ∈, ⊂, ∩, ∪, {…}, ainsi que la notation des ensembles de nombres et des intervalles. Ils rencontrent également la notion de couple et celle de produit cartésien de deux ensembles."
     },
     {
       "id": "BO26-M2-VEL-INC-01",
       "requirement": "notions de sous-ensemble et d’inclusion ; utilisation du symbole ⊂",
-      "type": "transversal"
+      "type": "transversal",
+      "codeOfficiel": "VEL p.4",
+      "extraitDe": "BO26-M2-VEL-APP-01"
     },
     {
       "id": "BO26-M2-VEL-NUMSET-01",
       "requirement": "utiliser la notation des ensembles de nombres",
-      "type": "transversal"
+      "type": "transversal",
+      "codeOfficiel": "VEL p.4",
+      "extraitDe": "BO26-M2-VEL-APP-01"
     },
     {
       "id": "BO26-M2-ARI-CONT-02",
       "requirement": "Définir un multiple par une égalité avec un facteur entier : a est multiple de b s’il existe un entier k tel que a = kb",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-C2",
+      "extrait": "Définition des notions de multiple, de diviseur, de nombre pair, de nombre impair : a est multiple de b s’il existe un entier k tel que a = kb."
     },
     {
       "id": "BO26-M2-ARI-CONT-03",
       "requirement": "Définir un diviseur : b est un diviseur de a lorsque a est un multiple de b",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-C2",
+      "extraitDe": "BO26-M2-ARI-CONT-02"
     },
     {
       "id": "BO26-M2-ARI-CAP-01",
       "requirement": "Modéliser et résoudre un problème mobilisant les notions de multiple et de diviseur",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-K1",
+      "extrait": "Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair, de nombre impair."
     },
     {
       "id": "BO26-M2-ARI-CONT-04",
       "requirement": "Définir un entier pair",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-C2",
+      "extraitDe": "BO26-M2-ARI-CONT-02"
     },
     {
       "id": "BO26-M2-ARI-CONT-05",
       "requirement": "Définir un entier impair",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-C2",
+      "extraitDe": "BO26-M2-ARI-CONT-02"
     },
     {
       "id": "BO26-M2-ARI-CAP-02",
       "requirement": "Modéliser et résoudre un problème de parité",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-K1",
+      "extraitDe": "BO26-M2-ARI-CAP-01"
     },
     {
       "id": "BO26-M2-ARI-ALG-01",
       "requirement": "Déterminer si un entier naturel a est multiple d’un entier naturel b",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "ARI-A1",
+      "extrait": "Déterminer si un entier naturel a est multiple d’un entier naturel b."
     },
     {
       "id": "BO26-M2-ARI-ALG-02",
       "type": "direct",
-      "requirement": "Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b"
+      "requirement": "Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b",
+      "codeOfficiel": "ARI-A2",
+      "extrait": "Pour des entiers a et b donnés, déterminer le plus grand multiple de a inférieur ou égal à b."
     },
     {
       "id": "BO26-M2-ARI-CAP-03",
       "type": "direct",
-      "requirement": "Présenter les fractions sous forme irréductible"
+      "requirement": "Présenter les fractions sous forme irréductible",
+      "codeOfficiel": "ARI-K2",
+      "extrait": "Présenter les fractions sous forme irréductible."
+    },
+    {
+      "id": "BO26-M2-ARI-DEM-01",
+      "requirement": "Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a.",
+      "type": "direct",
+      "codeOfficiel": "ARI-D1",
+      "extrait": "Pour une valeur numérique de a, la somme de deux multiples de a est multiple de a."
+    },
+    {
+      "id": "BO26-M2-ARI-DEM-02",
+      "requirement": "Le carré d’un nombre impair est impair.",
+      "type": "direct",
+      "codeOfficiel": "ARI-D2",
+      "extrait": "Le carré d’un nombre impair est impair."
     }
   ],
   "misconceptions": [

@@ -5,23 +5,18 @@
   "notion": "Les intervalles",
   "title": "Dire « entre », proprement",
   "version": "1.0",
-  "targetDurationSec": [
-    240,
-    420
-  ],
+  "targetDurationSec": [240, 420],
   "difficulty": {
     "level": 2,
     "label": "Un crochet qui change tout"
   },
   "objective": "Je sais écrire un intervalle avec les bons crochets, et dire si un nombre lui appartient.",
-  "prerequisites": [
-    "M2-REE-D01"
-  ],
+  "prerequisites": ["M2-REE-D01"],
   "detailedObjectives": [
     "Traduire « au moins », « strictement plus que », « jusqu'à » par le bon crochet.",
     "Lire un intervalle et dire si une borne en fait partie.",
     "Écrire un intervalle non borné avec +∞ ou −∞, toujours crochet ouvert.",
-    "Séparer les deux bornes par un point-virgule, jamais par une virgule.",
+    "Écrire un intervalle comme le programme : une virgule entre les bornes, la plus petite en premier.",
     "Dire si un réel appartient à un intervalle donné."
   ],
   "coverage": [
@@ -139,9 +134,9 @@
       "beat": "show",
       "objective": "poser les quatre écritures et le sort de l'infini",
       "text": {
-        "text": "3 ⩽ x < 7, en une image.\n3 est pris : le crochet ==l'entoure== → [3\n7 est laissé dehors : le crochet ==lui tourne le dos== → 7[\nLes deux ensemble : [3 ; 7[\nEt quand rien n'arrête par le haut, on écrit +∞ : son crochet reste ouvert, parce que l'infini ne s'atteint jamais.",
+        "text": "3 ⩽ x < 7, en une image.\n3 est pris : le crochet ==l'entoure== → [3\n7 est laissé dehors : le crochet ==lui tourne le dos== → 7[\nLes deux ensemble : [3, 7[\nEt quand rien n'arrête par le haut, on écrit +∞ : son crochet reste ouvert, parce que l'infini ne s'atteint jamais.",
         "variants": {
-          "savage": "3 ⩽ x < 7, en image.\n3 est pris : le crochet ==l'entoure== → [3\n7 dégage : le crochet ==lui tourne le dos== → 7[\nLes deux : [3 ; 7[\nPas de plafond ? +∞, crochet ouvert. L'infini ne s'atteint pas."
+          "savage": "3 ⩽ x < 7, en image.\n3 est pris : le crochet ==l'entoure== → [3\n7 dégage : le crochet ==lui tourne le dos== → 7[\nLes deux : [3, 7[\nPas de plafond ? +∞, crochet ouvert. L'infini ne s'atteint pas."
         }
       },
       "visual": {
@@ -155,7 +150,7 @@
           "fromClosed": true,
           "toClosed": false
         },
-        "caption": "[3 ; 7[ — 3 est pris, 7 est laissé dehors",
+        "caption": "[3, 7[ — 3 est pris, 7 est laissé dehors",
         "ariaLabel": "Droite graduée de 0 à 10 : la bande va de 3 à 7, avec un point plein en 3 et un point creux en 7."
       }
     },
@@ -166,9 +161,9 @@
       "beat": "trap",
       "objective": "refuser qu'une borne écrite soit une borne incluse",
       "text": {
-        "text": "Est-ce que 7 appartient à [3 ; 7[ ?",
+        "text": "Est-ce que 7 appartient à [3, 7[ ?",
         "variants": {
-          "savage": "7 ∈ [3 ; 7[ ?"
+          "savage": "7 ∈ [3, 7[ ?"
         }
       },
       "choices": [
@@ -216,11 +211,11 @@
       "order": 6,
       "type": "reveal",
       "beat": "show",
-      "objective": "nommer l'intervalle, le point-virgule et le statut de l'infini",
+      "objective": "nommer l'intervalle, l'écriture du programme et le statut de l'infini",
       "text": {
-        "text": "Le mot : un intervalle, c'est un morceau de la droite d'un seul tenant, sans trou.\nL'écriture attendue en contrôle : on sépare les deux bornes par un ==point-virgule==, pas par une virgule — la virgule sert déjà aux décimaux. [1,30 ; 2,50] contient deux nombres, pas quatre.\nLe bord : ==∞ n'est pas un nombre==. On n'écrit jamais [2 ; +∞] — rien ne l'atteint, donc son crochet reste ouvert.",
+        "text": "Le mot : un intervalle, c'est un morceau de la droite d'un seul tenant, sans trou.\nL'écriture du programme : une ==virgule== entre les deux bornes — [3, 7[.\nSauf quand les bornes sont des décimaux : [1,30, 2,50] ne se lit pas, alors on met un point-virgule — [1,30 ; 2,50]. Les deux disent la même chose.\nLe bord : ==∞ n'est pas un nombre==. On n'écrit jamais [2, +∞] — rien ne l'atteint, donc son crochet reste ouvert.",
         "variants": {
-          "savage": "Le mot : un intervalle, un morceau de droite d'un seul tenant.\nL'écriture qui rapporte des points : ==point-virgule== entre les bornes. La virgule est déjà prise par les décimaux : [1,30 ; 2,50] contient deux nombres, pas quatre.\nLe bord : ==∞ n'est pas un nombre==. [2 ; +∞] n'existe pas. Jamais."
+          "savage": "Le mot : un intervalle, un morceau de droite d'un seul tenant.\nL'écriture du programme : une ==virgule== entre les bornes — [3, 7[.\nSauf avec des décimaux : [1,30, 2,50], personne ne lit ça. Donc [1,30 ; 2,50]. Même chose.\nLe bord : ==∞ n'est pas un nombre==. [2, +∞] n'existe pas. Jamais."
         }
       }
     },
@@ -231,9 +226,9 @@
       "beat": "you",
       "objective": "décider l'appartenance sur les deux bornes à la fois",
       "text": {
-        "text": "Parmi −2 ; 0 ; 5, combien appartiennent à ]−2 ; 5] ?",
+        "text": "Parmi −2 ; 0 ; 5, combien appartiennent à ]−2, 5] ?",
         "variants": {
-          "savage": "−2 ; 0 ; 5. Combien sont dans ]−2 ; 5] ?"
+          "savage": "−2 ; 0 ; 5. Combien sont dans ]−2, 5] ?"
         }
       },
       "choices": [
@@ -287,29 +282,29 @@
       "choices": [
         {
           "id": "A",
-          "label": "[20 ; 50[",
+          "label": "[20, 50[",
           "correct": true,
           "feedback": {
             "text": "« Au moins 20 » prend 20 → crochet qui l'entoure. « Strictement moins de 50 » laisse 50 dehors → crochet qui lui tourne le dos.",
             "variants": {
-              "savage": "20 pris, 50 jeté. [20 ; 50[. Chaque mot du énoncé décide d'un crochet."
+              "savage": "20 pris, 50 jeté. [20, 50[. Chaque mot du énoncé décide d'un crochet."
             }
           }
         },
         {
           "id": "B",
-          "label": "]20 ; 50]",
+          "label": "]20, 50]",
           "feedback": {
-            "text": "C'est l'inverse des deux côtés : « au moins 20 » prend 20, et « strictement moins de 50 » refuse 50. L'écriture juste est [20 ; 50[.",
+            "text": "C'est l'inverse des deux côtés : « au moins 20 » prend 20, et « strictement moins de 50 » refuse 50. L'écriture juste est [20, 50[.",
             "variants": {
-              "savage": "Inversé des deux côtés. « Au moins » prend, « strictement moins » jette : [20 ; 50[."
+              "savage": "Inversé des deux côtés. « Au moins » prend, « strictement moins » jette : [20, 50[."
             }
           },
           "misconceptionId": "bracket_direction_confused"
         },
         {
           "id": "C",
-          "label": "[20 ; 50]",
+          "label": "[20, 50]",
           "feedback": {
             "text": "20 est bien pris, mais 50 ne l'est pas : « strictement inférieur à 50 » exclut 50. Le crochet de droite doit lui tourner le dos.",
             "variants": {
@@ -335,7 +330,7 @@
       "choices": [
         {
           "id": "A",
-          "label": "]−2 ; +∞[",
+          "label": "]−2, +∞[",
           "correct": true,
           "feedback": {
             "text": "« Strictement au-dessus » exclut −2, et rien ne limite par le haut. Les deux crochets sont ouverts, mais pas pour la même raison : −2 parce qu'on l'exclut, +∞ parce qu'il ne s'atteint pas.",
@@ -346,7 +341,7 @@
         },
         {
           "id": "B",
-          "label": "[−2 ; +∞[",
+          "label": "[−2, +∞[",
           "feedback": {
             "text": "À −2 °C pile, la plante ne survit pas : « strictement au-dessus » l'exclut. Le crochet de gauche doit lui tourner le dos.",
             "variants": {
@@ -357,7 +352,7 @@
         },
         {
           "id": "C",
-          "label": "]−2 ; +∞]",
+          "label": "]−2, +∞]",
           "feedback": {
             "text": "Le crochet de gauche est juste, celui de droite non : on ne ferme jamais sur l'infini, parce qu'aucune température ne vaut +∞.",
             "variants": {
@@ -379,18 +374,18 @@
           "choices": [
             {
               "id": "A",
-              "label": "[50 ; +∞[",
+              "label": "[50, +∞[",
               "correct": true,
               "feedback": {
                 "text": "« À partir de 50, 50 compris » prend la borne → crochet qui l'entoure. Et rien ne limite par le haut → +∞, crochet ouvert.",
                 "variants": {
-                  "savage": "50 pris, pas de plafond : [50 ; +∞[."
+                  "savage": "50 pris, pas de plafond : [50, +∞[."
                 }
               }
             },
             {
               "id": "B",
-              "label": "]50 ; +∞[",
+              "label": "]50, +∞[",
               "feedback": {
                 "text": "À 50 € pile, la remise s'applique : la borne est prise. Le crochet de gauche doit l'entourer.",
                 "variants": {
@@ -401,7 +396,7 @@
             },
             {
               "id": "C",
-              "label": "[50 ; +∞]",
+              "label": "[50, +∞]",
               "feedback": {
                 "text": "La borne de gauche est juste, mais on ne ferme jamais sur l'infini : aucun achat ne coûte +∞ euros.",
                 "variants": {
@@ -423,18 +418,18 @@
           "choices": [
             {
               "id": "A",
-              "label": "[0 ; 2[",
+              "label": "[0, 2[",
               "correct": true,
               "feedback": {
                 "text": "Une durée part de 0, qui est possible, et 2 h pile est déjà payant : la borne de droite est exclue.",
                 "variants": {
-                  "savage": "0 possible, 2 h pile payant : [0 ; 2[."
+                  "savage": "0 possible, 2 h pile payant : [0, 2[."
                 }
               }
             },
             {
               "id": "B",
-              "label": "[0 ; 2]",
+              "label": "[0, 2]",
               "feedback": {
                 "text": "À 2 heures pile, ce n'est plus gratuit : « strictement moins de 2 » exclut 2. Le crochet de droite doit lui tourner le dos.",
                 "variants": {
@@ -445,9 +440,9 @@
             },
             {
               "id": "C",
-              "label": "]2 ; 0[",
+              "label": "]2, 0[",
               "feedback": {
-                "text": "Un intervalle s'écrit toujours de la plus petite borne à la plus grande : ici [0 ; 2[. Écrit à l'envers, il ne contient rien.",
+                "text": "Un intervalle s'écrit toujours de la plus petite borne à la plus grande : ici [0, 2[. Écrit à l'envers, il ne contient rien.",
                 "variants": {
                   "savage": "On écrit du petit vers le grand. À l'envers, l'intervalle est vide."
                 }
@@ -474,9 +469,9 @@
         {
           "id": "M2-REE-D02-C10-V01-E01",
           "question": {
-            "text": "Est-ce que 15 appartient à [15 ; 40[ ?",
+            "text": "Est-ce que 15 appartient à [15, 40[ ?",
             "variants": {
-              "savage": "15 ∈ [15 ; 40[ ?"
+              "savage": "15 ∈ [15, 40[ ?"
             }
           },
           "options": [
@@ -522,7 +517,7 @@
           "options": [
             {
               "id": "A",
-              "label": "]10 ; 25]",
+              "label": "]10, 25]",
               "correct": true,
               "feedback": {
                 "text": "10 exclu → crochet qui lui tourne le dos. 25 inclus → crochet qui l'entoure. Chaque borne est décidée séparément.",
@@ -533,18 +528,18 @@
             },
             {
               "id": "B",
-              "label": "[10 ; 25[",
+              "label": "[10, 25[",
               "feedback": {
-                "text": "C'est l'inverse des deux côtés : l'énoncé exclut 10 et inclut 25, donc ]10 ; 25].",
+                "text": "C'est l'inverse des deux côtés : l'énoncé exclut 10 et inclut 25, donc ]10, 25].",
                 "variants": {
-                  "savage": "Inversé. L'énoncé jette 10 et prend 25 : ]10 ; 25]."
+                  "savage": "Inversé. L'énoncé jette 10 et prend 25 : ]10, 25]."
                 }
               },
               "misconceptionId": "bracket_direction_confused"
             },
             {
               "id": "C",
-              "label": "]10 ; 25[",
+              "label": "]10, 25[",
               "feedback": {
                 "text": "25 est inclus par l'énoncé : son crochet doit l'entourer. Seul 10 est exclu.",
                 "variants": {
@@ -572,18 +567,18 @@
           "options": [
             {
               "id": "A",
-              "label": "]−∞ ; 8]",
+              "label": "]−∞, 8]",
               "correct": true,
               "feedback": {
                 "text": "« Au plus 8 » prend 8 et descend sans fin : crochet fermé sur 8, ouvert sur −∞.",
                 "variants": {
-                  "savage": "8 pris, descente infinie : ]−∞ ; 8]."
+                  "savage": "8 pris, descente infinie : ]−∞, 8]."
                 }
               }
             },
             {
               "id": "B",
-              "label": "[−∞ ; 8]",
+              "label": "[−∞, 8]",
               "feedback": {
                 "text": "On ne ferme jamais sur l'infini : aucun nombre ne vaut −∞, donc ce crochet reste ouvert.",
                 "variants": {
@@ -594,9 +589,9 @@
             },
             {
               "id": "C",
-              "label": "[8 ; +∞[",
+              "label": "[8, +∞[",
               "feedback": {
-                "text": "C'est l'inverse : [8 ; +∞[ veut dire « au moins 8 ». « Au plus 8 » descend, il ne monte pas.",
+                "text": "C'est l'inverse : [8, +∞[ veut dire « au moins 8 ». « Au plus 8 » descend, il ne monte pas.",
                 "variants": {
                   "savage": "Ça, c'est « au moins 8 ». « Au plus », ça descend."
                 }
@@ -619,9 +614,9 @@
             {
               "id": "M2-REE-D02-C10-V02-E01",
               "question": {
-                "text": "Est-ce que −3 appartient à ]−3 ; 12] ?",
+                "text": "Est-ce que −3 appartient à ]−3, 12] ?",
                 "variants": {
-                  "savage": "−3 ∈ ]−3 ; 12] ?"
+                  "savage": "−3 ∈ ]−3, 12] ?"
                 }
               },
               "options": [
@@ -667,7 +662,7 @@
               "options": [
                 {
                   "id": "A",
-                  "label": "[0 ; 6]",
+                  "label": "[0, 6]",
                   "correct": true,
                   "feedback": {
                     "text": "Les deux bornes sont prises, donc les deux crochets les entourent.",
@@ -678,7 +673,7 @@
                 },
                 {
                   "id": "B",
-                  "label": "]0 ; 6[",
+                  "label": "]0, 6[",
                   "feedback": {
                     "text": "Ces crochets-là tournent le dos aux deux bornes, donc ils les excluent. L'énoncé les inclut.",
                     "variants": {
@@ -689,11 +684,11 @@
                 },
                 {
                   "id": "C",
-                  "label": "[6 ; 0]",
+                  "label": "[6, 0]",
                   "feedback": {
-                    "text": "L'ordre compte : on écrit toujours la plus petite borne en premier, donc [0 ; 6].",
+                    "text": "L'ordre compte : on écrit toujours la plus petite borne en premier, donc [0, 6].",
                     "variants": {
-                      "savage": "Du petit vers le grand, toujours : [0 ; 6]."
+                      "savage": "Du petit vers le grand, toujours : [0, 6]."
                     }
                   },
                   "misconceptionId": "interval_written_backwards"
@@ -717,7 +712,7 @@
               "options": [
                 {
                   "id": "A",
-                  "label": "]4 ; +∞[",
+                  "label": "]4, +∞[",
                   "correct": true,
                   "feedback": {
                     "text": "4 est exclu par « strictement », et +∞ est ouvert parce qu'il ne s'atteint pas.",
@@ -728,7 +723,7 @@
                 },
                 {
                   "id": "B",
-                  "label": "[4 ; +∞[",
+                  "label": "[4, +∞[",
                   "feedback": {
                     "text": "« Strictement plus grand » exclut 4 : le crochet de gauche doit lui tourner le dos.",
                     "variants": {
@@ -739,7 +734,7 @@
                 },
                 {
                   "id": "C",
-                  "label": "]4 ; +∞]",
+                  "label": "]4, +∞]",
                   "feedback": {
                     "text": "On ne ferme jamais sur l'infini : aucun nombre ne vaut +∞.",
                     "variants": {
@@ -766,9 +761,9 @@
       "type": "declic-summary",
       "objective": "garder la règle des crochets, le point-virgule et le sort de l'infini",
       "text": {
-        "text": "🔥 À garder\nUn crochet qui ==entoure== la borne la prend ; un crochet qui lui ==tourne le dos== la laisse dehors.\n[3 ; 7] les deux · ]3 ; 7[ aucune · [3 ; 7[ la première seulement.\n« au moins », « au plus », « jusqu'à … compris » → borne prise.\n« plus de », « moins de », « strictement » → borne dehors.\nÉcriture attendue : un point-virgule entre les bornes, et la plus petite en premier.\n⚠️ Piège contrôle : ==on ne ferme jamais sur l'infini==. [2 ; +∞] n'existe pas, c'est [2 ; +∞[.",
+        "text": "🔥 À garder\nUn crochet qui ==entoure== la borne la prend ; un crochet qui lui ==tourne le dos== la laisse dehors.\n[3, 7] les deux · ]3, 7[ aucune · [3, 7[ la première seulement.\n« au moins », « au plus », « jusqu'à … compris » → borne prise.\n« plus de », « moins de », « strictement » → borne dehors.\nÉcriture : une virgule entre les bornes, la plus petite en premier — et un point-virgule quand les bornes sont des décimaux.\n⚠️ Piège contrôle : ==on ne ferme jamais sur l'infini==. [2, +∞] n'existe pas, c'est [2, +∞[.",
         "variants": {
-          "savage": "🔥 Ce qu'on garde\nCrochet qui ==entoure== : il prend. Crochet qui ==tourne le dos== : il jette.\n[3 ; 7] · ]3 ; 7[ · [3 ; 7[\n« au moins », « au plus », « compris » → pris.\n« plus de », « moins de », « strictement » → dehors.\nPoint-virgule entre les bornes, petite d'abord.\n⚠️ Piège contrôle : ==jamais fermé sur l'infini==. [2 ; +∞[, point."
+          "savage": "🔥 Ce qu'on garde\nCrochet qui ==entoure== : il prend. Crochet qui ==tourne le dos== : il jette.\n[3, 7] · ]3, 7[ · [3, 7[\n« au moins », « au plus », « compris » → pris.\n« plus de », « moins de », « strictement » → dehors.\nVirgule entre les bornes, petite d'abord. Point-virgule si elles sont décimales.\n⚠️ Piège contrôle : ==jamais fermé sur l'infini==. [2, +∞[, point."
         }
       },
       "actions": [
@@ -804,7 +799,7 @@
         },
         {
           "id": "ecriture",
-          "label": "L'écriture : point-virgule, ordre, infini",
+          "label": "L'écriture : virgule, ordre, infini",
           "remediation": {
             "type": "replay",
             "fromCardId": "M2-REE-D02-C06",

@@ -62,7 +62,12 @@ const fichier = join(DOSSIER, `${chapitreId}.txt`);
 // ------------------------------------------------------------------------------------------- créer
 if (mode === "--creer") {
   const s = data.source ?? {};
-  const deja = existsSync(fichier) ? lire(fichier).extraits : {};
+  // Régénérer ne doit jamais perdre ce qui a déjà été posé — ni les textes, ni les directives.
+  // (Au premier jet, `creer` restaurait les textes et effaçait les @code et @partage : un
+  // chapitre complet s'est retrouvé à moitié vide sans que rien ne le signale.)
+  const avant = existsSync(fichier) ? lire(fichier) : { extraits: {}, directives: {}, entete: {} };
+  const deja = avant.extraits;
+  const dejaDir = avant.directives ?? {};
   const lignes = [
     `# Extraits officiels — ${data.title} (${data.id})`,
     "#",
@@ -89,19 +94,27 @@ if (mode === "--creer") {
     "#",
     `# Source : ${s.bulletin ?? "?"} · NOR ${s.nor ?? "?"} · programme applicable ${s.applicationYear ?? "?"}`,
     "",
-    `page: ${s.page ?? ""}`,
-    `archive: ${s.archive ?? "content-briefs/_sources/BO26-maths-seconde.pdf"}`,
+    `page: ${avant.entete?.page || s.page || ""}`,
+    `archive: ${avant.entete?.archive || s.archive || "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf"}`,
+    // Le cadre de la section : ce que le programme dit de ce qui est nouveau et de ce qui est hors
+    // programme. Réécrit tel quel, sinon une régénération l'effacerait en silence.
+    ...(avant.entete?.cadre?.length ? avant.entete.cadre : (s.cadre ?? "").split("\n"))
+      .filter(Boolean)
+      .map((c) => `cadre: ${c}`),
     "",
   ];
   for (const m of data.mappings ?? []) {
     lignes.push(`## ${m.id}`);
     lignes.push(`# relevé actuel (à remplacer) : ${m.requirement}`);
     if (m.type === "transversal") lignes.push("# (exigence transversale)");
-    if (m.codeOfficiel) lignes.push(`@code ${m.codeOfficiel}`);
-    if (m.extraitDe) lignes.push(`@partage ${m.extraitDe}`);
-    if (m.facultatif) lignes.push("@facultatif");
+    const dir = dejaDir[m.id] ?? {};
+    const code = dir.code ?? m.codeOfficiel;
+    const partage = dir.partage ?? m.extraitDe;
+    if (code) lignes.push(`@code ${code}`);
+    if (partage) lignes.push(`@partage ${partage}`);
+    if (dir.facultatif || m.facultatif) lignes.push("@facultatif");
     lignes.push("");
-    lignes.push(m.extraitDe ? "" : (deja[m.id] ?? m.extrait ?? ""));
+    lignes.push(partage ? "" : (deja[m.id] ?? m.extrait ?? ""));
     lignes.push("");
     lignes.push("");
   }

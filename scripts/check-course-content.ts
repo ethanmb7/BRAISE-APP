@@ -4,8 +4,9 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { buildRegistry } from "../src/lib/course/buildRegistry.ts";
-import { coverageReport } from "../src/lib/course/validate.ts";
+import { coverageReport, officialText } from "../src/lib/course/validate.ts";
 import { toneWarnings } from "../src/lib/course/tone.ts";
+import { horsExtrait } from "../src/lib/course/programme.ts";
 
 const ROOT = join(import.meta.dirname, "..", "src", "content", "courses");
 
@@ -20,6 +21,7 @@ function jsonFiles(dir: string): string[] {
 const files: Record<string, unknown> = {};
 let broken = 0;
 let tone = 0;
+let hors = 0;
 for (const path of jsonFiles(ROOT)) {
   const name = path.slice(ROOT.length + 1);
   try {
@@ -48,6 +50,17 @@ for (const chapter of registry.chapters) {
       `    ${d.id} v${d.version} — ${d.cards.length} cartes, deck ${deck.id} (${deck.cards.length} cartes) · ${etat}`,
     );
   }
+  // Les mots des objectifs qu'on ne retrouve pas dans le texte officiel couvert. Avertissement :
+  // c'est une comparaison de mots, pas une lecture.
+  for (const d of declics) {
+    const dehors = horsExtrait(d, chapter);
+    if (dehors.length === 0) continue;
+    hors += dehors.length;
+    console.log(
+      `    ? ${d.id} — notions d'une autre exigence : ` +
+        dehors.map((h) => `${h.mot} (${h.vientDe})`).join(", "),
+    );
+  }
   // Le ton, en avertissement : il ne refuse rien, il dit où regarder.
   for (const d of declics) {
     for (const w of toneWarnings(d)) {
@@ -56,7 +69,8 @@ for (const chapter of registry.chapters) {
     }
   }
   // Le décompte des textes officiels : ce qui bloque la validation, visible sans le chercher.
-  const sansTexte = chapter.mappings.filter((m) => !m.extrait?.trim());
+  // Une exigence qui partage le texte d'une autre l'a bel et bien : on résout avant de compter.
+  const sansTexte = chapter.mappings.filter((m) => !officialText(m, chapter));
   if (sansTexte.length > 0) {
     console.log(
       `    ⚠ ${sansTexte.length}/${chapter.mappings.length} exigences sans texte officiel — ` +
@@ -68,6 +82,14 @@ for (const chapter of registry.chapters) {
       row.coveredBy.map((c) => `${c.declicId}: ${c.coverage}`).join(", ") || "pas encore couvert";
     console.log(`    ${row.mappingId} — ${by}`);
   }
+}
+
+if (hors > 0) {
+  console.log(
+    `\n? ${hors} notion(s) que le programme rattache à une exigence non couverte. Le contrôle` +
+      ` compare des mots, il ne comprend pas le sens, et il ne voit rien d'une notion que le` +
+      ` programme ne nomme nulle part : ça, c'est la relecture du professeur.`,
+  );
 }
 
 if (tone > 0) {

@@ -20,14 +20,14 @@
     {
       "id": "M2-REE-D02-REV-02",
       "order": 2,
-      "statement": "Dans un intervalle, les deux bornes se séparent par un point-virgule.",
+      "statement": "Le programme écrit les intervalles avec une virgule entre les bornes : [3, 7[.",
       "answer": "carre",
       "concept": "interval_notation",
       "difficulty": 1,
       "tags": ["Notation"],
       "feedback": {
-        "correct": "La virgule est déjà prise par les décimaux : [1,30 ; 2,50] contient deux nombres, pas quatre.",
-        "incorrect": "C'est bien un point-virgule : la virgule sert déjà à écrire les décimaux."
+        "correct": "C'est l'écriture du texte officiel. Le point-virgule sert quand les bornes sont des décimaux, parce que [1,30, 2,50] ne se lit pas.",
+        "incorrect": "Le programme écrit [a, b] et [a, +∞[. Le point-virgule est la variante qu'on emploie quand les bornes sont décimales."
       }
     },
     {
@@ -46,7 +46,7 @@
     {
       "id": "M2-REE-D02-REV-04",
       "order": 4,
-      "statement": "7 appartient à [3 ; 7[.",
+      "statement": "7 appartient à [3, 7[.",
       "answer": "intox",
       "concept": "closed_or_open_bound",
       "difficulty": 2,
@@ -55,13 +55,13 @@
         "correct": "Le crochet tourne le dos à 7 : écrite ou pas, la borne est exclue.",
         "incorrect": "7 est écrit, mais le crochet lui tourne le dos. 6,99 est dedans, 7 non."
       },
-      "correction": "7 n'appartient pas à [3 ; 7[ : la borne de droite est exclue.",
+      "correction": "7 n'appartient pas à [3, 7[ : la borne de droite est exclue.",
       "misconceptionId": "open_bound_includes_value"
     },
     {
       "id": "M2-REE-D02-REV-05",
       "order": 5,
-      "statement": "« x est au moins égal à 5 » s'écrit [5 ; +∞[.",
+      "statement": "« x est au moins égal à 5 » s'écrit [5, +∞[.",
       "answer": "carre",
       "concept": "infinite_bound",
       "difficulty": 2,
@@ -74,7 +74,7 @@
     {
       "id": "M2-REE-D02-REV-06",
       "order": 6,
-      "statement": "On peut écrire [2 ; +∞] quand il n'y a pas de limite par le haut.",
+      "statement": "On peut écrire [2, +∞] quand il n'y a pas de limite par le haut.",
       "answer": "intox",
       "concept": "infinite_bound",
       "difficulty": 3,
@@ -83,7 +83,7 @@
         "correct": "∞ n'est pas un nombre : rien ne l'atteint, donc son crochet reste ouvert.",
         "incorrect": "Un crochet fermé dit « cette valeur fait partie du lot ». Aucun nombre ne vaut +∞."
       },
-      "correction": "On écrit [2 ; +∞[ : le crochet de l'infini est toujours ouvert.",
+      "correction": "On écrit [2, +∞[ : le crochet de l'infini est toujours ouvert.",
       "misconceptionId": "infinity_is_a_number"
     },
     {
@@ -104,16 +104,16 @@
     {
       "id": "M2-REE-D02-REV-08",
       "order": 8,
-      "statement": "L'intervalle ]2 ; 0[ contient tous les nombres entre 0 et 2.",
+      "statement": "L'intervalle ]2, 0[ contient tous les nombres entre 0 et 2.",
       "answer": "intox",
       "concept": "interval_notation",
       "difficulty": 3,
       "tags": ["Ordre"],
       "feedback": {
-        "correct": "Un intervalle s'écrit de la plus petite borne à la plus grande : ]0 ; 2[. Écrit à l'envers, il ne contient rien.",
-        "incorrect": "L'ordre n'est pas décoratif : écrit à l'envers, l'intervalle est vide. Il faut ]0 ; 2[."
+        "correct": "Un intervalle s'écrit de la plus petite borne à la plus grande : ]0, 2[. Écrit à l'envers, il ne contient rien.",
+        "incorrect": "L'ordre n'est pas décoratif : écrit à l'envers, l'intervalle est vide. Il faut ]0, 2[."
       },
-      "correction": "On écrit ]0 ; 2[, de la plus petite borne à la plus grande.",
+      "correction": "On écrit ]0, 2[, de la plus petite borne à la plus grande.",
       "misconceptionId": "interval_written_backwards"
     }
   ]

@@ -16,88 +16,125 @@
       "Nombres réels",
       "Contenus",
       "Ensemble ℝ des nombres réels, droite numérique"
-    ]
+    ],
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "cadre": "Au cycle 4, les élèves ont étudié les inégalités pour comparer des valeurs numériques. Ils ont résolu des équations et des inéquations du premier degré. La notion d’intervalle, présentée comme ensemble de nombres vérifiant des inégalités, est nouvelle. Elle prolonge le travail mené au cycle 4 sur les inéquations.\nLa notation de la valeur absolue est introduite pour exprimer la distance entre deux nombres réels et caractériser les intervalles de centre donné. Toute autre utilisation est hors programme.\nles symboles ∀ et ∃ sont hors programme.",
+    "page": "p. 7 (vocabulaire ensembliste p. 4)"
   },
   "mappings": [
     {
       "id": "BO26-M2-REE-CONT-01",
       "requirement": "Ensemble ℝ des nombres réels, droite numérique.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C1",
+      "extrait": "Ensemble ℝ des nombres réels, droite numérique."
     },
     {
       "id": "BO26-M2-REE-CONT-02",
       "requirement": "Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ]–∞, a], [a, b].",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C2",
+      "extrait": "Intervalles de ℝ. Représentation graphique, notations du type [a, +∞[, ] –∞, a], [a, b], etc."
     },
     {
       "id": "BO26-M2-REE-CONT-03",
       "requirement": "Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C3",
+      "extrait": "Notation en valeur absolue |a| pour la distance de a à 0. Distance entre deux nombres réels."
     },
     {
       "id": "BO26-M2-REE-CONT-04",
       "requirement": "Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r].",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C4",
+      "extrait": "Inéquation du type |x – a| ⩽ r. Représentation graphique des solutions, intervalle [a – r, a + r]."
     },
     {
       "id": "BO26-M2-REE-CONT-05",
       "requirement": "Ensemble 𝔻 des nombres décimaux. Encadrement décimal d'un nombre réel à 10⁻ⁿ près.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C5",
+      "extrait": "Ensemble 𝔻 des nombres décimaux. Encadrement décimal d’un nombre réel à 10–n près. [À VÉRIFIER SUR LE PDF : l'exposant de 10, probablement 10 puissance moins n]"
     },
     {
       "id": "BO26-M2-REE-CONT-06",
       "requirement": "Ensemble ℚ des nombres rationnels. Nombres irrationnels ; exemples fournis par la géométrie, par exemple √2 et π.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-C6",
+      "extrait": "Ensemble ℚ des nombres rationnels. Nombres irrationnels ; exemples fournis par la géométrie, par exemple √2 et π."
     },
     {
       "id": "BO26-M2-REE-CAP-01",
       "requirement": "Lire l'abscisse d'un nombre réel sur une droite graduée et placer un nombre réel d'abscisse donnée.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-K1",
+      "extrait": "Lire l’abscisse d’un nombre réel sur une droite graduée et placer un nombre réel d’abscisse donnée."
     },
     {
       "id": "BO26-M2-REE-CAP-02",
       "requirement": "Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-K2",
+      "extrait": "Représenter un intervalle de la droite numérique. Déterminer si un nombre réel appartient à un intervalle donné."
     },
     {
       "id": "BO26-M2-REE-CAP-03",
       "requirement": "Donner un encadrement, d'amplitude donnée, d'un nombre réel par des décimaux.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-K3",
+      "extrait": "Donner un encadrement, d’amplitude donnée, d’un nombre réel par des décimaux."
     },
     {
       "id": "BO26-M2-REE-CAP-04",
       "requirement": "Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-K4",
+      "extrait": "Dans le cadre de la résolution de problèmes, arrondir en donnant le nombre de chiffres significatifs adapté à la situation étudiée."
     },
     {
       "id": "BO26-M2-REE-DEM-01",
       "requirement": "Le nombre rationnel 1/3 n'est pas décimal.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-D1",
+      "extrait": "Le nombre rationnel 1/3 n’est pas décimal. [À VÉRIFIER SUR LE PDF : la fraction, un tiers]"
     },
     {
       "id": "BO26-M2-REE-DEM-02",
       "requirement": "Le nombre réel √2 est irrationnel.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-D2",
+      "extrait": "Le nombre réel √2 est irrationnel."
     },
     {
       "id": "BO26-M2-REE-ALG-01",
       "requirement": "Déterminer par balayage un encadrement de √2 d'amplitude inférieure ou égale à 10⁻ⁿ.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-A1",
+      "extrait": "Déterminer par balayage un encadrement de √2 d’amplitude inférieure ou égale à 10–n. [À VÉRIFIER SUR LE PDF : l'exposant]"
     },
     {
       "id": "BO26-M2-REE-APF-01",
       "requirement": "Développement décimal illimité d'un nombre réel.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-P1",
+      "facultatif": true,
+      "extrait": "Développement décimal illimité d’un nombre réel."
     },
     {
       "id": "BO26-M2-REE-APF-02",
       "requirement": "Observation, sur des exemples, de la périodicité du développement décimal de nombres rationnels.",
-      "type": "direct"
+      "type": "direct",
+      "codeOfficiel": "REE-P2",
+      "facultatif": true,
+      "extrait": "Observation, sur des exemples, de la périodicité du développement décimal de nombres rationnels."
     },
     {
       "id": "BO26-M2-VEL-CONT-01",
       "requirement": "Appartenance à un ensemble, notation ∈. Inclusion d'ensembles, notation ⊂.",
-      "type": "transversal"
+      "type": "transversal",
+      "codeOfficiel": "VEL p.4",
+      "extrait": "Les élèves doivent connaitre les notions d’élément d’un ensemble, de sous-ensemble, d’ensemble vide, d’appartenance et d’inclusion, de réunion, d’intersection et de complémentaire et savoir utiliser les symboles de base correspondants : Ø, ∈, ⊂, ∩, ∪, {…}, ainsi que la notation des ensembles de nombres et des intervalles. Ils rencontrent également la notion de couple et celle de produit cartésien de deux ensembles."
     }
   ],
   "misconceptions": [

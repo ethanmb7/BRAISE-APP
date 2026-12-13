@@ -4,10 +4,7 @@
   "order": 1,
   "title": "Tous les nombres ne vivent pas dans la même boîte",
   "version": "1.0",
-  "targetDurationSec": [
-    150,
-    210
-  ],
+  "targetDurationSec": [150, 210],
   "difficulty": {
     "level": 1,
     "label": "introduction"
