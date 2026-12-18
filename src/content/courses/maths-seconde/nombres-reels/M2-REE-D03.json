@@ -1,0 +1,809 @@
+{
+  "id": "M2-REE-D03",
+  "chapterId": "M2-REE",
+  "order": 3,
+  "notion": "La valeur absolue",
+  "title": "L'écart, sans le signe",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 2,
+    "label": "Deux barres qui mesurent"
+  },
+  "objective": "Je sais calculer l'écart entre deux nombres et l'écrire avec des barres de valeur absolue.",
+  "prerequisites": ["M2-REE-D01"],
+  "detailedObjectives": [
+    "Calculer l'écart entre deux nombres, même de part et d'autre de zéro.",
+    "Dire pourquoi un écart ne peut pas être négatif.",
+    "Lire et écrire |a| comme la distance de a à zéro.",
+    "Écrire la distance entre deux réels : |a − b|, et savoir que |b − a| donne la même chose.",
+    "Ne pas confondre |a − b| avec |a| − |b|."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-03",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CONT-01",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "distance_from_signed_difference",
+    "distance_counts_both_ends",
+    "distance_depends_on_order",
+    "abs_of_difference_vs_difference_of_abs",
+    "abs_value_can_be_negative",
+    "abs_equation_one_solution"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D03-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par un écart qui traverse zéro, sans notation",
+      "text": {
+        "text": "Parking souterrain. Tu sors de l'ascenseur au niveau −3, ton scooter est au niveau 2. Tu montes de combien d'étages ?",
+        "variants": {
+          "savage": "Toi au niveau −3, ton scooter au niveau 2. Tu montes de combien ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "5 étages.",
+          "correct": true,
+          "feedback": {
+            "text": "Tu as compté l'écart : 3 étages pour remonter jusqu'au 0, puis 2 de plus. 3 + 2 = 5.",
+            "variants": {
+              "savage": "3 pour remonter au 0, 2 au-dessus. 5."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "1 étage.",
+          "feedback": {
+            "text": "Ça, c'est ce que donne la soustraction écrite telle quelle : 2 − 3 = −1. Mais le niveau de départ est −3, pas 3 : il est en dessous du 0, et il faut d'abord remonter jusqu'à lui.",
+            "variants": {
+              "savage": "C'est 2 − 3 = −1, en oubliant que le départ est sous le 0. Il faut d'abord remonter de 3."
+            }
+          },
+          "misconceptionId": "distance_from_signed_difference"
+        },
+        {
+          "id": "C",
+          "label": "6 étages.",
+          "feedback": {
+            "text": "Tu as compté les niveaux où tu passes, pas les montées entre eux : il y a 6 niveaux de −3 à 2, mais 5 étages à monter. Un escalier a toujours une marche de moins que de paliers.",
+            "variants": {
+              "savage": "6 niveaux traversés, mais 5 montées. Un escalier a une marche de moins que de paliers."
+            }
+          },
+          "misconceptionId": "distance_counts_both_ends"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer le geste qui vient d'être fait : mesurer un écart sur la droite",
+      "text": {
+        "text": "Ce que tu viens de faire, c'est mesurer un ==écart== sur la droite numérique.\nDe −3 à 0 : 3. De 0 à 2 : 2. En tout : 5.\nEt si tu redescends de 2 à −3, c'est encore 5. L'écart ne sait pas dans quel sens tu vas.",
+        "variants": {
+          "savage": "Tu viens de mesurer un ==écart==.\n−3 → 0 : 3. 0 → 2 : 2. Total 5.\nDans l'autre sens, toujours 5. L'écart se fiche du sens."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D03-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster avec la soustraction écrite, qui change de signe quand on inverse l'ordre",
+      "text": {
+        "text": "Deux maisons, numéros 7 et 12. On écrit 12 − 7 = 5. Dans l'autre sens, on écrit 7 − 12 = −5. L'écart entre les deux maisons a changé ?",
+        "variants": {
+          "savage": "12 − 7 = 5, mais 7 − 12 = −5. L'écart a changé ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non, c'est 5 dans les deux cas.",
+          "correct": true,
+          "feedback": {
+            "text": "La soustraction change de signe quand on inverse l'ordre, l'écart non. Il y a 5 maisons d'écart, qu'on parte du 7 ou du 12.",
+            "variants": {
+              "savage": "La soustraction change de signe, l'écart non. 5 dans les deux sens."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, −5 : on va dans l'autre sens.",
+          "feedback": {
+            "text": "Le sens, la soustraction le garde en mémoire avec son signe — et c'est utile ailleurs. Mais une distance entre deux maisons ne peut pas valoir −5 : il n'existe pas de « moins cinq maisons ».",
+            "variants": {
+              "savage": "La soustraction garde le sens, oui. Mais « −5 maisons » n'existe pas."
+            }
+          },
+          "misconceptionId": "abs_value_can_be_negative"
+        },
+        {
+          "id": "C",
+          "label": "Oui, l'ordre compte : ce sont deux écarts différents.",
+          "feedback": {
+            "text": "Si l'ordre comptait, la maison 7 serait plus loin de la 12 que la 12 ne l'est de la 7. La rue, elle, ne change pas de longueur selon le côté par lequel on la regarde.",
+            "variants": {
+              "savage": "Alors la 7 serait plus loin de la 12 que l'inverse. La rue ne rétrécit pas selon le sens."
+            }
+          },
+          "misconceptionId": "distance_depends_on_order"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser la règle générale : la valeur absolue est la distance à zéro, la distance entre deux réels est |a − b|",
+      "text": {
+        "text": "D'où les ==deux barres==.\n|a| est la distance de a à 0 : |−3| vaut 3, |2| vaut 2, |0| vaut 0.\nLa distance entre deux réels a et b, c'est ==|a − b|== — on soustrait, puis on jette le signe.\nEt comme on jette le signe, |a − b| et |b − a| donnent toujours la même chose.",
+        "variants": {
+          "savage": "D'où les ==deux barres==.\n|a| = distance de a à 0. |−3| vaut 3, |2| vaut 2.\nDistance entre a et b : ==|a − b|==. On soustrait, on jette le signe.\nDonc |a − b| et |b − a|, pareil."
+        }
+      },
+      "visual": {
+        "kind": "number-line",
+        "min": -4,
+        "max": 3,
+        "step": 1,
+        "points": [
+          { "value": -3, "label": "−3" },
+          { "value": 2, "label": "2" }
+        ],
+        "interval": { "from": -3, "to": 2 },
+        "ariaLabel": "Une droite graduée de −4 à 3. Deux points marqués, en −3 et en 2, et la bande qui les relie : l'écart vaut 5.",
+        "caption": "|−3 − 2| = 5"
+      }
+    },
+    {
+      "id": "M2-REE-D03-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser que la distance soit la différence des valeurs absolues",
+      "text": {
+        "text": "Quelqu'un cherche la distance entre −3 et 2. Il écrit : « je prends les valeurs absolues, 3 et 2, et je soustrais : 3 − 2 = 1 ». C'est juste ?",
+        "variants": {
+          "savage": "« Valeurs absolues d'abord : 3 et 2, puis 3 − 2 = 1. » C'est la distance entre −3 et 2 ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : les barres se mettent autour de la soustraction, pas avant.",
+          "correct": true,
+          "feedback": {
+            "text": "L'ordre des gestes change tout : d'abord la soustraction, ensuite on jette le signe. −3 − 2 = −5, et la distance est 5.",
+            "variants": {
+              "savage": "D'abord soustraire, ensuite jeter le signe. −3 − 2 = −5, donc 5."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, la distance vaut 1.",
+          "feedback": {
+            "text": "C'est tentant, parce que les deux calculs se ressemblent. Mais regarde la droite : entre −3 et 2 il y a visiblement plus d'un pas. Les barres s'écrivent autour de la soustraction entière.",
+            "variants": {
+              "savage": "Regarde la droite : entre −3 et 2 il y a plus d'un pas. Les barres entourent toute la soustraction."
+            }
+          },
+          "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+        },
+        {
+          "id": "C",
+          "label": "Non, mais il suffit d'additionner : 3 + 2 = 5.",
+          "feedback": {
+            "text": "Ici ça tombe juste, parce que −3 et 2 sont de part et d'autre de zéro. Essaie entre 3 et 2 : l'addition donnerait 5 alors que l'écart est 1. La méthode qui marche toujours reste |a − b|.",
+            "variants": {
+              "savage": "Ça marche ici parce qu'ils encadrent zéro. Entre 3 et 2, ça donnerait 5 au lieu de 1. |a − b| marche toujours."
+            }
+          },
+          "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": -4,
+        "max": 3,
+        "step": 1,
+        "points": [
+          { "value": -3, "label": "−3" },
+          { "value": 2, "label": "2" }
+        ],
+        "interval": { "from": -3, "to": 2 },
+        "ariaLabel": "La même droite graduée : la bande entre −3 et 2 couvre cinq pas, pas un seul.",
+        "caption": "cinq pas, pas un"
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D03-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "donner le mot officiel, la lecture à voix haute et les deux cas limites",
+      "text": {
+        "text": "Le mot du programme : ==valeur absolue==. |a| se lit « valeur absolue de a ».\nDeux choses à savoir dire en contrôle :\n• une valeur absolue n'est ==jamais négative== — le plus petit résultat possible est 0 ;\n• |a| = 0 arrive pour un seul nombre, a = 0. Partout ailleurs, c'est strictement positif.\nEt deux nombres opposés ont la même valeur absolue : |7| et |−7| valent tous les deux 7.",
+        "variants": {
+          "savage": "Le mot officiel : ==valeur absolue==. |a| se lit « valeur absolue de a ».\n• jamais ==négative==, minimum 0 ;\n• |a| = 0 pour un seul nombre : a = 0.\nDeux opposés, même valeur absolue : |7| et |−7| font 7."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D03-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "calculer seule un écart entre deux négatifs",
+      "text": {
+        "text": "À toi. Deux niveaux de parking, −7 et −2. Quel est l'écart ?",
+        "variants": {
+          "savage": "À toi : écart entre −7 et −2 ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "5",
+          "correct": true,
+          "feedback": {
+            "text": "−7 − (−2) = −5, et on jette le signe : 5. Autrement dit, du niveau −7 il faut monter de 5 étages pour arriver au −2.",
+            "variants": {
+              "savage": "−7 − (−2) = −5 → 5. Cinq étages à monter."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "9",
+          "feedback": {
+            "text": "9, c'est 7 + 2 : l'addition des valeurs absolues. Elle ne marche que quand les deux nombres encadrent zéro, et ici ils sont tous les deux en dessous.",
+            "variants": {
+              "savage": "9 = 7 + 2. L'addition ne marche que si zéro est entre les deux. Ici, non."
+            }
+          },
+          "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+        },
+        {
+          "id": "C",
+          "label": "−5",
+          "feedback": {
+            "text": "La soustraction donne bien −5, c'est l'avant-dernière étape. Il reste à jeter le signe : un écart entre deux étages ne vaut pas « moins cinq ».",
+            "variants": {
+              "savage": "−5, c'est l'étape d'avant. Jette le signe : 5."
+            }
+          },
+          "misconceptionId": "abs_value_can_be_negative"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "lire une écriture en valeur absolue et la traduire en phrase",
+      "text": {
+        "text": "Autre forme : on t'écrit |x − 4| = 3. Qu'est-ce que ça raconte sur x ?",
+        "variants": {
+          "savage": "|x − 4| = 3. Ça dit quoi sur x ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "x est à une distance de 3 du nombre 4.",
+          "correct": true,
+          "feedback": {
+            "text": "C'est exactement la lecture attendue : les barres mesurent l'écart entre x et 4, et cet écart vaut 3. Deux nombres conviennent, un de chaque côté : 1 et 7.",
+            "variants": {
+              "savage": "Écart entre x et 4 : 3. Donc x vaut 1 ou 7, un de chaque côté."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "x vaut 3 de moins que 4, donc x = 1.",
+          "feedback": {
+            "text": "1 est une des deux réponses, mais tu as choisi un seul côté. Les barres ne disent pas de quel côté : 7 est aussi à une distance de 3 du nombre 4.",
+            "variants": {
+              "savage": "1 marche, mais 7 aussi. Les barres ne choisissent pas de côté."
+            }
+          },
+          "misconceptionId": "abs_equation_one_solution"
+        },
+        {
+          "id": "C",
+          "label": "x − 4 vaut 3, et seulement 3.",
+          "feedback": {
+            "text": "Sans les barres, ce serait ça. Avec les barres, x − 4 peut aussi valoir −3 : ce qui est imposé, c'est l'écart, pas le sens.",
+            "variants": {
+              "savage": "Sans barres, oui. Avec barres, x − 4 peut valoir −3 aussi."
+            }
+          },
+          "misconceptionId": "abs_equation_one_solution"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer l'écart à un contexte entièrement différent",
+      "text": {
+        "text": "Changement de décor : un radar est au kilomètre 112 d'une autoroute, ta voiture au kilomètre 98. Quelle distance vous sépare ?",
+        "variants": {
+          "savage": "Radar au km 112, toi au km 98. Distance ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "14 km",
+          "correct": true,
+          "feedback": {
+            "text": "98 − 112 = −14, et la distance est 14 km. Le signe disait seulement que le radar est devant toi, pas derrière.",
+            "variants": {
+              "savage": "98 − 112 = −14 → 14 km. Le signe disait juste « devant toi »."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "−14 km",
+          "feedback": {
+            "text": "C'est la soustraction avant les barres. Un panneau ne peut pas annoncer « radar dans −14 km » : il reste à jeter le signe.",
+            "variants": {
+              "savage": "« Radar dans −14 km » ne s'écrit sur aucun panneau. Jette le signe."
+            }
+          },
+          "misconceptionId": "abs_value_can_be_negative"
+        },
+        {
+          "id": "C",
+          "label": "210 km",
+          "feedback": {
+            "text": "210, c'est 98 + 112 : l'addition. Elle ne mesure un écart que lorsque les deux repères sont de part et d'autre du zéro, et ici ils sont du même côté.",
+            "variants": {
+              "savage": "210 = 98 + 112. L'addition ne marche que si zéro est entre les deux."
+            }
+          },
+          "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Autre décor : au petit matin il fait −6 °C, l'après-midi 9 °C. De combien de degrés la température a-t-elle grimpé ?",
+            "variants": {
+              "savage": "−6 °C le matin, 9 °C l'après-midi. Ça a grimpé de combien ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "15 °C",
+              "correct": true,
+              "feedback": {
+                "text": "6 degrés pour remonter jusqu'à 0, puis 9 au-dessus : 6 + 9 = 15. Le thermomètre a traversé le zéro, c'est pour ça que l'écart est plus grand que chacun des deux nombres.",
+                "variants": {
+                  "savage": "6 pour atteindre 0, puis 9. 6 + 9 = 15. Le zéro a été traversé."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "3 °C",
+              "feedback": {
+                "text": "3, c'est 9 − 6 : la soustraction faite comme si le matin avait été à +6. Il était à −6, en dessous du zéro, donc il y a 6 degrés de plus à parcourir.",
+                "variants": {
+                  "savage": "9 − 6 = 3 suppose un matin à +6. Il était à −6 : six degrés de plus à monter."
+                }
+              },
+              "misconceptionId": "distance_from_signed_difference"
+            },
+            {
+              "id": "C",
+              "label": "9 °C",
+              "feedback": {
+                "text": "9, c'est la température de l'après-midi, pas la montée. La montée se compte depuis le point de départ, et le départ était sous zéro.",
+                "variants": {
+                  "savage": "9, c'est l'arrivée, pas la montée. Le départ était sous zéro."
+                }
+              },
+              "misconceptionId": "distance_from_signed_difference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : valeur absolue d'un nombre, distance entre deux réels, nombre de solutions",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D03-C10-V01-E01",
+          "question": {
+            "text": "Que vaut |−9| ?",
+            "variants": {
+              "savage": "|−9| = ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "9",
+              "correct": true,
+              "feedback": {
+                "text": "La distance de −9 à zéro est 9. Les barres rendent tout positif.",
+                "variants": {
+                  "savage": "Distance de −9 à 0 : 9. Les barres rendent positif."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "−9",
+              "feedback": {
+                "text": "Une valeur absolue n'est jamais négative : c'est une distance, et une distance ne descend pas sous zéro.",
+                "variants": {
+                  "savage": "Jamais négative : c'est une distance."
+                }
+              },
+              "misconceptionId": "abs_value_can_be_negative"
+            }
+          ],
+          "conceptId": "absolute_value_to_zero",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C04",
+            "toCardId": "M2-REE-D03-C06"
+          }
+        },
+        {
+          "id": "M2-REE-D03-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Quelle est la distance entre 5 et −2 ?",
+            "variants": {
+              "savage": "Distance entre 5 et −2 ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "7",
+              "correct": true,
+              "feedback": {
+                "text": "5 − (−2) = 7. Les deux nombres encadrent zéro, donc l'écart vaut 5 + 2.",
+                "variants": {
+                  "savage": "5 − (−2) = 7. Zéro est entre les deux, donc 5 + 2."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "3",
+              "feedback": {
+                "text": "3, c'est 5 − 2 : la soustraction des valeurs absolues, faite avant les barres au lieu d'après. D'abord la soustraction 5 − (−2), ensuite seulement on jette le signe.",
+                "variants": {
+                  "savage": "3 = 5 − 2 : barres mises trop tôt. Soustraire d'abord : 5 − (−2) = 7."
+                }
+              },
+              "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+            },
+            {
+              "id": "C",
+              "label": "−7",
+              "feedback": {
+                "text": "Le calcul est bon, il reste la dernière étape : une distance ne garde pas le signe. C'est 7.",
+                "variants": {
+                  "savage": "Calcul bon, signe à jeter : 7."
+                }
+              },
+              "misconceptionId": "abs_value_can_be_negative"
+            }
+          ],
+          "conceptId": "distance_between_reals",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C04",
+            "toCardId": "M2-REE-D03-C05"
+          }
+        },
+        {
+          "id": "M2-REE-D03-C10-V01-E03",
+          "question": {
+            "text": "Combien de nombres vérifient |x| = 6 ?",
+            "variants": {
+              "savage": "|x| = 6 : combien de x ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Deux : 6 et −6.",
+              "correct": true,
+              "feedback": {
+                "text": "Deux nombres sont à une distance de 6 de zéro, un de chaque côté. Les barres donnent l'écart, jamais le côté.",
+                "variants": {
+                  "savage": "Un de chaque côté : 6 et −6. Les barres ne disent pas le côté."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Un seul : 6.",
+              "feedback": {
+                "text": "6 convient, mais −6 aussi : lui aussi est à 6 pas de zéro. Une équation avec des barres a presque toujours deux réponses.",
+                "variants": {
+                  "savage": "−6 est aussi à 6 pas de zéro. Deux réponses."
+                }
+              },
+              "misconceptionId": "abs_equation_one_solution"
+            },
+            {
+              "id": "C",
+              "label": "Aucun, puisque |x| est positif.",
+              "feedback": {
+                "text": "|x| est bien positif, et 6 l'est aussi : il n'y a aucune contradiction. C'est |x| = −6 qui n'aurait eu aucune réponse.",
+                "variants": {
+                  "savage": "6 est positif, pas de contradiction. C'est |x| = −6 qui n'aurait rien donné."
+                }
+              },
+              "misconceptionId": "abs_value_can_be_negative"
+            }
+          ],
+          "conceptId": "absolute_value_to_zero",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C06",
+            "toCardId": "M2-REE-D03-C08"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D03-C10-V02-E01",
+              "question": {
+                "text": "Que vaut |0| ?",
+                "variants": {
+                  "savage": "|0| = ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "0",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Zéro est à une distance nulle de lui-même. C'est le seul nombre dont la valeur absolue vaut 0.",
+                    "variants": {
+                      "savage": "Distance de 0 à 0 : nulle. Le seul dans ce cas."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Ça ne veut rien dire.",
+                  "feedback": {
+                    "text": "Ça marche très bien : zéro est un nombre comme un autre, et sa distance à zéro vaut 0. C'est même le minimum qu'une valeur absolue peut atteindre.",
+                    "variants": {
+                      "savage": "Si : la distance de 0 à 0 vaut 0. C'est le minimum possible."
+                    }
+                  },
+                  "misconceptionId": "abs_value_can_be_negative"
+                }
+              ],
+              "conceptId": "absolute_value_to_zero"
+            },
+            {
+              "id": "M2-REE-D03-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "Quelle est la distance entre −8 et −1 ?",
+                "variants": {
+                  "savage": "Distance entre −8 et −1 ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "7",
+                  "correct": true,
+                  "feedback": {
+                    "text": "−8 − (−1) = −7, puis on jette le signe : 7. Les deux sont du même côté de zéro, donc l'écart est la différence, pas la somme.",
+                    "variants": {
+                      "savage": "−8 − (−1) = −7 → 7. Même côté de zéro : différence, pas somme."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "9",
+                  "feedback": {
+                    "text": "9, c'est 8 + 1 : l'addition des valeurs absolues. Elle ne mesure l'écart que quand zéro est entre les deux nombres, et ici les deux sont négatifs.",
+                    "variants": {
+                      "savage": "9 = 8 + 1. L'addition suppose zéro entre les deux. Ici, non."
+                    }
+                  },
+                  "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+                },
+                {
+                  "id": "C",
+                  "label": "−7",
+                  "feedback": {
+                    "text": "Le calcul est bon jusqu'au bout, le signe reste à jeter. Un écart entre deux nombres vaut 7, pas « moins sept ».",
+                    "variants": {
+                      "savage": "Calcul bon, signe en trop : 7."
+                    }
+                  },
+                  "misconceptionId": "abs_value_can_be_negative"
+                }
+              ],
+              "conceptId": "distance_between_reals"
+            },
+            {
+              "id": "M2-REE-D03-C10-V02-E03",
+              "question": {
+                "text": "|x − 10| = 2. Quels sont les x possibles ?",
+                "variants": {
+                  "savage": "|x − 10| = 2 : les x ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "8 et 12",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Deux pas avant 10, deux pas après : 8 et 12. Les barres imposent l'écart à 10, pas le côté.",
+                    "variants": {
+                      "savage": "Deux pas de part et d'autre de 10 : 8 et 12."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "12 seulement",
+                  "feedback": {
+                    "text": "12 est à 2 de 10, c'est vrai. Mais 8 aussi, de l'autre côté — et les barres ne disent pas de quel côté chercher.",
+                    "variants": {
+                      "savage": "12 marche, 8 aussi. Les barres ne choisissent pas de côté."
+                    }
+                  },
+                  "misconceptionId": "abs_equation_one_solution"
+                },
+                {
+                  "id": "C",
+                  "label": "2 et 10",
+                  "feedback": {
+                    "text": "Ce sont les deux nombres écrits dans l'énoncé, pas les réponses. 10 est le point de référence et 2 est l'écart imposé ; les x cherchés sont à 2 de 10.",
+                    "variants": {
+                      "savage": "Ce sont les nombres de l'énoncé : 10 le repère, 2 l'écart. Les x sont à 2 de 10."
+                    }
+                  },
+                  "misconceptionId": "abs_equation_one_solution"
+                }
+              ],
+              "conceptId": "absolute_value_to_zero"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D03-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder la distance à zéro, la distance entre deux réels et l'ordre des gestes",
+      "text": {
+        "text": "🔥 À garder\n|a| est la ==distance de a à zéro==. Jamais négative, nulle seulement pour a = 0.\nDistance entre deux réels : ==|a − b|==, et |b − a| donne la même chose.\nDeux opposés ont la même valeur absolue : |7| et |−7| valent 7.\n⚠️ Piège contrôle : les barres s'écrivent autour de la soustraction, pas avant. Entre 5 et −2 la distance est 7, pas 3.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\n|a| = ==distance à zéro==. Jamais négative.\nEntre deux réels : ==|a − b|==. Même chose dans l'autre sens.\n|7| = |−7| = 7.\n⚠️ Piège contrôle : barres autour de la soustraction, pas avant. Entre 5 et −2 : 7, pas 3."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "ecart",
+          "label": "Compter un écart qui traverse zéro",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C01",
+            "toCardId": "M2-REE-D03-C02"
+          }
+        },
+        {
+          "id": "signe",
+          "label": "Pourquoi une distance n'est jamais négative",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C03",
+            "toCardId": "M2-REE-D03-C04"
+          }
+        },
+        {
+          "id": "ordre",
+          "label": "L'ordre des gestes : soustraire, puis jeter le signe",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C05",
+            "toCardId": "M2-REE-D03-C05"
+          }
+        },
+        {
+          "id": "lecture",
+          "label": "Lire |x − a| = r",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D03-C08",
+            "toCardId": "M2-REE-D03-C08"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D03-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont la distance entre deux réels : les barres sont tenues. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "L'ordre des gestes n'est pas encore automatique : soustraire d'abord, jeter le signe ensuite. On revoit le point qui coince, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D03-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
+}

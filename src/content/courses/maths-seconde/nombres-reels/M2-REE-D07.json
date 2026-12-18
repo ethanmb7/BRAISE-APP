@@ -1,0 +1,770 @@
+{
+  "id": "M2-REE-D07",
+  "chapterId": "M2-REE",
+  "order": 7,
+  "notion": "Rationnels et irrationnels",
+  "title": "Les nombres qui refusent la fraction",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 3,
+    "label": "Une frontière qui ne se voit pas"
+  },
+  "objective": "Je sais ce qu'est un nombre rationnel, et je reconnais un irrationnel comme √2 ou π.",
+  "prerequisites": ["M2-REE-D05"],
+  "detailedObjectives": [
+    "Dire qu'un rationnel est un nombre qui s'écrit comme une fraction de deux entiers.",
+    "Savoir qu'une écriture décimale sans fin ne suffit pas à rendre un nombre irrationnel.",
+    "Citer deux irrationnels que la géométrie fournit : √2 et π.",
+    "Savoir que 22/7 et 3,14 sont des approximations de π, pas π.",
+    "Savoir que toutes les racines carrées ne sont pas irrationnelles."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-06",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CONT-05",
+      "coverage": "introduced_and_practised"
+    },
+    {
+      "mappingId": "BO26-M2-VEL-CONT-01",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "infinite_decimals_means_irrational",
+    "pi_equals_22_over_7",
+    "every_square_root_is_irrational",
+    "irrational_means_unknown_value"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D07-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par la confrontation entre π et son approximation la plus célèbre",
+      "text": {
+        "text": "Ton pote affirme que π vaut 22/7. Sa calculatrice affiche 3,142857… pour 22/7, et 3,141592… pour π. Même nombre ?",
+        "variants": {
+          "savage": "« π = 22/7 ». L'écran dit 3,142857… et 3,141592…. Même nombre ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : ils se séparent dès le troisième chiffre après la virgule.",
+          "correct": true,
+          "feedback": {
+            "text": "3,142 contre 3,141 : la différence est petite, mais elle existe. Deux nombres qui diffèrent quelque part sont deux nombres différents, même si l'écart tient sur un millième.",
+            "variants": {
+              "savage": "3,142 contre 3,141. Petit écart, mais écart quand même."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, 22/7 est la valeur exacte de π.",
+          "feedback": {
+            "text": "C'est l'approximation la plus célèbre de l'histoire, et elle est excellente — d'où la confusion. Mais regarde le troisième chiffre : 2 d'un côté, 1 de l'autre. Ce n'est déjà plus le même nombre.",
+            "variants": {
+              "savage": "Excellente approximation, pas une égalité. Troisième chiffre : 2 contre 1."
+            }
+          },
+          "misconceptionId": "pi_equals_22_over_7"
+        },
+        {
+          "id": "C",
+          "label": "Impossible à dire : π n'a pas de valeur.",
+          "feedback": {
+            "text": "π a une valeur parfaitement déterminée : c'est le rapport entre le tour d'un cercle et son diamètre, et il est le même pour tous les cercles. Ce qu'il n'a pas, c'est une écriture à virgule qui s'arrête.",
+            "variants": {
+              "savage": "π a une valeur très précise : tour d'un cercle divisé par son diamètre. Ce qui lui manque, c'est une écriture qui s'arrête."
+            }
+          },
+          "misconceptionId": "irrational_means_unknown_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer ce qui vient d'être constaté : une fraction peut approcher π sans l'atteindre",
+      "text": {
+        "text": "Ce que tu viens de voir, c'est qu'une fraction peut ==approcher== π d'extrêmement près sans jamais l'==atteindre==.\n22/7 est bon jusqu'au centième. 355/113 est bon jusqu'au millionième. Et aucune des deux n'est π.\nOn peut continuer indéfiniment : pour chaque fraction, il reste un écart. C'est exactement ça, être irrationnel.",
+        "variants": {
+          "savage": "Une fraction peut ==approcher== π sans jamais l'==atteindre==.\n22/7 : bon au centième. 355/113 : bon au millionième. Aucune n'est π.\nPour chaque fraction, il reste un écart. C'est ça, être irrationnel."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D07-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster avec un nombre à décimales infinies qui, lui, s'écrit en fraction",
+      "text": {
+        "text": "Autre nombre à décimales sans fin : 0,3333… Lui aussi refuse de s'écrire en fraction ?",
+        "variants": {
+          "savage": "0,3333…, décimales sans fin. Lui aussi refuse la fraction ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : c'est 1/3, une fraction toute simple.",
+          "correct": true,
+          "feedback": {
+            "text": "Et ça casse le réflexe le plus répandu : avoir des décimales à l'infini n'empêche pas d'être une fraction. Ce qui compte, c'est l'existence de la fraction, pas la longueur de l'écriture à virgule.",
+            "variants": {
+              "savage": "C'est 1/3. Les décimales infinies n'empêchent pas d'être une fraction."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, comme π : ses décimales ne s'arrêtent jamais.",
+          "feedback": {
+            "text": "Les deux se ressemblent de l'extérieur, c'est le piège de ce chapitre. Mais 0,3333… se divise proprement : trois fois un tiers font exactement 1. Aucune fraction ne fait ça avec π.",
+            "variants": {
+              "savage": "Même allure, pas même nature. Trois tiers font exactement 1. Rien ne fait ça avec π."
+            }
+          },
+          "misconceptionId": "infinite_decimals_means_irrational"
+        },
+        {
+          "id": "C",
+          "label": "Non, parce que 0,3333… finit par s'arrêter quelque part.",
+          "feedback": {
+            "text": "Il ne s'arrête jamais, et pourtant il est bien une fraction. Les deux choses cohabitent sans problème : c'est l'écriture qui est infinie, pas le nombre qui est mystérieux.",
+            "variants": {
+              "savage": "Il ne s'arrête jamais, et c'est quand même une fraction. Les deux vont ensemble."
+            }
+          },
+          "misconceptionId": "infinite_decimals_means_irrational"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser les deux définitions et la place des ensembles",
+      "text": {
+        "text": "Un nombre ==rationnel== est un nombre qui s'écrit comme une fraction de deux entiers, le dénominateur non nul. Ils forment l'ensemble ℚ.\nUn nombre réel qui n'y arrive pas est dit ==irrationnel==. Il n'y a pas de troisième cas : un réel est rationnel, ou il ne l'est pas.\nEt la géométrie en fournit sans effort : la diagonale d'un carré de côté 1 vaut √2, et le tour d'un cercle divisé par son diamètre vaut π. Ces deux-là sont irrationnels.",
+        "variants": {
+          "savage": "==Rationnel== : s'écrit en fraction de deux entiers. Ensemble ℚ.\n==Irrationnel== : un réel qui n'y arrive pas. Pas de troisième cas.\nLa géométrie en fournit : √2 est la diagonale du carré de côté 1, π le tour d'un cercle sur son diamètre."
+        }
+      },
+      "visual": {
+        "kind": "nested-boxes",
+        "boxes": [
+          {
+            "label": "ℝ",
+            "children": [
+              {
+                "label": "ℚ",
+                "children": [{ "label": "𝔻", "children": [{ "label": "ℤ" }] }]
+              },
+              { "label": "irrationnels : √2, π" }
+            ]
+          }
+        ],
+        "ariaLabel": "Une grande boîte ℝ contenant deux parties : la boîte ℚ, qui contient 𝔻 puis ℤ, et à côté une zone des irrationnels où figurent racine de 2 et pi.",
+        "caption": "ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ"
+      }
+    },
+    {
+      "id": "M2-REE-D07-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser que toute racine carrée soit irrationnelle",
+      "text": {
+        "text": "Quelqu'un retient : « dès qu'il y a un symbole racine, le nombre est irrationnel ». Qu'est-ce que ça donne pour √9 ?",
+        "variants": {
+          "savage": "« Un symbole racine ⇒ irrationnel ». Et √9 alors ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "√9 vaut 3 : c'est un entier, donc un rationnel.",
+          "correct": true,
+          "feedback": {
+            "text": "Le symbole ne décide de rien : c'est le résultat qui compte. 3 × 3 = 9, donc √9 vaut 3, qui s'écrit 3/1. Un entier est toujours rationnel.",
+            "variants": {
+              "savage": "Le symbole ne décide rien, le résultat si. 3 × 3 = 9 → √9 = 3 = 3/1."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "√9 est irrationnel, comme √2.",
+          "feedback": {
+            "text": "La règle a l'air de marcher parce que les racines qu'on croise en cours sont souvent irrationnelles. Mais 9 est un carré parfait : sa racine tombe pile sur 3, et 3 est aussi rationnel qu'un nombre peut l'être.",
+            "variants": {
+              "savage": "9 est un carré parfait : sa racine tombe pile sur 3. Rien d'irrationnel là-dedans."
+            }
+          },
+          "misconceptionId": "every_square_root_is_irrational"
+        },
+        {
+          "id": "C",
+          "label": "√9 est irrationnel parce que sa valeur n'est pas exacte.",
+          "feedback": {
+            "text": "Sa valeur est parfaitement exacte : exactement 3. Et même pour √2, dont l'écriture à virgule ne s'arrête pas, la valeur est exacte — c'est le nombre qui, multiplié par lui-même, donne 2.",
+            "variants": {
+              "savage": "√9 vaut exactement 3. Et même √2 a une valeur exacte : celui qui, au carré, fait 2."
+            }
+          },
+          "misconceptionId": "irrational_means_unknown_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "donner le vocabulaire officiel et le réflexe de rédaction attendu",
+      "text": {
+        "text": "Les mots du programme : ensemble ℚ des nombres rationnels, nombres ==irrationnels==, « exemples fournis par la géométrie ».\nDeux réflexes de rédaction qui rapportent des points :\n• on écrit √2 et π dans les résultats, pas 1,41 ni 3,14. Les décimales sont des approximations, et on ne les sort qu'à la toute fin, quand l'énoncé demande une valeur approchée ;\n• pour désigner une valeur approchée, on emploie ==≈== et non = : π ≈ 3,14 est juste, π = 3,14 est faux.",
+        "variants": {
+          "savage": "Mots officiels : ℚ, nombres ==irrationnels==, « exemples fournis par la géométrie ».\n• On garde √2 et π dans les résultats, pas 1,41 ni 3,14 ;\n• pour une valeur approchée, ==≈== et pas =. π ≈ 3,14 juste, π = 3,14 faux."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D07-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "trier seule un irrationnel parmi des rationnels",
+      "text": {
+        "text": "À toi. Lequel de ces trois nombres est irrationnel ?",
+        "variants": {
+          "savage": "À toi : lequel est irrationnel ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "√2",
+          "correct": true,
+          "feedback": {
+            "text": "Aucune fraction d'entiers ne lui est égale, et c'est démontrable. Son écriture commence par 1,41421… et ne se répète jamais.",
+            "variants": {
+              "savage": "Aucune fraction d'entiers ne l'égale, et ça se démontre."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "√25",
+          "feedback": {
+            "text": "25 est un carré parfait : √25 vaut 5, donc 5/1. Le symbole racine ne suffit jamais à conclure.",
+            "variants": {
+              "savage": "√25 = 5 = 5/1. Le symbole ne conclut rien."
+            }
+          },
+          "misconceptionId": "every_square_root_is_irrational"
+        },
+        {
+          "id": "C",
+          "label": "0,1666…",
+          "feedback": {
+            "text": "Ses décimales ne s'arrêtent pas, mais elles se répètent : c'est 1/6. Une écriture sans fin ne dit rien sur la nature du nombre, seule l'existence d'une fraction compte.",
+            "variants": {
+              "savage": "Sans fin mais répétitif : c'est 1/6. L'écriture ne dit rien, la fraction si."
+            }
+          },
+          "misconceptionId": "infinite_decimals_means_irrational"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "repérer l'erreur de rédaction : le signe égal mis à la place du signe approché",
+      "text": {
+        "text": "Autre forme. Dans une copie, on lit : « l'aire du disque est 3,14 × 25 = 78,5 cm² ». Qu'est-ce qui cloche ?",
+        "variants": {
+          "savage": "« Aire = 3,14 × 25 = 78,5 cm² ». Qu'est-ce qui cloche ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Le signe égal : avec 3,14 à la place de π, le résultat n'est qu'approché.",
+          "correct": true,
+          "feedback": {
+            "text": "Le calcul écrit est exact, mais il ne porte pas sur le bon nombre : dès que π est remplacé par 3,14, tout ce qui suit devient approché. La rédaction attendue est 25π cm², puis une valeur approchée avec ≈.",
+            "variants": {
+              "savage": "Le calcul est exact, mais pas sur le bon nombre. On écrit 25π cm², puis une valeur approchée avec ≈."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Rien : 3,14 est la valeur de π.",
+          "feedback": {
+            "text": "3,14 est l'approximation qu'on apprend au collège, et elle suffit pour la plupart des calculs. Mais π a des décimales après : 3,14159…, et le signe = cache cette différence au lieu de l'annoncer.",
+            "variants": {
+              "savage": "3,14 est une approximation. π continue : 3,14159…. Le signe = le cache."
+            }
+          },
+          "misconceptionId": "pi_equals_22_over_7"
+        },
+        {
+          "id": "C",
+          "label": "Le résultat : 3,14 × 25 ne fait pas 78,5.",
+          "feedback": {
+            "text": "Le produit est juste, il n'y a rien à reprendre de ce côté. Ce qui cloche est en amont : 3,14 a pris la place de π, donc le résultat n'est pas exact.",
+            "variants": {
+              "savage": "Le produit est bon. Le problème est en amont : 3,14 a remplacé π."
+            }
+          },
+          "misconceptionId": "pi_equals_22_over_7"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer la distinction à un contexte géométrique concret",
+      "text": {
+        "text": "Autre décor : tu veux une table carrée dont la diagonale fait exactement 1 m, pour qu'elle passe dans un couloir. Quel côté commander ?",
+        "variants": {
+          "savage": "Table carrée, diagonale exactement 1 m. Quel côté ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Un côté irrationnel : aucune valeur à virgule ne conviendra exactement.",
+          "correct": true,
+          "feedback": {
+            "text": "Dans un carré, la diagonale et le côté sont toujours dans le rapport √2. Si l'un des deux est un nombre entier de mètres, l'autre ne peut pas s'écrire exactement avec une virgule — le menuisier devra arrondir, et c'est normal.",
+            "variants": {
+              "savage": "Diagonale et côté sont toujours dans le rapport √2. Si l'un est entier, l'autre ne s'écrit pas avec une virgule."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "0,71 m, et ce sera exact.",
+          "feedback": {
+            "text": "0,71 m est le meilleur centimètre, et c'est ce que tu commanderas en vrai. Mais sa diagonale ne fera pas exactement 1 m : l'écart est minuscule, et pourtant il existe.",
+            "variants": {
+              "savage": "C'est le meilleur centimètre, et c'est ce qu'on commande. Mais la diagonale ne fera pas 1 m pile."
+            }
+          },
+          "misconceptionId": "infinite_decimals_means_irrational"
+        },
+        {
+          "id": "C",
+          "label": "0,5 m, puisque la diagonale vaut le double du côté.",
+          "feedback": {
+            "text": "La diagonale est plus longue que le côté, mais pas deux fois : avec un côté de 0,5 m, elle ferait environ 0,71 m. Le rapport est √2, qui vaut à peu près 1,41.",
+            "variants": {
+              "savage": "Pas le double : avec 0,5 m de côté, la diagonale fait environ 0,71 m. Le rapport est √2, environ 1,41."
+            }
+          },
+          "misconceptionId": "irrational_means_unknown_value"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Autre décor : une piste circulaire doit faire exactement 400 m de tour. Le diamètre tombera-t-il sur un nombre à virgule exact ?",
+            "variants": {
+              "savage": "Piste circulaire de 400 m de tour. Diamètre exact à la virgule ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "Non : le tour et le diamètre sont dans le rapport π.",
+              "correct": true,
+              "feedback": {
+                "text": "Si le tour est un nombre entier de mètres, le diamètre ne peut pas être exact à la virgule, et inversement. L'un des deux doit être arrondi : c'est pour ça que les vraies pistes sont définies par leur tour.",
+                "variants": {
+                  "savage": "Rapport π : si le tour est entier, le diamètre ne l'est pas. Les vraies pistes sont définies par leur tour."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Oui, il suffit de diviser 400 par 3,14.",
+              "feedback": {
+                "text": "C'est le calcul qu'on fait en pratique, et il donne une très bonne valeur. Mais diviser par 3,14 au lieu de π introduit déjà un écart : le résultat est approché, pas exact.",
+                "variants": {
+                  "savage": "C'est le calcul pratique, mais 3,14 n'est pas π : le résultat est approché."
+                }
+              },
+              "misconceptionId": "pi_equals_22_over_7"
+            },
+            {
+              "id": "C",
+              "label": "Impossible à savoir : π est inconnu.",
+              "feedback": {
+                "text": "π est connu avec des milliards de décimales, et il est parfaitement défini depuis l'Antiquité. Ce qu'il n'a pas, c'est une écriture à virgule qui s'arrête — c'est autre chose qu'être inconnu.",
+                "variants": {
+                  "savage": "π est connu à des milliards de décimales. Il n'a juste pas d'écriture qui s'arrête."
+                }
+              },
+              "misconceptionId": "irrational_means_unknown_value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : définition d'un rationnel, tri d'un irrationnel, écriture d'une valeur approchée",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D07-C10-V01-E01",
+          "question": {
+            "text": "Un nombre rationnel, c'est quoi ?",
+            "variants": {
+              "savage": "Rationnel = ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Un nombre qui s'écrit comme une fraction de deux entiers.",
+              "correct": true,
+              "feedback": {
+                "text": "Avec un dénominateur non nul. C'est la définition de ℚ, et elle ne dit rien de l'écriture à virgule.",
+                "variants": {
+                  "savage": "Dénominateur non nul. C'est ℚ, et ça ne parle pas de la virgule."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Un nombre dont l'écriture décimale s'arrête.",
+              "feedback": {
+                "text": "Ça, c'est la définition d'un décimal. Les rationnels sont plus nombreux : 1/3 ne s'arrête pas et reste rationnel.",
+                "variants": {
+                  "savage": "Ça, c'est un décimal. 1/3 ne s'arrête pas et reste rationnel."
+                }
+              },
+              "misconceptionId": "infinite_decimals_means_irrational"
+            }
+          ],
+          "conceptId": "rational_numbers",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C03",
+            "toCardId": "M2-REE-D07-C04"
+          }
+        },
+        {
+          "id": "M2-REE-D07-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Lequel de ces nombres est irrationnel : √16, 2/7, √3 ?",
+            "variants": {
+              "savage": "√16, 2/7, √3 : lequel est irrationnel ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "√3",
+              "correct": true,
+              "feedback": {
+                "text": "3 n'est pas un carré parfait, donc sa racine ne tombe sur aucune fraction. √16 vaut 4, et 2/7 est déjà une fraction.",
+                "variants": {
+                  "savage": "3 n'est pas un carré parfait. √16 = 4, et 2/7 est déjà une fraction."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "√16",
+              "feedback": {
+                "text": "16 est un carré parfait : √16 vaut exactement 4. Le symbole racine ne décide jamais à lui seul.",
+                "variants": {
+                  "savage": "16 est un carré parfait : √16 = 4."
+                }
+              },
+              "misconceptionId": "every_square_root_is_irrational"
+            },
+            {
+              "id": "C",
+              "label": "2/7",
+              "feedback": {
+                "text": "Son écriture à virgule ne s'arrête pas, d'où l'hésitation. Mais la fraction est sous tes yeux : deux entiers, un trait. C'est la définition même d'un rationnel.",
+                "variants": {
+                  "savage": "La virgule ne s'arrête pas, mais la fraction est écrite : deux entiers, un trait."
+                }
+              },
+              "misconceptionId": "infinite_decimals_means_irrational"
+            }
+          ],
+          "conceptId": "irrational_numbers",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C05",
+            "toCardId": "M2-REE-D07-C07"
+          }
+        },
+        {
+          "id": "M2-REE-D07-C10-V01-E03",
+          "question": {
+            "text": "Comment écrire que π vaut à peu près 3,14 ?",
+            "variants": {
+              "savage": "« π vaut à peu près 3,14 » s'écrit comment ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "π ≈ 3,14",
+              "correct": true,
+              "feedback": {
+                "text": "Le signe ≈ annonce une valeur approchée. C'est lui qu'on attend dès qu'on remplace un irrationnel par des décimales.",
+                "variants": {
+                  "savage": "≈ annonce une valeur approchée. C'est le signe attendu."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "π = 3,14",
+              "feedback": {
+                "text": "Le signe = affirme une égalité, et elle est fausse : π continue par 159… après le 3,14. Une lettre sur la copie s'y perd souvent, et ça se corrige en changeant un seul symbole.",
+                "variants": {
+                  "savage": "= affirme une égalité fausse : π continue par 159…. Un seul symbole à changer."
+                }
+              },
+              "misconceptionId": "pi_equals_22_over_7"
+            }
+          ],
+          "conceptId": "approximate_notation",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C06",
+            "toCardId": "M2-REE-D07-C06"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D07-C10-V02-E01",
+              "question": {
+                "text": "Un réel peut-il n'être ni rationnel ni irrationnel ?",
+                "variants": {
+                  "savage": "Un réel ni rationnel ni irrationnel, ça existe ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Non : soit il s'écrit en fraction, soit il ne s'écrit pas.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Il n'y a que deux cas, et ils couvrent tout ℝ. « Irrationnel » veut dire exactement « réel qui n'est pas rationnel ».",
+                    "variants": {
+                      "savage": "Deux cas, et ils couvrent tout ℝ. Irrationnel = réel non rationnel."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Oui, certains nombres sont entre les deux.",
+                  "feedback": {
+                    "text": "Il n'y a pas d'entre-deux : la question « existe-t-il une fraction égale à ce nombre » n'a que deux réponses possibles. Ce qui existe, en revanche, ce sont des nombres dont on ignore encore laquelle est la bonne.",
+                    "variants": {
+                      "savage": "Pas d'entre-deux : la fraction existe ou pas. Ce qui existe, c'est des cas encore non tranchés."
+                    }
+                  },
+                  "misconceptionId": "irrational_means_unknown_value"
+                }
+              ],
+              "conceptId": "rational_numbers"
+            },
+            {
+              "id": "M2-REE-D07-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "Lequel de ces nombres est rationnel : √5, 0,1666…, π ?",
+                "variants": {
+                  "savage": "√5, 0,1666…, π : lequel est rationnel ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "0,1666…",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Ses décimales se répètent, et un développement qui se répète vient toujours d'une fraction : ici 1/6.",
+                    "variants": {
+                      "savage": "Décimales répétitives → fraction. Ici 1/6."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "√5",
+                  "feedback": {
+                    "text": "5 n'est pas un carré parfait : entre 2 et 3, aucun entier ne convient, et aucune fraction non plus. √5 est irrationnel.",
+                    "variants": {
+                      "savage": "5 n'est pas un carré parfait. √5 est irrationnel."
+                    }
+                  },
+                  "misconceptionId": "every_square_root_is_irrational"
+                },
+                {
+                  "id": "C",
+                  "label": "π",
+                  "feedback": {
+                    "text": "π est l'exemple d'irrationnel que cite le programme. Aucune fraction d'entiers ne lui est égale, 22/7 comprise.",
+                    "variants": {
+                      "savage": "π est l'irrationnel du programme. Aucune fraction, 22/7 comprise."
+                    }
+                  },
+                  "misconceptionId": "pi_equals_22_over_7"
+                }
+              ],
+              "conceptId": "irrational_numbers"
+            },
+            {
+              "id": "M2-REE-D07-C10-V02-E03",
+              "question": {
+                "text": "Dans un résultat de contrôle, qu'est-ce qu'on écrit pour l'aire d'un disque de rayon 5 ?",
+                "variants": {
+                  "savage": "Aire du disque de rayon 5 : on écrit quoi ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "25π, puis une valeur approchée si l'énoncé la demande.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "La valeur exacte garde π. Les décimales n'apparaissent qu'à la fin, précédées de ≈, et seulement si l'énoncé les réclame.",
+                    "variants": {
+                      "savage": "La valeur exacte garde π. Les décimales arrivent à la fin, avec ≈, si on les demande."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "78,5, directement.",
+                  "feedback": {
+                    "text": "C'est l'approximation obtenue avec 3,14, et elle est utilisable. Mais elle remplace la valeur exacte dès la première ligne, alors qu'on attend 25π d'abord.",
+                    "variants": {
+                      "savage": "C'est l'approximation avec 3,14. On attend 25π d'abord."
+                    }
+                  },
+                  "misconceptionId": "pi_equals_22_over_7"
+                }
+              ],
+              "conceptId": "approximate_notation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D07-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder les deux définitions, le contre-exemple de 1/3 et l'écriture des valeurs approchées",
+      "text": {
+        "text": "🔥 À garder\n==Rationnel== : s'écrit en fraction de deux entiers, dénominateur non nul. Ensemble ℚ.\n==Irrationnel== : un réel qui n'y arrive pas. Deux exemples du programme, fournis par la géométrie : √2 et π.\nIl n'y a pas de troisième cas : ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et le reste de ℝ, ce sont les irrationnels.\n⚠️ Piège contrôle : des décimales sans fin ne font pas un irrationnel. 0,3333… est 1/3, et √9 vaut 3. Et on écrit π ≈ 3,14, jamais π = 3,14.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\n==Rationnel== = fraction de deux entiers (ℚ).\n==Irrationnel== = réel qui n'y arrive pas : √2, π.\nℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et le reste de ℝ, c'est les irrationnels.\n⚠️ Piège contrôle : décimales sans fin ≠ irrationnel. 0,3333… = 1/3, √9 = 3. Et π ≈ 3,14, jamais =."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "infini",
+          "label": "Décimales sans fin ne veut pas dire irrationnel",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C03",
+            "toCardId": "M2-REE-D07-C04"
+          }
+        },
+        {
+          "id": "racine",
+          "label": "Toutes les racines ne sont pas irrationnelles",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C05",
+            "toCardId": "M2-REE-D07-C05"
+          }
+        },
+        {
+          "id": "approche",
+          "label": "Écrire une valeur approchée avec ≈",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D07-C06",
+            "toCardId": "M2-REE-D07-C08"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D07-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont le tri entre rationnel et irrationnel : la frontière est vue. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "La confusion entre « décimales sans fin » et « irrationnel » tient encore. On la reprend avec 1/3, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D07-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
+}

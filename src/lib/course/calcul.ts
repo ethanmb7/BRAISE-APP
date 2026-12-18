@@ -11,7 +11,9 @@
 // Ce qui est ignoré, volontairement : dès qu'une lettre entre dans le calcul (« a × q », « a = kb »,
 // « b // a »), on ne touche à rien. Une égalité littérale dit une règle, pas un résultat, et la
 // vérifier demanderait de comprendre ce que valent les lettres. L'arithmétique fausse, elle, est
-// toujours écrite en chiffres.
+// toujours écrite en chiffres. Ignoré aussi : un calcul collé à un signe que la machine ne sait
+// pas calculer mais qui n'est pas une lettre — une racine, un exposant. « √9 = 3 » se lirait
+// « 9 = 3 » et ferait accuser un Déclic juste.
 import type { DeclicDef, ReviewDeckDef, Text } from "./types.ts";
 
 /**
@@ -63,7 +65,10 @@ function valeur(expr: string): number | null {
   }
 }
 
-const fr = (n: number) => String(Number(n.toFixed(6))).replace(".", ",").replace("-", "−");
+const fr = (n: number) =>
+  String(Number(n.toFixed(6)))
+    .replace(".", ",")
+    .replace("-", "−");
 
 /** Combien de décimales porte le membre écrit : sert à juger un ≈ au bon rang. */
 function decimales(s: string): number {
@@ -95,10 +100,19 @@ function compare(g: number, signe: string, d: number, ecritDroite: string): bool
   }
 }
 
+// Un signe qui change la valeur du nombre qui le suit sans être une lettre ni un opérateur, donc
+// que `valeur()` ne saurait pas calculer et que la chaîne ne voit pas. « √9 = 3 » se lit « 9 = 3 »
+// si on l'ignore, et le contrôle accuse un Déclic juste. Un tel signe au ras du calcul suffit à
+// renoncer : mieux vaut ne rien vérifier que refuser une vérité.
+const PREFIXE_OPAQUE = /[√∛^]/;
+
 /** Les calculs faux d'un texte. */
 function dansTexte(texte: string, where: string, severite: Severite): CalculFaux[] {
   const out: CalculFaux[] = [];
-  for (const brut of texte.match(CHAINE) ?? []) {
+  for (const m of texte.matchAll(CHAINE)) {
+    const brut = m[0];
+    const avant = m.index > 0 ? texte[m.index - 1] : "";
+    if (PREFIXE_OPAQUE.test(avant)) continue;
     const chaine = brut.trim().replace(/[\s,.]+$/, "");
     const morceaux = chaine.split(new RegExp(String.raw`\s*(${COMP})\s*`));
     if (morceaux.length < 3) continue;

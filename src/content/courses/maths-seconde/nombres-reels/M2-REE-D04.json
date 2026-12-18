@@ -1,0 +1,786 @@
+{
+  "id": "M2-REE-D04",
+  "chapterId": "M2-REE",
+  "order": 4,
+  "notion": "Les intervalles de centre donné",
+  "title": "À 2 près, ça veut dire où",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 3,
+    "label": "Un centre, un rayon"
+  },
+  "objective": "Je sais traduire « à r près » en intervalle, et passer de |x − a| ⩽ r à [a − r, a + r].",
+  "prerequisites": ["M2-REE-D02", "M2-REE-D03"],
+  "detailedObjectives": [
+    "Traduire une tolérance en deux bornes, de part et d'autre d'une valeur visée.",
+    "Reconnaître le centre et le rayon dans l'écriture |x − a| ⩽ r.",
+    "Écrire les solutions de |x − a| ⩽ r sous la forme [a − r, a + r].",
+    "Repasser d'un intervalle à son écriture en valeur absolue.",
+    "Savoir que ⩽ ferme les crochets et que < les ouvre."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-04",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CONT-03",
+      "coverage": "introduced_and_practised"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CAP-02",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "center_radius_swapped",
+    "abs_inequality_as_interval_of_the_two_numbers",
+    "abs_inequality_one_side_only",
+    "radius_is_the_width",
+    "open_bound_includes_value"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D04-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par une tolérance concrète, sans notation",
+      "text": {
+        "text": "Atelier. Une pièce doit faire 50 mm, « à 2 mm près ». Tu mesures 48 mm pile. Elle passe le contrôle ?",
+        "variants": {
+          "savage": "Pièce visée : 50 mm à 2 mm près. Tu mesures 48 pile. Ça passe ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Oui, tout juste.",
+          "correct": true,
+          "feedback": {
+            "text": "« À 2 près » autorise 2 mm en dessous comme 2 mm au-dessus. 50 − 2 = 48 : c'est la limite basse, et elle est acceptée.",
+            "variants": {
+              "savage": "2 en dessous, 2 au-dessus. 50 − 2 = 48 : la limite basse passe."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Non, 48 est en dessous de 50.",
+          "feedback": {
+            "text": "En dessous, oui — mais c'est tout l'intérêt d'une tolérance : elle autorise de s'écarter des deux côtés. Ce qui compte, c'est de combien on s'écarte, pas dans quel sens.",
+            "variants": {
+              "savage": "En dessous, oui. Mais une tolérance autorise les deux côtés. Seul l'écart compte."
+            }
+          },
+          "misconceptionId": "abs_inequality_one_side_only"
+        },
+        {
+          "id": "C",
+          "label": "Non, il faut mesurer entre 50 et 52 mm.",
+          "feedback": {
+            "text": "Ça, ce serait « entre 50 et 52 », une consigne qui n'autorise qu'un côté. « À 2 près » ouvre les deux : de 48 à 52.",
+            "variants": {
+              "savage": "Ça, c'est « entre 50 et 52 ». « À 2 près » va de 48 à 52."
+            }
+          },
+          "misconceptionId": "abs_inequality_one_side_only"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer ce qui vient d'être construit : un intervalle autour d'une valeur visée",
+      "text": {
+        "text": "Tu viens de construire un intervalle ==autour== d'une valeur.\n50 est la valeur visée, 2 est l'écart toléré.\nEn bas : 50 − 2 = 48. En haut : 50 + 2 = 52. Les pièces acceptées sont celles de [48, 52].\nUn seul nombre t'a donné les deux bornes, parce qu'il mesure un écart — et un écart s'applique des deux côtés.",
+        "variants": {
+          "savage": "Tu viens de construire un intervalle ==autour== d'une valeur.\n50 visé, 2 toléré. 50 − 2 = 48, 50 + 2 = 52 → [48, 52].\nUn nombre, deux bornes : un écart s'applique des deux côtés."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D04-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster avec une consigne à une seule borne",
+      "text": {
+        "text": "Nouvelle consigne sur la même pièce : « au moins 48 mm ». Est-ce que ça autorise les mêmes pièces que « 50 à 2 près » ?",
+        "variants": {
+          "savage": "« Au moins 48 mm » autorise les mêmes pièces que « 50 à 2 près » ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : « au moins 48 » accepte aussi une pièce de 60 mm.",
+          "correct": true,
+          "feedback": {
+            "text": "Les deux consignes partent du même 48, mais l'une s'arrête à 52 et l'autre ne s'arrête jamais. Une tolérance enferme ; un minimum ne retient qu'un côté.",
+            "variants": {
+              "savage": "Même départ, mais l'une s'arrête à 52 et l'autre jamais. Une tolérance enferme."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, c'est la même borne basse.",
+          "feedback": {
+            "text": "La borne basse est bien la même, et c'est pour ça que les deux se ressemblent. Mais « au moins 48 » n'a pas de borne haute : une pièce de 60 mm la respecte, alors qu'elle rate la tolérance de 2 mm.",
+            "variants": {
+              "savage": "Même borne basse, mais pas de borne haute : 60 mm respecte « au moins 48 »."
+            }
+          },
+          "misconceptionId": "abs_inequality_one_side_only"
+        },
+        {
+          "id": "C",
+          "label": "Non, parce que 48 n'est pas accepté par « au moins 48 ».",
+          "feedback": {
+            "text": "48 est accepté par les deux : « au moins » prend sa borne. La vraie différence est en haut, là où l'une s'arrête et l'autre continue.",
+            "variants": {
+              "savage": "48 passe dans les deux cas. La différence est en haut, pas en bas."
+            }
+          },
+          "misconceptionId": "open_bound_includes_value"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser la règle générale : |x − a| ⩽ r équivaut à l'intervalle [a − r, a + r]",
+      "text": {
+        "text": "L'écriture courte de « x est à r près de a » est ==|x − a| ⩽ r==.\nLes barres mesurent l'écart entre x et a ; le ⩽ dit que cet écart ne dépasse pas r.\nEt comme l'écart joue des deux côtés, les solutions forment ==[a − r, a + r]== : un intervalle centré sur a, large de r de chaque côté.\nPour la pièce : |x − 50| ⩽ 2, donc [48, 52].",
+        "variants": {
+          "savage": "« x à r près de a » s'écrit ==|x − a| ⩽ r==.\nBarres = écart, ⩽ r = il ne dépasse pas r.\nSolutions : ==[a − r, a + r]==, centré sur a.\nLa pièce : |x − 50| ⩽ 2 → [48, 52]."
+        }
+      },
+      "visual": {
+        "kind": "number-line",
+        "min": 46,
+        "max": 54,
+        "step": 1,
+        "points": [{ "value": 50, "label": "50" }],
+        "interval": { "from": 48, "to": 52 },
+        "ariaLabel": "Une droite graduée de 46 à 54. Le point 50 est marqué au centre, et une bande fermée s'étend de 48 à 52, soit 2 de chaque côté.",
+        "caption": "|x − 50| ⩽ 2"
+      }
+    },
+    {
+      "id": "M2-REE-D04-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser que les deux nombres écrits soient les bornes de l'intervalle",
+      "text": {
+        "text": "Quelqu'un traduit |x − 2| ⩽ 5 par l'intervalle [2, 5]. Les deux nombres y sont, dans l'ordre. C'est juste ?",
+        "variants": {
+          "savage": "|x − 2| ⩽ 5 traduit par [2, 5]. Juste ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : 2 est le centre, 5 est l'écart. C'est [−3, 7].",
+          "correct": true,
+          "feedback": {
+            "text": "Les deux nombres n'ont pas le même métier : 2 dit où on est centré, 5 dit jusqu'où on s'écarte. 2 − 5 = −3 et 2 + 5 = 7.",
+            "variants": {
+              "savage": "2 centre, 5 écart. 2 − 5 = −3, 2 + 5 = 7 → [−3, 7]."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, [2, 5].",
+          "feedback": {
+            "text": "C'est le réflexe le plus tentant, parce que les deux nombres sont là et dans le bon ordre. Mais teste x = 3 : l'écart à 2 vaut 1, donc 3 convient — et pourtant 1 n'est même pas dans [2, 5]. Teste x = 0 : l'écart vaut 2, ça convient aussi, et 0 est en dehors de [2, 5].",
+            "variants": {
+              "savage": "Teste x = 0 : écart 2, ça passe. Et 0 n'est pas dans [2, 5]. Le 2 est un centre, pas une borne."
+            }
+          },
+          "misconceptionId": "abs_inequality_as_interval_of_the_two_numbers"
+        },
+        {
+          "id": "C",
+          "label": "Non, c'est [−5, 5] centré sur 5.",
+          "feedback": {
+            "text": "Tu as repéré qu'il y a un centre et un rayon, mais tu les as échangés. Dans |x − a| ⩽ r, le nombre collé au x à l'intérieur des barres est le centre : ici 2.",
+            "variants": {
+              "savage": "Centre et rayon échangés. Le nombre dans les barres est le centre : 2."
+            }
+          },
+          "misconceptionId": "center_radius_swapped"
+        }
+      ],
+      "visual": {
+        "kind": "number-line",
+        "min": -4,
+        "max": 8,
+        "step": 1,
+        "points": [{ "value": 2, "label": "2" }],
+        "interval": { "from": -3, "to": 7 },
+        "ariaLabel": "Une droite graduée de −4 à 8. Le point 2 est marqué au centre, et la bande fermée va de −3 à 7, soit 5 de chaque côté.",
+        "caption": "centre 2, écart 5"
+      },
+      "visualTiming": "after-answer"
+    },
+    {
+      "id": "M2-REE-D04-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer centre et rayon, et dire ce que change le signe strict",
+      "text": {
+        "text": "Les deux mots : dans ==[a − r, a + r]==, a est le ==centre== et r le rayon.\nUn repère pour s'en sortir sous la pression : le centre est le nombre qui voyage avec x à l'intérieur des barres ; le rayon est celui qui reste dehors, après le symbole.\nEt le symbole décide des crochets : |x − a| ⩽ r donne [a − r, a + r], crochets fermés. |x − a| < r donne ]a − r, a + r[, crochets ouverts — l'écart doit rester strictement plus petit, donc les bornes sont dehors.",
+        "variants": {
+          "savage": "Dans ==[a − r, a + r]== : a le ==centre==, r le rayon.\nLe centre voyage avec x dans les barres. Le rayon reste dehors.\n⩽ → crochets fermés. < → crochets ouverts, bornes exclues."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D04-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "traduire seule une écriture en valeur absolue en intervalle",
+      "text": {
+        "text": "À toi. |x − 7| ⩽ 3 : quel intervalle ?",
+        "variants": {
+          "savage": "À toi : |x − 7| ⩽ 3 → ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "[4, 10]",
+          "correct": true,
+          "feedback": {
+            "text": "Centre 7, rayon 3 : 7 − 3 = 4 et 7 + 3 = 10. Le ⩽ ferme les deux crochets.",
+            "variants": {
+              "savage": "7 − 3 = 4, 7 + 3 = 10. Le ⩽ ferme : [4, 10]."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "[7, 10]",
+          "feedback": {
+            "text": "La borne haute est juste, mais l'intervalle ne commence pas au centre : il s'étend aussi de 3 vers le bas, jusqu'à 4. Le centre est au milieu, pas au bord.",
+            "variants": {
+              "savage": "Borne haute juste. Mais le centre est au milieu : ça descend aussi jusqu'à 4."
+            }
+          },
+          "misconceptionId": "abs_inequality_one_side_only"
+        },
+        {
+          "id": "C",
+          "label": "[3, 7]",
+          "feedback": {
+            "text": "Ce sont les deux nombres de l'énoncé recopiés. Ils ont des rôles différents : 7 est le centre, 3 l'écart. L'intervalle est centré sur 7, pas borné par 3.",
+            "variants": {
+              "savage": "Les deux nombres recopiés. 7 est un centre, 3 un écart."
+            }
+          },
+          "misconceptionId": "abs_inequality_as_interval_of_the_two_numbers"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "faire le chemin inverse : d'un intervalle vers l'écriture en valeur absolue",
+      "text": {
+        "text": "Dans l'autre sens maintenant. On te donne [1, 9]. Comment l'écrire avec des barres ?",
+        "variants": {
+          "savage": "Autre sens : [1, 9] avec des barres ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "|x − 5| ⩽ 4",
+          "correct": true,
+          "feedback": {
+            "text": "Le centre est au milieu des deux bornes, et le rayon est la demi-largeur. Le milieu de 1 et 9 est 5, et il reste 4 de chaque côté.",
+            "variants": {
+              "savage": "Milieu de 1 et 9 : 5. Reste 4 de chaque côté. |x − 5| ⩽ 4."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "|x − 5| ⩽ 8",
+          "feedback": {
+            "text": "Le centre est bon. Mais 8 est la largeur totale de l'intervalle, et le rayon n'en est que la moitié : avec 8 on irait de −3 à 13.",
+            "variants": {
+              "savage": "Centre bon. 8 est la largeur totale ; le rayon en est la moitié : 4."
+            }
+          },
+          "misconceptionId": "radius_is_the_width"
+        },
+        {
+          "id": "C",
+          "label": "|x − 1| ⩽ 9",
+          "feedback": {
+            "text": "Tu as pris la borne de gauche comme centre. Elle est au bord, pas au milieu : avec un centre en 1 et un rayon de 9, on descendrait jusqu'à −8.",
+            "variants": {
+              "savage": "1 est au bord, pas au milieu. Ce centre-là descendrait jusqu'à −8."
+            }
+          },
+          "misconceptionId": "center_radius_swapped"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer la tolérance à un contexte entièrement différent",
+      "text": {
+        "text": "Autre décor : un sachet doit peser 250 g, et la loi tolère un écart de 9 g. Quels poids sont en règle ?",
+        "variants": {
+          "savage": "Sachet : 250 g visés, 9 g tolérés. Quels poids passent ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "[241, 259]",
+          "correct": true,
+          "feedback": {
+            "text": "250 − 9 = 241 et 250 + 9 = 259. En écriture courte : |x − 250| ⩽ 9.",
+            "variants": {
+              "savage": "250 − 9 = 241, 250 + 9 = 259. Soit |x − 250| ⩽ 9."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "[250, 259]",
+          "feedback": {
+            "text": "Un sachet un peu léger est hors règle lui aussi, mais la tolérance l'autorise jusqu'à 241 g. Elle protège le client et le fabricant, donc elle s'ouvre des deux côtés.",
+            "variants": {
+              "savage": "La tolérance descend aussi : jusqu'à 241 g. Elle s'ouvre des deux côtés."
+            }
+          },
+          "misconceptionId": "abs_inequality_one_side_only"
+        },
+        {
+          "id": "C",
+          "label": "[245,5, 254,5]",
+          "feedback": {
+            "text": "Tu as partagé les 9 g en deux, comme si c'était la largeur totale. Ici 9 est déjà l'écart autorisé de chaque côté : pas besoin de le couper.",
+            "variants": {
+              "savage": "Les 9 g coupés en deux. Mais 9 est déjà l'écart de chaque côté."
+            }
+          },
+          "misconceptionId": "radius_is_the_width"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Autre décor : un aquarium tient entre 23 °C et 27 °C. Comment un vendeur l'écrirait-il en « tant de degrés près » ?",
+            "variants": {
+              "savage": "Aquarium entre 23 et 27 °C. En « à tant près » ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "25 °C à 2 °C près",
+              "correct": true,
+              "feedback": {
+                "text": "Le milieu de 23 et 27 est 25, et il reste 2 de chaque côté. En barres : |x − 25| ⩽ 2.",
+                "variants": {
+                  "savage": "Milieu 25, reste 2 de chaque côté. |x − 25| ⩽ 2."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "25 °C à 4 °C près",
+              "feedback": {
+                "text": "4 est l'écart entre les deux bornes, pas l'écart au centre. « À 4 près » autour de 25 irait de 21 à 29, bien plus large que l'aquarium.",
+                "variants": {
+                  "savage": "4 est la largeur totale. « À 4 près » irait de 21 à 29."
+                }
+              },
+              "misconceptionId": "radius_is_the_width"
+            },
+            {
+              "id": "C",
+              "label": "23 °C à 4 °C près",
+              "feedback": {
+                "text": "23 est une borne, pas le centre : « à 4 près » autour de 23 descendrait jusqu'à 19, et l'aquarium ne le supporte pas.",
+                "variants": {
+                  "savage": "23 est au bord. Autour de 23, on descendrait à 19."
+                }
+              },
+              "misconceptionId": "center_radius_swapped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : traduire en intervalle, repérer le centre, revenir aux barres",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D04-C10-V01-E01",
+          "question": {
+            "text": "|x − 6| ⩽ 1 : quel intervalle ?",
+            "variants": {
+              "savage": "|x − 6| ⩽ 1 → ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "[5, 7]",
+              "correct": true,
+              "feedback": {
+                "text": "6 − 1 = 5 et 6 + 1 = 7. Le ⩽ ferme les deux crochets.",
+                "variants": {
+                  "savage": "6 − 1 = 5, 6 + 1 = 7. Fermé des deux côtés."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "[1, 6]",
+              "feedback": {
+                "text": "Les deux nombres de l'énoncé recopiés dans l'ordre. 6 est le centre et 1 l'écart : l'intervalle s'étend autour de 6.",
+                "variants": {
+                  "savage": "Nombres recopiés. 6 centre, 1 écart : ça tourne autour de 6."
+                }
+              },
+              "misconceptionId": "abs_inequality_as_interval_of_the_two_numbers"
+            }
+          ],
+          "conceptId": "abs_inequality_to_interval",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C04",
+            "toCardId": "M2-REE-D04-C05"
+          }
+        },
+        {
+          "id": "M2-REE-D04-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Dans |x − 11| ⩽ 4, quel nombre est le centre ?",
+            "variants": {
+              "savage": "|x − 11| ⩽ 4 : le centre, c'est qui ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "11",
+              "correct": true,
+              "feedback": {
+                "text": "Le centre est le nombre enfermé dans les barres avec x. 4 est dehors : c'est le rayon.",
+                "variants": {
+                  "savage": "Dans les barres avec x → centre. Dehors → rayon."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "4",
+              "feedback": {
+                "text": "4 mesure jusqu'où on a le droit de s'écarter, il ne dit pas d'où. Le point de départ est celui qu'on soustrait à x, à l'intérieur des barres : 11.",
+                "variants": {
+                  "savage": "4 dit « jusqu'où », pas « d'où ». Le centre est dans les barres : 11."
+                }
+              },
+              "misconceptionId": "center_radius_swapped"
+            },
+            {
+              "id": "C",
+              "label": "Les deux, selon le sens de lecture.",
+              "feedback": {
+                "text": "Les deux rôles sont fixés par l'écriture, pas par la lecture : celui qui est dans les barres est le centre, celui qui est après le symbole est le rayon. Les échanger donne un intervalle complètement ailleurs.",
+                "variants": {
+                  "savage": "Les rôles sont fixés par l'écriture, pas par la lecture. Les échanger déplace tout."
+                }
+              },
+              "misconceptionId": "center_radius_swapped"
+            }
+          ],
+          "conceptId": "center_and_radius",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C06",
+            "toCardId": "M2-REE-D04-C06"
+          }
+        },
+        {
+          "id": "M2-REE-D04-C10-V01-E03",
+          "question": {
+            "text": "[2, 8] s'écrit comment avec des barres ?",
+            "variants": {
+              "savage": "[2, 8] en barres ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "|x − 5| ⩽ 3",
+              "correct": true,
+              "feedback": {
+                "text": "Le milieu de 2 et 8 est 5, et il reste 3 de chaque côté : 5 − 3 = 2 et 5 + 3 = 8.",
+                "variants": {
+                  "savage": "Milieu 5, rayon 3. 5 − 3 = 2, 5 + 3 = 8."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "|x − 5| ⩽ 6",
+              "feedback": {
+                "text": "Le centre est bon, le rayon est doublé : 6 est la largeur totale de l'intervalle, et le rayon en est la moitié.",
+                "variants": {
+                  "savage": "Centre bon, rayon doublé. 6 est la largeur ; moitié = 3."
+                }
+              },
+              "misconceptionId": "radius_is_the_width"
+            },
+            {
+              "id": "C",
+              "label": "|x − 2| ⩽ 8",
+              "feedback": {
+                "text": "2 est une borne, pas le centre. Avec un centre en 2 et un rayon de 8, l'intervalle descendrait jusqu'à −6.",
+                "variants": {
+                  "savage": "2 est au bord. Ce centre-là descendrait jusqu'à −6."
+                }
+              },
+              "misconceptionId": "center_radius_swapped"
+            }
+          ],
+          "conceptId": "interval_to_abs_inequality",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C08",
+            "toCardId": "M2-REE-D04-C08"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D04-C10-V02-E01",
+              "question": {
+                "text": "|x − 20| ⩽ 5 : quel intervalle ?",
+                "variants": {
+                  "savage": "|x − 20| ⩽ 5 → ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "[15, 25]",
+                  "correct": true,
+                  "feedback": {
+                    "text": "20 − 5 = 15 et 20 + 5 = 25, crochets fermés par le ⩽.",
+                    "variants": {
+                      "savage": "20 − 5 = 15, 20 + 5 = 25. Fermé."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "[20, 25]",
+                  "feedback": {
+                    "text": "Seul le côté droit a été pris. L'écart de 5 joue aussi vers le bas, jusqu'à 15.",
+                    "variants": {
+                      "savage": "Côté droit seulement. Ça descend aussi à 15."
+                    }
+                  },
+                  "misconceptionId": "abs_inequality_one_side_only"
+                }
+              ],
+              "conceptId": "abs_inequality_to_interval"
+            },
+            {
+              "id": "M2-REE-D04-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "|x − 3| < 2 : les bornes sont-elles dans l'intervalle ?",
+                "variants": {
+                  "savage": "|x − 3| < 2 : les bornes dedans ou dehors ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Non : c'est ]1, 5[, bornes exclues.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Le signe est strict, donc l'écart doit rester sous 2 sans l'atteindre. À x = 5 l'écart vaut exactement 2 : c'est déjà trop.",
+                    "variants": {
+                      "savage": "Strict : l'écart doit rester sous 2. À 5, il vaut 2 pile — dehors."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Oui : c'est [1, 5], bornes comprises.",
+                  "feedback": {
+                    "text": "Ce serait vrai avec ⩽. Ici le signe est strict : à x = 1 comme à x = 5, l'écart vaut exactement 2, donc ces deux-là restent dehors.",
+                    "variants": {
+                      "savage": "Vrai avec ⩽. Avec <, l'écart vaut 2 pile en 1 et en 5 : dehors."
+                    }
+                  },
+                  "misconceptionId": "open_bound_includes_value"
+                }
+              ],
+              "conceptId": "center_and_radius"
+            },
+            {
+              "id": "M2-REE-D04-C10-V02-E03",
+              "question": {
+                "text": "[10, 16] s'écrit comment avec des barres ?",
+                "variants": {
+                  "savage": "[10, 16] en barres ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "|x − 13| ⩽ 3",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Le milieu de 10 et 16 est 13, et il reste 3 de chaque côté.",
+                    "variants": {
+                      "savage": "Milieu 13, rayon 3."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "|x − 13| ⩽ 6",
+                  "feedback": {
+                    "text": "Centre juste, rayon doublé : 6 est la largeur complète, le rayon n'en est que la moitié.",
+                    "variants": {
+                      "savage": "Centre juste, rayon doublé. Moitié de 6 : 3."
+                    }
+                  },
+                  "misconceptionId": "radius_is_the_width"
+                },
+                {
+                  "id": "C",
+                  "label": "|x − 10| ⩽ 6",
+                  "feedback": {
+                    "text": "10 est la borne de gauche, pas le milieu. Centré sur 10 avec un rayon de 6, l'intervalle commencerait à 4.",
+                    "variants": {
+                      "savage": "10 est au bord. Centré là, ça commencerait à 4."
+                    }
+                  },
+                  "misconceptionId": "center_radius_swapped"
+                }
+              ],
+              "conceptId": "interval_to_abs_inequality"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D04-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder la traduction dans les deux sens, les rôles du centre et du rayon, et le sort des bornes",
+      "text": {
+        "text": "🔥 À garder\n==|x − a| ⩽ r== se lit « x est à r près de a », et ses solutions sont ==[a − r, a + r]==.\nLe centre voyage avec x dans les barres ; le rayon reste dehors, après le symbole.\nDans l'autre sens : le centre est le milieu des deux bornes, le rayon la moitié de la largeur. [1, 9] donne |x − 5| ⩽ 4.\n⚠️ Piège contrôle : ==les deux nombres écrits ne sont pas les deux bornes==. |x − 2| ⩽ 5 n'est pas [2, 5], c'est [−3, 7].",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\n==|x − a| ⩽ r== → ==[a − r, a + r]==.\nCentre dans les barres, rayon dehors.\nRetour : centre = milieu, rayon = moitié de la largeur. [1, 9] → |x − 5| ⩽ 4.\n⚠️ Piège contrôle : ==les nombres écrits ne sont pas les bornes==. |x − 2| ⩽ 5 = [−3, 7]."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "tolerance",
+          "label": "« À r près » ouvre les deux côtés",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C01",
+            "toCardId": "M2-REE-D04-C03"
+          }
+        },
+        {
+          "id": "roles",
+          "label": "Reconnaître le centre et le rayon",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C05",
+            "toCardId": "M2-REE-D04-C06"
+          }
+        },
+        {
+          "id": "retour",
+          "label": "D'un intervalle vers les barres",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D04-C08",
+            "toCardId": "M2-REE-D04-C08"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D04-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont les rôles du centre et du rayon : la traduction tient dans les deux sens. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "Le centre et le rayon se mélangent encore, et c'est le point qui fait rater tout le reste. On revoit ça, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D04-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
+}

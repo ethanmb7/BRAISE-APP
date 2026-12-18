@@ -1,0 +1,800 @@
+{
+  "id": "M2-REE-D05",
+  "chapterId": "M2-REE",
+  "order": 5,
+  "notion": "Les décimaux et l'encadrement",
+  "title": "Coincer un nombre entre deux virgules",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 3,
+    "label": "Deux bornes qui se resserrent"
+  },
+  "objective": "Je sais encadrer un nombre entre deux décimaux à l'amplitude demandée, et dire quels nombres sont décimaux.",
+  "prerequisites": ["M2-REE-D01", "M2-REE-D02"],
+  "detailedObjectives": [
+    "Encadrer un nombre entre les deux décimaux qui le serrent au rang demandé.",
+    "Dire ce qu'est l'amplitude d'un encadrement, et la lire sur les deux bornes.",
+    "Savoir qu'un décimal est un nombre qui s'écrit avec un nombre fini de chiffres après la virgule.",
+    "Reconnaître une fraction qui n'est pas décimale.",
+    "Distinguer un encadrement, qui donne deux bornes, d'une valeur approchée, qui n'en donne qu'une."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CONT-05",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CAP-03",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "every_fraction_is_decimal",
+    "truncation_replaces_framing",
+    "wrong_amplitude_chosen",
+    "framing_bounds_not_consecutive"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D05-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par un encadrement au dixième, sans vocabulaire",
+      "text": {
+        "text": "Ta moyenne s'affiche 15,8333… et ça continue. Entre quels deux nombres à un seul chiffre après la virgule est-elle coincée ?",
+        "variants": {
+          "savage": "Moyenne : 15,8333… Coincée entre quels deux nombres à un chiffre après la virgule ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Entre 15,8 et 15,9",
+          "correct": true,
+          "feedback": {
+            "text": "15,8333 est bien passé 15,8, et pas encore arrivé à 15,9. Ce sont les deux voisins immédiats au rang du dixième.",
+            "variants": {
+              "savage": "Passé 15,8, pas encore 15,9. Les deux voisins au dixième."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Entre 15 et 16",
+          "feedback": {
+            "text": "C'est vrai, mais trop large : on demandait un chiffre après la virgule, et là il n'y en a aucun. Un encadrement répond toujours à une finesse imposée.",
+            "variants": {
+              "savage": "Vrai mais trop large : zéro chiffre après la virgule au lieu d'un."
+            }
+          },
+          "misconceptionId": "wrong_amplitude_chosen"
+        },
+        {
+          "id": "C",
+          "label": "Entre 15,83 et 15,84",
+          "feedback": {
+            "text": "Le raisonnement est bon, et c'est même un encadrement plus fin — mais au mauvais rang : deux chiffres après la virgule au lieu d'un.",
+            "variants": {
+              "savage": "Bon raisonnement, mauvais rang : deux chiffres au lieu d'un."
+            }
+          },
+          "misconceptionId": "wrong_amplitude_chosen"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer le geste : encadrer, et la finesse choisie",
+      "text": {
+        "text": "Tu viens d'==encadrer== un nombre : tu lui as trouvé deux voisins qui le serrent, un en dessous, un au-dessus.\n15,8 ⩽ 15,8333… ⩽ 15,9\nLa finesse se lit sur l'écart entre les deux bornes : 15,9 − 15,8 = 0,1. C'est l'==amplitude== de l'encadrement.\nPlus l'amplitude est petite, plus les deux bornes serrent fort.",
+        "variants": {
+          "savage": "Tu viens d'==encadrer== : deux voisins, un dessous, un dessus.\n15,8 ⩽ 15,8333… ⩽ 15,9\nÉcart entre les bornes : 15,9 − 15,8 = 0,1. C'est l'==amplitude==.\nPlus elle est petite, plus ça serre."
+        }
+      },
+      "visual": {
+        "kind": "number-line",
+        "min": 15.7,
+        "max": 16,
+        "step": 0.1,
+        "points": [{ "value": 15.83, "label": "15,83…" }],
+        "interval": { "from": 15.8, "to": 15.9 },
+        "ariaLabel": "Une droite graduée de 15,7 à 16 par pas de 0,1. Le nombre 15,83 est marqué, et la bande fermée va de 15,8 à 15,9.",
+        "caption": "amplitude 0,1"
+      }
+    },
+    {
+      "id": "M2-REE-D05-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster l'encadrement, qui donne deux bornes, avec la valeur approchée, qui n'en donne qu'une",
+      "text": {
+        "text": "Ton bulletin affiche « moyenne : 15,8 ». Est-ce que ça dit la même chose que « entre 15,8 et 15,9 » ?",
+        "variants": {
+          "savage": "« Moyenne : 15,8 » dit la même chose que « entre 15,8 et 15,9 » ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : 15,8 donne un seul nombre, l'encadrement en donne deux.",
+          "correct": true,
+          "feedback": {
+            "text": "Et les deux bornes sont ce qui rend l'information utilisable : elles disent de combien on peut se tromper. Un nombre seul ne le dit pas.",
+            "variants": {
+              "savage": "Les deux bornes disent de combien on peut se tromper. Un nombre seul, non."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, 15,8 et « entre 15,8 et 15,9 » reviennent au même.",
+          "feedback": {
+            "text": "Ils sortent du même calcul, d'où la ressemblance. Mais « 15,8 » laisse croire que c'est la valeur exacte, alors que l'encadrement annonce honnêtement qu'elle est quelque part dans un petit couloir.",
+            "variants": {
+              "savage": "Même calcul, pas même promesse : « 15,8 » se fait passer pour exact."
+            }
+          },
+          "misconceptionId": "truncation_replaces_framing"
+        },
+        {
+          "id": "C",
+          "label": "Non, parce que 15,8 est faux.",
+          "feedback": {
+            "text": "15,8 n'est pas faux : c'est une valeur approchée, et c'est même la meilleure au dixième en dessous. Ce qui lui manque, c'est la deuxième borne.",
+            "variants": {
+              "savage": "15,8 n'est pas faux : c'est une valeur approchée. Il lui manque juste la deuxième borne."
+            }
+          },
+          "misconceptionId": "truncation_replaces_framing"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser la règle générale : les décimaux, et la mécanique d'un encadrement au rang n",
+      "text": {
+        "text": "Un nombre ==décimal== est un nombre qui s'écrit avec un nombre ==fini== de chiffres après la virgule : 0,25 · 7 · −3,125 en sont.\nIls forment un ensemble, noté 𝔻, qui contient ℤ et qui est contenu dans ℚ.\nPour encadrer un réel à un rang donné : on coupe son écriture après le nombre de décimales demandé, ça donne la borne du bas ; la borne du haut est le décimal suivant au même rang.\nAu dixième, les bornes se suivent de 0,1 ; au centième, de 0,01.",
+        "variants": {
+          "savage": "Un ==décimal== s'écrit avec un nombre ==fini== de chiffres après la virgule : 0,25 · 7 · −3,125.\nIls forment 𝔻, entre ℤ et ℚ.\nEncadrer au rang n : on coupe après n décimales pour la borne du bas, le décimal suivant pour celle du haut.\nAu dixième : bornes espacées de 0,1. Au centième : 0,01."
+        }
+      },
+      "visual": {
+        "kind": "nested-boxes",
+        "boxes": [
+          {
+            "label": "ℚ",
+            "children": [
+              {
+                "label": "𝔻",
+                "children": [{ "label": "ℤ", "children": [{ "label": "ℕ" }] }]
+              }
+            ]
+          }
+        ],
+        "ariaLabel": "Des boîtes emboîtées : ℕ dans ℤ, ℤ dans 𝔻, 𝔻 dans ℚ.",
+        "caption": "ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ"
+      }
+    },
+    {
+      "id": "M2-REE-D05-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser qu'une écriture décimale tronquée soit égale à la fraction",
+      "text": {
+        "text": "Quelqu'un écrit : « un tiers, c'est 0,33 ». Après tout, la calculatrice affiche 0,3333333. C'est juste ?",
+        "variants": {
+          "savage": "« Un tiers = 0,33 », la calculatrice dit 0,3333333. Juste ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : trois parts de 0,33 ne refont pas un entier.",
+          "correct": true,
+          "feedback": {
+            "text": "C'est le test qui tranche : 3 × 0,33 = 0,99, et il manque 0,01. Aucune écriture à virgule qui s'arrête ne redonne exactement un tiers.",
+            "variants": {
+              "savage": "3 × 0,33 = 0,99, il manque 0,01. Aucune virgule qui s'arrête ne refait un tiers."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, 0,33 est l'écriture décimale d'un tiers.",
+          "feedback": {
+            "text": "L'écran y pousse : il affiche des chiffres qui s'arrêtent, parce qu'il n'a pas la place. Mais 0,33 vaut exactement 33 centièmes, et trois fois 33 centièmes font 99 centièmes, pas un entier.",
+            "variants": {
+              "savage": "L'écran s'arrête parce qu'il manque de place. 0,33 = 33 centièmes, et trois fois ça fait 99, pas 100."
+            }
+          },
+          "misconceptionId": "every_fraction_is_decimal"
+        },
+        {
+          "id": "C",
+          "label": "Oui, si on écrit assez de 3 à la suite.",
+          "feedback": {
+            "text": "Chaque 3 ajouté rapproche, mais aucun ne fait arriver : avec dix 3, il manque encore quelque chose. Et une écriture décimale, par définition, s'arrête quelque part.",
+            "variants": {
+              "savage": "Chaque 3 rapproche, aucun n'arrive. Et une écriture décimale s'arrête, par définition."
+            }
+          },
+          "misconceptionId": "every_fraction_is_decimal"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "donner le vocabulaire officiel et le critère pratique de reconnaissance",
+      "text": {
+        "text": "Le mot du programme : ==encadrement décimal== d'un nombre réel, et son amplitude.\nLe critère qui sert en contrôle : une fraction est décimale lorsque, une fois simplifiée, son dénominateur ne contient que des ==2 et des 5==. 1/8 est décimal parce que 8 = 2 × 2 × 2 ; 1/3 ne l'est pas, et 1/6 non plus, à cause du 3.\nEt l'écriture sans fin n'est pas un défaut de la calculatrice : c'est la seule écriture à virgule que ce nombre possède.",
+        "variants": {
+          "savage": "Mot officiel : ==encadrement décimal==, et son amplitude.\nLe critère : fraction simplifiée, dénominateur fait uniquement de ==2 et de 5== → décimale. 1/8 oui (8 = 2 × 2 × 2), 1/3 et 1/6 non.\nL'écriture sans fin n'est pas un bug de la calculatrice."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D05-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "encadrer seule à une amplitude imposée",
+      "text": {
+        "text": "À toi. On sait que 1,4 × 1,4 = 1,96 et que 1,5 × 1,5 = 2,25. Quel encadrement de √2 d'amplitude 0,1 ?",
+        "variants": {
+          "savage": "À toi : 1,4 × 1,4 = 1,96, 1,5 × 1,5 = 2,25. Encadre √2 à 0,1 près."
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "1,4 ⩽ √2 ⩽ 1,5",
+          "correct": true,
+          "feedback": {
+            "text": "2 est entre 1,96 et 2,25, donc √2 est entre 1,4 et 1,5. Les deux bornes sont des décimaux au dixième, et leur écart vaut 0,1.",
+            "variants": {
+              "savage": "2 est entre 1,96 et 2,25, donc √2 entre 1,4 et 1,5. Écart : 0,1."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "1,96 ⩽ √2 ⩽ 2,25",
+          "feedback": {
+            "text": "Ces deux-là encadrent 2, pas √2 : ce sont les carrés. Il faut redescendre aux nombres qu'on a élevés au carré, 1,4 et 1,5.",
+            "variants": {
+              "savage": "Ceux-là encadrent 2, pas √2. Redescends aux nombres élevés au carré."
+            }
+          },
+          "misconceptionId": "framing_bounds_not_consecutive"
+        },
+        {
+          "id": "C",
+          "label": "1 ⩽ √2 ⩽ 2",
+          "feedback": {
+            "text": "C'est vrai, mais l'amplitude vaut 1, pas 0,1 : dix fois trop large pour ce qui était demandé.",
+            "variants": {
+              "savage": "Vrai, mais amplitude 1 au lieu de 0,1. Dix fois trop large."
+            }
+          },
+          "misconceptionId": "wrong_amplitude_chosen"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "reconnaître, sous une autre forme, quelle fraction n'est pas décimale",
+      "text": {
+        "text": "Autre forme. Parmi ces trois nombres, lequel n'est pas décimal ?",
+        "variants": {
+          "savage": "Lequel n'est pas décimal ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "1/6",
+          "correct": true,
+          "feedback": {
+            "text": "6 = 2 × 3, et ce 3 empêche l'écriture de s'arrêter : 1/6 donne 0,1666… sans fin.",
+            "variants": {
+              "savage": "6 = 2 × 3. Le 3 bloque : 0,1666… sans fin."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "7/8",
+          "feedback": {
+            "text": "8 ne contient que des 2, donc l'écriture s'arrête : 7/8 vaut exactement 0,875. Il est décimal.",
+            "variants": {
+              "savage": "8 = 2 × 2 × 2, que des 2. 7/8 = 0,875 exactement."
+            }
+          },
+          "misconceptionId": "every_fraction_is_decimal"
+        },
+        {
+          "id": "C",
+          "label": "−3,125",
+          "feedback": {
+            "text": "Il est déjà écrit avec une virgule, et elle s'arrête après trois chiffres. Le signe moins ne change rien : les décimaux ne sont pas tous positifs.",
+            "variants": {
+              "savage": "Virgule déjà là, et elle s'arrête. Le moins ne change rien."
+            }
+          },
+          "misconceptionId": "every_fraction_is_decimal"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer l'encadrement à un contexte entièrement différent",
+      "text": {
+        "text": "Autre décor : tu partages 100 € en 3 entre potes. Entre quels deux montants au centime est coincée une part ?",
+        "variants": {
+          "savage": "100 € partagés en 3. Une part est coincée entre quels montants au centime ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Entre 33,33 € et 33,34 €",
+          "correct": true,
+          "feedback": {
+            "text": "Le partage exact vaut 33,333… € et ne tombe jamais juste. Les deux centimes voisins le serrent, et il reste un centime quelque part : c'est pour ça qu'un des trois paie un centime de plus.",
+            "variants": {
+              "savage": "33,333… € ne tombe pas juste. Les deux centimes voisins le serrent, et il reste un centime à caser."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Exactement 33,33 €",
+          "feedback": {
+            "text": "C'est le montant que ferait une appli de partage, en arrondissant. Mais trois fois 33,33 € font 99,99 €, donc ce n'est pas tout à fait un tiers de 100 €.",
+            "variants": {
+              "savage": "3 × 33,33 = 99,99. Il manque un centime : ce n'est pas tout à fait un tiers."
+            }
+          },
+          "misconceptionId": "truncation_replaces_framing"
+        },
+        {
+          "id": "C",
+          "label": "Entre 33 € et 34 €",
+          "feedback": {
+            "text": "Vrai, mais à l'euro près alors qu'on demandait le centime : l'amplitude est cent fois trop grande.",
+            "variants": {
+              "savage": "Vrai, mais à l'euro près au lieu du centime. Cent fois trop large."
+            }
+          },
+          "misconceptionId": "wrong_amplitude_chosen"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Autre décor : la pompe affiche 1,769 € le litre. Entre quels deux montants au centime se situe le prix ?",
+            "variants": {
+              "savage": "Pompe : 1,769 €/L. Entre quels centimes ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "Entre 1,76 € et 1,77 €",
+              "correct": true,
+              "feedback": {
+                "text": "1,769 est passé 1,76 sans atteindre 1,77. Les stations affichent un millième exprès : ça leur permet d'annoncer un prix qui paraît plus bas.",
+                "variants": {
+                  "savage": "Passé 1,76, pas encore 1,77. Le millième des pompes sert à ça."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Entre 1,769 € et 1,770 €",
+              "feedback": {
+                "text": "Au millième, oui — mais on demandait le centime. Et 1,769 est déjà un décimal exact : il n'a pas besoin d'être encadré à son propre rang.",
+                "variants": {
+                  "savage": "Ça, c'est le millième. Et à son propre rang, 1,769 est déjà exact."
+                }
+              },
+              "misconceptionId": "wrong_amplitude_chosen"
+            },
+            {
+              "id": "C",
+              "label": "Entre 1,77 € et 1,78 €",
+              "feedback": {
+                "text": "C'est ce que donne l'arrondi au centime, qui monte à 1,77. Mais un encadrement ne monte pas : la borne du bas se trouve en coupant, donc 1,76.",
+                "variants": {
+                  "savage": "Ça, c'est l'arrondi. Un encadrement coupe au lieu de monter : la borne basse est 1,76."
+                }
+              },
+              "misconceptionId": "truncation_replaces_framing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : reconnaître un décimal, encadrer au rang demandé, lire une amplitude",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D05-C10-V01-E01",
+          "question": {
+            "text": "1/4 est-il un nombre décimal ?",
+            "variants": {
+              "savage": "1/4 décimal ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Oui, il vaut 0,25.",
+              "correct": true,
+              "feedback": {
+                "text": "4 = 2 × 2, que des 2 : l'écriture s'arrête après deux chiffres.",
+                "variants": {
+                  "savage": "4 = 2 × 2. L'écriture s'arrête : 0,25."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Non, c'est une fraction.",
+              "feedback": {
+                "text": "Être écrit en fraction n'empêche pas d'être décimal : ce qui compte, c'est si l'écriture à virgule s'arrête. Pour 1/4, elle s'arrête à 0,25.",
+                "variants": {
+                  "savage": "La forme fraction ne décide rien. 1/4 = 0,25, ça s'arrête."
+                }
+              },
+              "misconceptionId": "every_fraction_is_decimal"
+            }
+          ],
+          "conceptId": "decimal_numbers",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C04",
+            "toCardId": "M2-REE-D05-C06"
+          }
+        },
+        {
+          "id": "M2-REE-D05-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Encadre 7,0609 au centième.",
+            "variants": {
+              "savage": "7,0609 au centième ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "7,06 ⩽ 7,0609 ⩽ 7,07",
+              "correct": true,
+              "feedback": {
+                "text": "On coupe après deux décimales pour la borne basse, et la borne haute est le centième suivant. L'amplitude vaut 0,01.",
+                "variants": {
+                  "savage": "Coupé à deux décimales, puis le centième suivant. Amplitude 0,01."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "7,06 ⩽ 7,0609 ⩽ 7,0610",
+              "feedback": {
+                "text": "Les deux bornes ne sont pas au même rang : l'une est au centième, l'autre au dix-millième. Un encadrement se fait avec deux décimaux voisins du même rang.",
+                "variants": {
+                  "savage": "Deux rangs différents. Il faut deux voisins du même rang."
+                }
+              },
+              "misconceptionId": "framing_bounds_not_consecutive"
+            },
+            {
+              "id": "C",
+              "label": "7,0 ⩽ 7,0609 ⩽ 7,1",
+              "feedback": {
+                "text": "C'est l'encadrement au dixième, pas au centième : l'amplitude vaut 0,1 au lieu de 0,01.",
+                "variants": {
+                  "savage": "Ça, c'est le dixième. Amplitude 0,1 au lieu de 0,01."
+                }
+              },
+              "misconceptionId": "wrong_amplitude_chosen"
+            }
+          ],
+          "conceptId": "decimal_framing",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C02",
+            "toCardId": "M2-REE-D05-C02"
+          }
+        },
+        {
+          "id": "M2-REE-D05-C10-V01-E03",
+          "question": {
+            "text": "Quelle est l'amplitude de l'encadrement 2,3 ⩽ x ⩽ 2,4 ?",
+            "variants": {
+              "savage": "Amplitude de 2,3 ⩽ x ⩽ 2,4 ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "0,1",
+              "correct": true,
+              "feedback": {
+                "text": "2,4 − 2,3 = 0,1 : c'est la largeur du couloir entre les deux bornes.",
+                "variants": {
+                  "savage": "2,4 − 2,3 = 0,1. La largeur du couloir."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "2",
+              "feedback": {
+                "text": "2 est la partie entière commune aux deux bornes, pas l'écart entre elles. L'amplitude se calcule en soustrayant : 2,4 − 2,3 = 0,1.",
+                "variants": {
+                  "savage": "2 est la partie entière, pas l'écart. 2,4 − 2,3 = 0,1."
+                }
+              },
+              "misconceptionId": "wrong_amplitude_chosen"
+            },
+            {
+              "id": "C",
+              "label": "4,7",
+              "feedback": {
+                "text": "4,7, c'est la somme des deux bornes. L'amplitude est un écart, donc une soustraction.",
+                "variants": {
+                  "savage": "C'est la somme. L'amplitude est une soustraction."
+                }
+              },
+              "misconceptionId": "wrong_amplitude_chosen"
+            }
+          ],
+          "conceptId": "decimal_framing",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C02",
+            "toCardId": "M2-REE-D05-C02"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D05-C10-V02-E01",
+              "question": {
+                "text": "1/7 est-il un nombre décimal ?",
+                "variants": {
+                  "savage": "1/7 décimal ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Non.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "7 n'est ni un 2 ni un 5, donc l'écriture à virgule ne s'arrête jamais.",
+                    "variants": {
+                      "savage": "7 n'est ni 2 ni 5 : l'écriture ne s'arrête jamais."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Oui, la calculatrice l'affiche avec une virgule.",
+                  "feedback": {
+                    "text": "Elle l'affiche tronqué, faute de place sur l'écran. Le critère est le dénominateur, et un 7 ne laisse jamais l'écriture s'arrêter.",
+                    "variants": {
+                      "savage": "L'écran tronque, faute de place. Le critère, c'est le dénominateur."
+                    }
+                  },
+                  "misconceptionId": "every_fraction_is_decimal"
+                }
+              ],
+              "conceptId": "decimal_numbers"
+            },
+            {
+              "id": "M2-REE-D05-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "Encadre 0,4987 au centième.",
+                "variants": {
+                  "savage": "0,4987 au centième ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "0,49 ⩽ 0,4987 ⩽ 0,5",
+                  "correct": true,
+                  "feedback": {
+                    "text": "On coupe à 0,49, et le centième suivant est 0,50, qu'on écrit aussi 0,5. L'amplitude vaut bien 0,01.",
+                    "variants": {
+                      "savage": "Coupé à 0,49, suivant 0,50 = 0,5. Amplitude 0,01."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "0,5 ⩽ 0,4987 ⩽ 0,51",
+                  "feedback": {
+                    "text": "La borne basse est au-dessus du nombre, donc l'encadrement est faux : 0,4987 est plus petit que 0,5. C'est l'arrondi qui monte à 0,5, pas la coupure.",
+                    "variants": {
+                      "savage": "0,4987 est plus petit que 0,5 : la borne basse le dépasse. C'est l'arrondi qui monte, pas la coupure."
+                    }
+                  },
+                  "misconceptionId": "truncation_replaces_framing"
+                },
+                {
+                  "id": "C",
+                  "label": "0,4 ⩽ 0,4987 ⩽ 0,5",
+                  "feedback": {
+                    "text": "Vrai, mais au dixième : l'amplitude vaut 0,1 au lieu de 0,01. Au centième, la borne basse remonte à 0,49.",
+                    "variants": {
+                      "savage": "Vrai, mais au dixième. Au centième, la borne basse est 0,49."
+                    }
+                  },
+                  "misconceptionId": "wrong_amplitude_chosen"
+                }
+              ],
+              "conceptId": "decimal_framing"
+            },
+            {
+              "id": "M2-REE-D05-C10-V02-E03",
+              "question": {
+                "text": "Quelle est l'amplitude de l'encadrement 8,51 ⩽ x ⩽ 8,52 ?",
+                "variants": {
+                  "savage": "Amplitude de 8,51 ⩽ x ⩽ 8,52 ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "0,01",
+                  "correct": true,
+                  "feedback": {
+                    "text": "8,52 − 8,51 = 0,01 : deux centièmes voisins, donc une amplitude d'un centième.",
+                    "variants": {
+                      "savage": "8,52 − 8,51 = 0,01. Deux centièmes voisins."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "0,1",
+                  "feedback": {
+                    "text": "0,1 serait l'écart entre deux dixièmes, comme 8,5 et 8,6. Ici les bornes se suivent au centième, donc dix fois plus serré.",
+                    "variants": {
+                      "savage": "0,1, ce serait 8,5 et 8,6. Ici c'est dix fois plus serré."
+                    }
+                  },
+                  "misconceptionId": "wrong_amplitude_chosen"
+                },
+                {
+                  "id": "C",
+                  "label": "8,5",
+                  "feedback": {
+                    "text": "8,5 est ce que les deux bornes ont en commun, pas l'écart entre elles. L'amplitude est une soustraction.",
+                    "variants": {
+                      "savage": "C'est leur partie commune, pas leur écart. L'amplitude se soustrait."
+                    }
+                  },
+                  "misconceptionId": "wrong_amplitude_chosen"
+                }
+              ],
+              "conceptId": "decimal_framing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D05-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder la définition d'un décimal, la mécanique de l'encadrement et l'amplitude",
+      "text": {
+        "text": "🔥 À garder\nUn ==décimal== s'écrit avec un nombre fini de chiffres après la virgule. Ils forment 𝔻, et ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ.\nUne fraction simplifiée est décimale seulement si son dénominateur ne contient que des ==2 et des 5== : 1/8 oui, 1/6 non.\nEncadrer au rang demandé : on coupe l'écriture pour la borne basse, et la borne haute est le décimal suivant au même rang.\n⚠️ Piège contrôle : un ==encadrement coupe, un arrondi monte==. Au centième, 0,4987 est encadré par 0,49 et 0,5, pas par 0,5 et 0,51.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\n==Décimal== = virgule qui s'arrête. ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ.\nFraction décimale : dénominateur fait de ==2 et de 5== seulement. 1/8 oui, 1/6 non.\nEncadrer : couper pour la borne basse, le suivant pour la haute.\n⚠️ Piège contrôle : ==l'encadrement coupe, l'arrondi monte==. 0,4987 → 0,49 et 0,5."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "encadrer",
+          "label": "Encadrer au rang demandé",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C01",
+            "toCardId": "M2-REE-D05-C02"
+          }
+        },
+        {
+          "id": "approche",
+          "label": "Encadrement ou valeur approchée",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C03",
+            "toCardId": "M2-REE-D05-C03"
+          }
+        },
+        {
+          "id": "decimal",
+          "label": "Quelles fractions sont décimales",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D05-C05",
+            "toCardId": "M2-REE-D05-C06"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D05-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont l'encadrement au rang demandé : la mécanique est tenue. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "Le rang de l'encadrement se perd encore en route. On revoit comment on choisit les deux bornes, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D05-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null,
+    "a_verifier": [
+      "L'exigence BO26-M2-REE-CONT-05 porte encore le marqueur [À VÉRIFIER SUR LE PDF] sur l'exposant de 10 (« à 10–n près »). Ce Déclic travaille l'encadrement au dixième et au centième, ce qui ne dépend pas de la lecture de l'exposant, mais la couverture « full » de cette exigence ne vaut que si l'exposant est bien 10 puissance moins n."
+    ]
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "id": "M2-REE-D06",
+  "chapterId": "M2-REE",
+  "order": 6,
+  "notion": "Les chiffres significatifs",
+  "title": "Arrondir sans mentir",
+  "version": "1.0",
+  "targetDurationSec": [240, 420],
+  "difficulty": {
+    "level": 3,
+    "label": "Choisir où s'arrêter"
+  },
+  "objective": "Je sais compter les chiffres significatifs d'un nombre et arrondir à la précision que la situation demande.",
+  "prerequisites": ["M2-REE-D05"],
+  "detailedObjectives": [
+    "Compter les chiffres significatifs d'un nombre, zéros de tête exclus.",
+    "Arrondir à un nombre de chiffres significatifs donné.",
+    "Choisir une précision qui a du sens pour la situation, au lieu de recopier l'écran.",
+    "Distinguer arrondir, qui peut monter, de couper, qui descend toujours.",
+    "Savoir qu'un zéro final écrit après la virgule annonce une précision."
+  ],
+  "coverage": [
+    {
+      "mappingId": "BO26-M2-REE-CAP-04",
+      "coverage": "full"
+    },
+    {
+      "mappingId": "BO26-M2-REE-CAP-03",
+      "coverage": "introduced_and_practised"
+    }
+  ],
+  "misconceptionIds": [
+    "leading_zeros_are_significant",
+    "significant_digits_are_decimals",
+    "calculator_digits_are_justified",
+    "rounding_always_cuts_down"
+  ],
+  "cards": [
+    {
+      "id": "M2-REE-D06-C01",
+      "order": 1,
+      "type": "choice",
+      "beat": "together",
+      "objective": "entrer par une précision absurde, sans vocabulaire",
+      "text": {
+        "text": "Addition de 37 € à partager entre 3. L'appli affiche « 12,333333333 € par personne ». Tu annonces quoi à tes potes ?",
+        "variants": {
+          "savage": "37 € pour 3. L'appli dit 12,333333333 €. Tu annonces quoi ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "12,33 €",
+          "correct": true,
+          "feedback": {
+            "text": "L'argent s'arrête au centime : au-delà, les chiffres ne correspondent à rien qu'on puisse payer. Tu as coupé là où la situation s'arrête, pas là où l'écran s'arrête.",
+            "variants": {
+              "savage": "L'argent s'arrête au centime. Tu as coupé où la situation s'arrête, pas où l'écran s'arrête."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "12,333333333 €",
+          "feedback": {
+            "text": "C'est ce que l'écran propose, et c'est tentant de le recopier. Mais un milliardième d'euro n'existe pas : ces chiffres-là n'ont aucun sens dans une addition entre potes.",
+            "variants": {
+              "savage": "Recopier l'écran. Mais un milliardième d'euro n'existe pas."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        },
+        {
+          "id": "C",
+          "label": "12 €",
+          "feedback": {
+            "text": "C'est utilisable, mais ça jette 33 centimes par personne — soit presque 1 € sur l'addition. La précision choisie doit coller à l'enjeu, et ici le centime existe.",
+            "variants": {
+              "savage": "Ça jette 33 centimes par tête, presque 1 € en tout. Le centime existe, autant s'en servir."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C02",
+      "order": 2,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "nommer la décision qui vient d'être prise : la précision vient de la situation",
+      "text": {
+        "text": "Tu viens de choisir une ==précision==, et tu ne l'as pas prise sur l'écran : tu l'as prise dans la situation.\nL'euro se compte au centime → deux chiffres après la virgule.\nUne calculatrice, elle, ne sait rien de ce que tu comptes. Elle remplit l'écran jusqu'au bout, et c'est à toi de décider où ça s'arrête d'avoir un sens.",
+        "variants": {
+          "savage": "Tu viens de choisir une ==précision==, prise dans la situation et pas sur l'écran.\nL'euro se compte au centime → deux décimales.\nLa calculatrice ne sait pas ce que tu comptes. Elle remplit. C'est toi qui coupes."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D06-C03",
+      "order": 3,
+      "type": "choice",
+      "beat": "together",
+      "objective": "contraster : le même nombre, une autre situation, une autre précision",
+      "text": {
+        "text": "Même nombre, autre histoire : une étude annonce 12,333333333 habitants par logement dans une ville. Est-ce qu'on garde encore deux chiffres après la virgule ?",
+        "variants": {
+          "savage": "12,333333333 habitants par logement. On garde deux décimales ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Non : la précision dépend de ce qu'on mesure.",
+          "correct": true,
+          "feedback": {
+            "text": "On ne compte pas des centièmes d'habitant comme on compte des centimes. Ici 12,3 suffit — et annoncer 12,33 laisserait croire à une finesse que le comptage n'a pas.",
+            "variants": {
+              "savage": "Pas de centièmes d'habitant. 12,3 suffit, et 12,33 promettrait une finesse qui n'existe pas."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Oui, deux chiffres après la virgule, c'est la règle.",
+          "feedback": {
+            "text": "Il n'y a pas de règle fixe, et c'est justement ce qui rend la question intéressante. Le programme demande une précision « adaptée à la situation » : deux décimales pour de l'argent, souvent une seule pour une moyenne de ce genre.",
+            "variants": {
+              "savage": "Aucune règle fixe. Le texte officiel dit « adaptée à la situation » : deux décimales pour l'argent, une ici."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        },
+        {
+          "id": "C",
+          "label": "Non : un nombre d'habitants doit être entier, donc 12.",
+          "feedback": {
+            "text": "Un habitant est entier, mais une moyenne d'habitants n'a aucune raison de l'être — c'est même tout l'intérêt : 12,3 dit qu'il y a un peu plus de 12. Arrondir à 12 effacerait cette information.",
+            "variants": {
+              "savage": "Un habitant est entier, pas une moyenne. 12,3 dit « un peu plus de 12 » ; 12 l'efface."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C04",
+      "order": 4,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "poser la règle : chiffres significatifs et mécanique de l'arrondi",
+      "text": {
+        "text": "Pour dire « cette précision-là » sans compter les décimales, on compte les ==chiffres significatifs==.\nOn démarre au ==premier chiffre non nul== et on compte tout ce qui suit.\n12,33 → quatre. 0,0027 → deux, les zéros de tête ne comptent pas, ils ne font que placer la virgule. 1005 → quatre, les zéros du milieu comptent.\nPour arrondir : on regarde le chiffre juste après la coupe. S'il vaut 5 ou plus, le dernier chiffre gardé monte de 1 ; sinon il ne bouge pas.",
+        "variants": {
+          "savage": "On compte les ==chiffres significatifs==, à partir du ==premier chiffre non nul==.\n12,33 → quatre. 0,0027 → deux (les zéros de tête placent la virgule). 1005 → quatre.\nArrondir : le chiffre juste après la coupe. 5 ou plus → le dernier monte de 1. Sinon il reste."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D06-C05",
+      "order": 5,
+      "type": "choice",
+      "beat": "trap",
+      "objective": "refuser que les zéros de tête comptent comme chiffres significatifs",
+      "text": {
+        "text": "Combien de chiffres significatifs dans 0,00456 ?",
+        "variants": {
+          "savage": "0,00456 : combien de chiffres significatifs ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Trois.",
+          "correct": true,
+          "feedback": {
+            "text": "On démarre au 4, le premier chiffre non nul : 4, 5, 6. Les trois zéros de devant ne mesurent rien, ils disent seulement où se trouve la virgule.",
+            "variants": {
+              "savage": "Départ au 4 : 4, 5, 6. Les zéros de devant placent la virgule, c'est tout."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Six, il y a six chiffres écrits.",
+          "feedback": {
+            "text": "Six chiffres sont bien écrits, mais trois d'entre eux ne font que décaler. La preuve : 0,00456 et 4,56 ont exactement la même précision, à l'unité d'échelle près — seule la virgule a bougé.",
+            "variants": {
+              "savage": "Six écrits, trois qui ne font que décaler. 0,00456 et 4,56 ont la même précision."
+            }
+          },
+          "misconceptionId": "leading_zeros_are_significant"
+        },
+        {
+          "id": "C",
+          "label": "Cinq, ce sont les chiffres après la virgule.",
+          "feedback": {
+            "text": "Ça, c'est le nombre de décimales — une autre façon de compter, qui existe aussi. Les chiffres significatifs ne se comptent pas depuis la virgule, mais depuis le premier chiffre non nul.",
+            "variants": {
+              "savage": "Ça, c'est le nombre de décimales. Les significatifs partent du premier chiffre non nul, pas de la virgule."
+            }
+          },
+          "misconceptionId": "significant_digits_are_decimals"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C06",
+      "order": 6,
+      "type": "reveal",
+      "beat": "show",
+      "objective": "donner le mot officiel, et les deux bords : zéro final, et arrondir contre couper",
+      "text": {
+        "text": "Le programme le dit comme ça : arrondir « en donnant le nombre de ==chiffres significatifs== adapté à la situation étudiée ».\nDeux bords qui tombent souvent en contrôle :\n• un zéro écrit à la fin, après la virgule, est significatif : 2,50 annonce une mesure au centième, 2,5 une mesure au dixième. Ce n'est pas le même travail ;\n• ==arrondir n'est pas couper==. En arrondissant 2,98 au dixième on monte à 3,0 ; en coupant on resterait à 2,9, ce qui serait plus loin de la vérité.",
+        "variants": {
+          "savage": "Texte officiel : arrondir « en donnant le nombre de ==chiffres significatifs== adapté à la situation étudiée ».\n• 2,50 n'est pas 2,5 : le zéro final annonce une mesure au centième ;\n• ==arrondir n'est pas couper==. 2,98 au dixième monte à 3,0, pas 2,9."
+        }
+      }
+    },
+    {
+      "id": "M2-REE-D06-C07",
+      "order": 7,
+      "type": "choice",
+      "beat": "you",
+      "objective": "arrondir seule à un nombre de chiffres significatifs donné",
+      "text": {
+        "text": "À toi. Arrondis 0,002748 à deux chiffres significatifs.",
+        "variants": {
+          "savage": "À toi : 0,002748 à deux chiffres significatifs."
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "0,0027",
+          "correct": true,
+          "feedback": {
+            "text": "Les deux premiers chiffres non nuls sont 2 et 7. Le suivant est un 4, donc en dessous de 5 : le 7 ne bouge pas.",
+            "variants": {
+              "savage": "2 et 7, puis un 4 : sous 5, le 7 ne bouge pas."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "0,0028",
+          "feedback": {
+            "text": "Le 8 de la fin a l'air de faire monter, mais on ne regarde que le chiffre juste après la coupe. Ici c'est un 4, et un 4 ne fait pas monter.",
+            "variants": {
+              "savage": "On ne regarde que le chiffre juste après la coupe : un 4. Il ne fait pas monter."
+            }
+          },
+          "misconceptionId": "rounding_always_cuts_down"
+        },
+        {
+          "id": "C",
+          "label": "0,00",
+          "feedback": {
+            "text": "Tu as gardé deux décimales au lieu de deux chiffres significatifs — et le résultat ne dit plus rien du tout. Les chiffres significatifs se comptent depuis le 2, pas depuis la virgule.",
+            "variants": {
+              "savage": "Deux décimales au lieu de deux significatifs, et il ne reste rien. Le compte part du 2."
+            }
+          },
+          "misconceptionId": "significant_digits_are_decimals"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C08",
+      "order": 8,
+      "type": "choice",
+      "beat": "you",
+      "objective": "choisir, sous une autre forme, la précision qu'une situation justifie",
+      "text": {
+        "text": "Autre forme. Tu mesures une table au mètre ruban gradué en centimètres : 1,27 m sur 0,83 m. La calculatrice donne 1,0541 m² pour l'aire. Tu écris quoi ?",
+        "variants": {
+          "savage": "Table mesurée au cm : 1,27 m × 0,83 m. Calculatrice : 1,0541 m². Tu écris quoi ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "1,05 m²",
+          "correct": true,
+          "feedback": {
+            "text": "Le ruban mesure au centimètre, donc les mesures ont trois chiffres significatifs. Le résultat ne peut pas en avoir plus : annoncer 1,0541 ferait croire à une précision au centième de centimètre carré.",
+            "variants": {
+              "savage": "Trois chiffres significatifs en entrée, pas plus en sortie. 1,0541 promettrait une précision que le ruban n'a pas."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "1,0541 m²",
+          "feedback": {
+            "text": "C'est le calcul exact des deux nombres écrits, et la calculatrice ne ment pas. Mais les deux nombres de départ sont déjà des arrondis au centimètre : un résultat ne peut pas être plus précis que les mesures qui l'ont produit.",
+            "variants": {
+              "savage": "Calcul exact des nombres écrits, mais ces nombres sont déjà arrondis au cm. Le résultat ne peut pas être plus fin que la mesure."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        },
+        {
+          "id": "C",
+          "label": "1 m²",
+          "feedback": {
+            "text": "Un seul chiffre significatif jette presque tout : entre 1 m² et 1,05 m² il y a 500 cm² d'écart, visibles à l'œil nu sur une table. Le ruban en sait plus que ça.",
+            "variants": {
+              "savage": "Un seul chiffre jette 500 cm², visibles à l'œil. Le ruban en sait plus."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C09",
+      "order": 9,
+      "type": "choice",
+      "beat": "you",
+      "objective": "transférer le choix de précision à un contexte entièrement différent",
+      "text": {
+        "text": "Autre décor : un entraîneur chronomètre un 100 m avec un chrono au centième. Il obtient 11,47 s, puis calcule la vitesse moyenne : la calculatrice affiche 8,718395815 m/s. Qu'est-ce qu'il note ?",
+        "variants": {
+          "savage": "100 m en 11,47 s. Calculatrice : 8,718395815 m/s. Il note quoi ?"
+        }
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "8,72 m/s",
+          "correct": true,
+          "feedback": {
+            "text": "Le chrono donne quatre chiffres significatifs, la distance moins encore. Trois chiffres en sortie, c'est déjà généreux — et le chiffre suivant est un 8, donc le 1 monte à 2.",
+            "variants": {
+              "savage": "Quatre chiffres en entrée, trois en sortie. Et le chiffre d'après est un 8 : le 1 monte à 2."
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "8,718395815 m/s",
+          "feedback": {
+            "text": "Recopier l'écran donne un milliardième de mètre par seconde — un milliard de fois plus fin que le chrono. Aucun chronomètre au monde ne justifie ça.",
+            "variants": {
+              "savage": "Un milliardième de m/s, à partir d'un chrono au centième. Rien ne le justifie."
+            }
+          },
+          "misconceptionId": "calculator_digits_are_justified"
+        },
+        {
+          "id": "C",
+          "label": "8,71 m/s",
+          "feedback": {
+            "text": "Tu as coupé au lieu d'arrondir. Le chiffre juste après est un 8 : il fait monter le dernier chiffre gardé, donc 8,72.",
+            "variants": {
+              "savage": "Coupé au lieu d'arrondi. Le chiffre d'après est un 8 : ça monte à 8,72."
+            }
+          },
+          "misconceptionId": "rounding_always_cuts_down"
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "text": {
+            "text": "Autre décor : une recette pour 4 est convertie pour 6. La calculatrice annonce 262,5 g de farine, et ta balance de cuisine affiche au gramme. Tu pèses combien ?",
+            "variants": {
+              "savage": "262,5 g de farine, balance au gramme. Tu pèses combien ?"
+            }
+          },
+          "choices": [
+            {
+              "id": "A",
+              "label": "263 g",
+              "correct": true,
+              "feedback": {
+                "text": "Le chiffre après la coupe est un 5, donc le dernier gardé monte : 262 devient 263. Et de toute façon la balance ne descend pas sous le gramme.",
+                "variants": {
+                  "savage": "Un 5 après la coupe : 262 monte à 263. Et la balance s'arrête au gramme."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "262 g",
+              "feedback": {
+                "text": "Là tu as coupé. Avec un 5 juste après, l'arrondi monte — c'est la seule façon de rester au plus près du nombre de départ.",
+                "variants": {
+                  "savage": "Coupé. Avec un 5 derrière, l'arrondi monte."
+                }
+              },
+              "misconceptionId": "rounding_always_cuts_down"
+            },
+            {
+              "id": "C",
+              "label": "262,5 g",
+              "feedback": {
+                "text": "Le nombre est juste, mais il n'est pas pesable : la balance n'affiche pas de demi-grammes. Une précision qu'aucun instrument ne peut suivre ne sert à rien.",
+                "variants": {
+                  "savage": "Juste, mais impesable : pas de demi-gramme sur la balance."
+                }
+              },
+              "misconceptionId": "calculator_digits_are_justified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C10",
+      "order": 10,
+      "type": "multi-step-choice",
+      "objective": "valider : compter les chiffres significatifs, arrondir, choisir une précision",
+      "text": {
+        "text": "Trois étapes, et les corrections arrivent après tes trois réponses.",
+        "variants": {
+          "savage": "Trois décisions, débrief ensuite. Personne ne te souffle la suivante."
+        }
+      },
+      "feedbackTiming": "after-all",
+      "steps": [
+        {
+          "id": "M2-REE-D06-C10-V01-E01",
+          "question": {
+            "text": "Combien de chiffres significatifs dans 0,0130 ?",
+            "variants": {
+              "savage": "0,0130 : combien de significatifs ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Trois.",
+              "correct": true,
+              "feedback": {
+                "text": "On démarre au 1 : 1, 3, 0. Le zéro final compte, parce qu'il annonce une mesure poussée jusque-là.",
+                "variants": {
+                  "savage": "Départ au 1 : 1, 3, 0. Le zéro final compte, il annonce la précision."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Deux.",
+              "feedback": {
+                "text": "Les deux premiers sont bien 1 et 3, mais le zéro de la fin n'est pas décoratif : s'il ne servait à rien, personne ne l'écrirait. Il dit que la mesure est allée jusqu'au dix-millième.",
+                "variants": {
+                  "savage": "Le zéro final n'est pas décoratif : s'il ne servait à rien, il ne serait pas écrit."
+                }
+              },
+              "misconceptionId": "significant_digits_are_decimals"
+            },
+            {
+              "id": "C",
+              "label": "Cinq.",
+              "feedback": {
+                "text": "Tu as compté tous les chiffres écrits, zéros de tête compris. Ces deux-là ne font que placer la virgule.",
+                "variants": {
+                  "savage": "Zéros de tête comptés. Ils ne font que placer la virgule."
+                }
+              },
+              "misconceptionId": "leading_zeros_are_significant"
+            }
+          ],
+          "conceptId": "significant_digits",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C04",
+            "toCardId": "M2-REE-D06-C06"
+          }
+        },
+        {
+          "id": "M2-REE-D06-C10-V01-E02",
+          "discriminating": true,
+          "question": {
+            "text": "Arrondis 3,96 à deux chiffres significatifs.",
+            "variants": {
+              "savage": "3,96 à deux significatifs ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "4,0",
+              "correct": true,
+              "feedback": {
+                "text": "Le chiffre après la coupe est un 6, donc le 9 monte — et en montant il entraîne l'unité. On garde le zéro pour montrer qu'on est resté à deux chiffres.",
+                "variants": {
+                  "savage": "Un 6 derrière : le 9 monte et entraîne l'unité. Le zéro reste pour marquer les deux chiffres."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "3,9",
+              "feedback": {
+                "text": "C'est la coupure, pas l'arrondi. Le 6 qui suit fait monter le 9, et un 9 qui monte passe la retenue à l'unité.",
+                "variants": {
+                  "savage": "Coupé. Le 6 fait monter le 9, qui passe la retenue à l'unité."
+                }
+              },
+              "misconceptionId": "rounding_always_cuts_down"
+            },
+            {
+              "id": "C",
+              "label": "4",
+              "feedback": {
+                "text": "La valeur est juste, mais il ne reste qu'un chiffre significatif au lieu de deux. Le zéro de 4,0 n'est pas un détail d'écriture : c'est lui qui dit la précision gardée.",
+                "variants": {
+                  "savage": "Valeur juste, mais un seul chiffre significatif. Le zéro de 4,0 porte la précision."
+                }
+              },
+              "misconceptionId": "significant_digits_are_decimals"
+            }
+          ],
+          "conceptId": "rounding_rule",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C06",
+            "toCardId": "M2-REE-D06-C07"
+          }
+        },
+        {
+          "id": "M2-REE-D06-C10-V01-E03",
+          "question": {
+            "text": "Une balance affiche au gramme. Quelle précision a du sens pour un résultat calculé à partir d'elle ?",
+            "variants": {
+              "savage": "Balance au gramme. Quelle précision pour un résultat calculé ?"
+            }
+          },
+          "options": [
+            {
+              "id": "A",
+              "label": "Le gramme : pas plus fin que l'instrument.",
+              "correct": true,
+              "feedback": {
+                "text": "Un calcul ne fabrique pas de la précision, il la propage. Au mieux, le résultat est aussi fin que la mesure la moins fine.",
+                "variants": {
+                  "savage": "Un calcul propage la précision, il n'en fabrique pas."
+                }
+              }
+            },
+            {
+              "id": "B",
+              "label": "Toutes les décimales affichées par la calculatrice.",
+              "feedback": {
+                "text": "La calculatrice calcule juste sur les nombres qu'on lui donne, mais elle ignore d'où ils viennent. Les décimales qu'elle ajoute ne sortent d'aucune mesure.",
+                "variants": {
+                  "savage": "Elle ignore d'où viennent les nombres. Ses décimales en trop ne sortent d'aucune mesure."
+                }
+              },
+              "misconceptionId": "calculator_digits_are_justified"
+            }
+          ],
+          "conceptId": "precision_fits_situation",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C02",
+            "toCardId": "M2-REE-D06-C03"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v2",
+          "steps": [
+            {
+              "id": "M2-REE-D06-C10-V02-E01",
+              "question": {
+                "text": "Combien de chiffres significatifs dans 2004 ?",
+                "variants": {
+                  "savage": "2004 : combien de significatifs ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Quatre.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Les zéros coincés entre deux chiffres non nuls comptent : sans eux le nombre serait 24, pas 2004.",
+                    "variants": {
+                      "savage": "Zéros du milieu : ils comptent. Sans eux, c'est 24."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Deux.",
+                  "feedback": {
+                    "text": "Les zéros de tête ne comptent pas, mais ceux du milieu si : ils ne décalent pas la virgule, ils occupent un rang. Enlève-les et le nombre change de valeur.",
+                    "variants": {
+                      "savage": "Les zéros de tête ne comptent pas, ceux du milieu si. Enlève-les : le nombre change."
+                    }
+                  },
+                  "misconceptionId": "leading_zeros_are_significant"
+                }
+              ],
+              "conceptId": "significant_digits"
+            },
+            {
+              "id": "M2-REE-D06-C10-V02-E02",
+              "discriminating": true,
+              "question": {
+                "text": "Arrondis 0,04952 à trois chiffres significatifs.",
+                "variants": {
+                  "savage": "0,04952 à trois significatifs ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "0,0495",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Les trois premiers chiffres non nuls sont 4, 9, 5. Le suivant est un 2, en dessous de 5 : rien ne monte.",
+                    "variants": {
+                      "savage": "4, 9, 5, puis un 2. Sous 5 : rien ne monte."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "0,0496",
+                  "feedback": {
+                    "text": "Le 5 qu'on garde n'est pas le chiffre qui décide : celui qui décide est le suivant, un 2. Un 2 laisse tout en place.",
+                    "variants": {
+                      "savage": "Le chiffre qui décide est le suivant : un 2. Il laisse tout en place."
+                    }
+                  },
+                  "misconceptionId": "rounding_always_cuts_down"
+                },
+                {
+                  "id": "C",
+                  "label": "0,050",
+                  "feedback": {
+                    "text": "Ça, c'est deux chiffres significatifs, pas trois : le compte part du 4, et il faut aller jusqu'au troisième chiffre non nul.",
+                    "variants": {
+                      "savage": "Deux chiffres, pas trois. Le compte part du 4."
+                    }
+                  },
+                  "misconceptionId": "significant_digits_are_decimals"
+                }
+              ],
+              "conceptId": "rounding_rule"
+            },
+            {
+              "id": "M2-REE-D06-C10-V02-E03",
+              "question": {
+                "text": "2,50 m et 2,5 m annoncent-ils la même précision ?",
+                "variants": {
+                  "savage": "2,50 m et 2,5 m : même précision ?"
+                }
+              },
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Non : 2,50 annonce une mesure au centimètre.",
+                  "correct": true,
+                  "feedback": {
+                    "text": "Le zéro final est un engagement : il dit qu'on est allé regarder ce rang-là. 2,5 n'engage que le décimètre.",
+                    "variants": {
+                      "savage": "Le zéro final engage : on est allé voir ce rang. 2,5 s'arrête au décimètre."
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "label": "Oui, c'est le même nombre.",
+                  "feedback": {
+                    "text": "Même valeur, pas même promesse. En mesure, l'écriture dit aussi jusqu'où on a mesuré — et c'est pour ça qu'on écrit le zéro.",
+                    "variants": {
+                      "savage": "Même valeur, pas même promesse. L'écriture dit jusqu'où on a mesuré."
+                    }
+                  },
+                  "misconceptionId": "significant_digits_are_decimals"
+                }
+              ],
+              "conceptId": "precision_fits_situation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2-REE-D06-C11",
+      "order": 11,
+      "type": "declic-summary",
+      "objective": "garder le comptage des chiffres significatifs, la règle d'arrondi et le choix de précision",
+      "text": {
+        "text": "🔥 À garder\nLes ==chiffres significatifs== se comptent à partir du premier chiffre non nul. 0,0027 → deux. 1005 → quatre. 0,0130 → trois.\nArrondir : si le chiffre juste après la coupe vaut 5 ou plus, le dernier gardé monte de 1.\nLa précision vient de la ==situation==, pas de l'écran : le centime pour de l'argent, le gramme pour une balance au gramme.\n⚠️ Piège contrôle : arrondir n'est pas couper. 3,96 à deux chiffres donne 4,0, pas 3,9 — et le zéro de 4,0 fait partie de la réponse.",
+        "variants": {
+          "savage": "🔥 Ce qu'on garde\n==Chiffres significatifs== : à partir du premier non nul. 0,0027 → deux. 1005 → quatre.\nArrondir : 5 ou plus derrière → le dernier monte.\nLa précision vient de la ==situation==, pas de l'écran.\n⚠️ Piège contrôle : arrondir ≠ couper. 3,96 → 4,0, et le zéro compte."
+        }
+      },
+      "actions": [
+        {
+          "id": "done",
+          "label": "J'ai capté 🔥",
+          "kind": "complete"
+        },
+        {
+          "id": "review",
+          "label": "Revoir le point qui me piège",
+          "kind": "menu"
+        }
+      ],
+      "menu": [
+        {
+          "id": "compter",
+          "label": "Compter les chiffres significatifs",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C04",
+            "toCardId": "M2-REE-D06-C05"
+          }
+        },
+        {
+          "id": "arrondir",
+          "label": "Arrondir, et pas couper",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C06",
+            "toCardId": "M2-REE-D06-C07"
+          }
+        },
+        {
+          "id": "precision",
+          "label": "Choisir la précision qui a du sens",
+          "remediation": {
+            "type": "replay",
+            "fromCardId": "M2-REE-D06-C01",
+            "toCardId": "M2-REE-D06-C03"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "cardId": "M2-REE-D06-C10",
+    "understoodMinScore": 2,
+    "requireDiscriminatingStep": true,
+    "understoodMessage": "Deux étapes sur trois au moins, dont l'arrondi lui-même : le compte et la règle tiennent. Le point qui reste, s'il y en a un, est noté plus bas.",
+    "needsReinforcementMessage": "La différence entre arrondir et couper n'est pas encore installée, et c'est elle qui fait perdre des points en contrôle. On la revoit, puis tu refais une série avec d'autres nombres.",
+    "followUpCount": 2
+  },
+  "mastery": {
+    "requiredDeferredSuccesses": 2,
+    "requiredCardRatio": 0.8
+  },
+  "deckId": "M2-REE-D06-REV",
+  "statut": {
+    "etat": "non_relu",
+    "valide_par": null,
+    "date_validation": null
+  }
+}

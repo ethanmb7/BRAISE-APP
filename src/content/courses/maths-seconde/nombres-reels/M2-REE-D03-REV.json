@@ -1,0 +1,118 @@
+{
+  "id": "M2-REE-D03-REV",
+  "declicId": "M2-REE-D03",
+  "chapterId": "M2-REE",
+  "title": "Révision : l'écart, sans le signe",
+  "cards": [
+    {
+      "id": "M2-REE-D03-REV-01",
+      "order": 1,
+      "statement": "|a| est la distance entre a et zéro.",
+      "answer": "carre",
+      "concept": "absolute_value_to_zero",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "C'est la définition du programme, mot pour mot.",
+        "incorrect": "C'est bien ça : les barres mesurent l'écart jusqu'à zéro."
+      }
+    },
+    {
+      "id": "M2-REE-D03-REV-02",
+      "order": 2,
+      "statement": "Une valeur absolue peut être négative si le nombre de départ l'est.",
+      "answer": "intox",
+      "concept": "absolute_value_to_zero",
+      "difficulty": 1,
+      "tags": ["Signe"],
+      "feedback": {
+        "correct": "Une distance ne descend jamais sous zéro, quel que soit le point de départ.",
+        "incorrect": "Le signe du départ ne passe pas les barres : |−9| vaut 9, pas −9."
+      },
+      "correction": "Une valeur absolue est toujours positive ou nulle, même pour un nombre négatif.",
+      "misconceptionId": "abs_value_can_be_negative"
+    },
+    {
+      "id": "M2-REE-D03-REV-03",
+      "order": 3,
+      "statement": "|7| et |−7| donnent le même résultat.",
+      "answer": "carre",
+      "concept": "absolute_value_to_zero",
+      "difficulty": 1,
+      "tags": ["Opposés"],
+      "feedback": {
+        "correct": "Deux opposés sont à la même distance de zéro, chacun de son côté.",
+        "incorrect": "Les deux valent 7 : ils sont à la même distance de zéro, de part et d'autre."
+      }
+    },
+    {
+      "id": "M2-REE-D03-REV-04",
+      "order": 4,
+      "statement": "La distance entre deux réels a et b s'écrit |a − b|.",
+      "answer": "carre",
+      "concept": "distance_between_reals",
+      "difficulty": 2,
+      "tags": ["Notation"],
+      "feedback": {
+        "correct": "Et |b − a| donne la même chose, puisque le signe est jeté de toute façon.",
+        "incorrect": "C'est l'écriture officielle : on soustrait, puis les barres jettent le signe."
+      }
+    },
+    {
+      "id": "M2-REE-D03-REV-05",
+      "order": 5,
+      "statement": "La distance entre 5 et −2 vaut 3, parce que 5 − 2 = 3.",
+      "answer": "intox",
+      "concept": "distance_between_reals",
+      "difficulty": 3,
+      "tags": ["Ordre des gestes"],
+      "feedback": {
+        "correct": "Les barres ont été mises trop tôt : il faut soustraire −2, pas 2.",
+        "incorrect": "Ici on a jeté le signe avant de soustraire. En soustrayant d'abord : 5 − (−2) = 7."
+      },
+      "correction": "La distance entre 5 et −2 vaut 7 : 5 − (−2) = 7.",
+      "misconceptionId": "abs_of_difference_vs_difference_of_abs"
+    },
+    {
+      "id": "M2-REE-D03-REV-06",
+      "order": 6,
+      "statement": "Entre deux nombres de part et d'autre de zéro, l'écart s'obtient en additionnant leurs valeurs absolues.",
+      "answer": "carre",
+      "concept": "distance_between_reals",
+      "difficulty": 3,
+      "tags": ["Astuce"],
+      "feedback": {
+        "correct": "Vrai, mais seulement dans ce cas-là : de −3 à 2, c'est 3 + 2 = 5. Entre deux nombres du même côté, il faut soustraire.",
+        "incorrect": "Quand zéro est entre les deux, les deux trajets s'ajoutent : de −3 à 2, c'est 3 + 2 = 5."
+      }
+    },
+    {
+      "id": "M2-REE-D03-REV-07",
+      "order": 7,
+      "statement": "|x| = 6 n'a qu'une seule solution.",
+      "answer": "intox",
+      "concept": "absolute_value_to_zero",
+      "difficulty": 2,
+      "tags": ["Solutions"],
+      "feedback": {
+        "correct": "Deux nombres sont à 6 pas de zéro, un de chaque côté.",
+        "incorrect": "Les barres donnent l'écart, pas le côté : 6 et −6 conviennent tous les deux."
+      },
+      "correction": "|x| = 6 a deux solutions : 6 et −6.",
+      "misconceptionId": "abs_equation_one_solution"
+    },
+    {
+      "id": "M2-REE-D03-REV-08",
+      "order": 8,
+      "statement": "|x − 4| = 3 veut dire que x est à une distance de 3 du nombre 4.",
+      "answer": "carre",
+      "concept": "distance_between_reals",
+      "difficulty": 2,
+      "tags": ["Lecture"],
+      "feedback": {
+        "correct": "C'est la lecture attendue, et elle donne deux réponses : 1 et 7.",
+        "incorrect": "Les barres mesurent l'écart entre x et 4. Il vaut 3, donc x est 1 ou 7."
+      }
+    }
+  ]
+}

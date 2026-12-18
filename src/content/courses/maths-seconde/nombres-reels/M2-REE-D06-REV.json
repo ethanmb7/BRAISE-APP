@@ -1,0 +1,135 @@
+{
+  "id": "M2-REE-D06-REV",
+  "declicId": "M2-REE-D06",
+  "chapterId": "M2-REE",
+  "title": "Révision : arrondir sans mentir",
+  "cards": [
+    {
+      "id": "M2-REE-D06-REV-01",
+      "order": 1,
+      "statement": "Les chiffres significatifs se comptent à partir du premier chiffre non nul.",
+      "answer": "carre",
+      "concept": "significant_digits",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "C'est la définition, et c'est elle qui écarte les zéros de tête.",
+        "incorrect": "C'est bien ça : tout ce qui précède le premier chiffre non nul ne fait que placer la virgule."
+      }
+    },
+    {
+      "id": "M2-REE-D06-REV-02",
+      "order": 2,
+      "statement": "0,00456 a six chiffres significatifs.",
+      "answer": "intox",
+      "concept": "significant_digits",
+      "difficulty": 2,
+      "tags": ["Zéros"],
+      "feedback": {
+        "correct": "Les trois zéros de tête ne mesurent rien : ils placent la virgule.",
+        "incorrect": "On démarre au 4 : il en reste trois. 0,00456 et 4,56 ont la même finesse, seule la virgule a bougé."
+      },
+      "correction": "0,00456 a trois chiffres significatifs : 4, 5 et 6.",
+      "misconceptionId": "leading_zeros_are_significant"
+    },
+    {
+      "id": "M2-REE-D06-REV-03",
+      "order": 3,
+      "statement": "Dans 1005, les deux zéros du milieu sont significatifs.",
+      "answer": "carre",
+      "concept": "significant_digits",
+      "difficulty": 2,
+      "tags": ["Zéros"],
+      "feedback": {
+        "correct": "Ils occupent un rang : enlève-les et le nombre devient 15.",
+        "incorrect": "Les zéros du milieu comptent, contrairement à ceux de tête : sans eux, 1005 deviendrait 15."
+      }
+    },
+    {
+      "id": "M2-REE-D06-REV-04",
+      "order": 4,
+      "statement": "Les chiffres significatifs, ce sont les chiffres situés après la virgule.",
+      "answer": "intox",
+      "concept": "significant_digits",
+      "difficulty": 2,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "Ça, c'est le nombre de décimales — une autre façon de compter.",
+        "incorrect": "Le compte ne part pas de la virgule mais du premier chiffre non nul : 1005 n'a aucune décimale et quatre chiffres significatifs."
+      },
+      "correction": "Les chiffres significatifs se comptent depuis le premier chiffre non nul, pas depuis la virgule.",
+      "misconceptionId": "significant_digits_are_decimals"
+    },
+    {
+      "id": "M2-REE-D06-REV-05",
+      "order": 5,
+      "statement": "Arrondir, c'est couper l'écriture au rang voulu.",
+      "answer": "intox",
+      "concept": "rounding_rule",
+      "difficulty": 2,
+      "tags": ["Arrondi"],
+      "feedback": {
+        "correct": "Couper descend toujours ; arrondir peut monter, et c'est ce qui le rend plus juste.",
+        "incorrect": "En coupant, 2,98 au dixième donnerait 2,9. En arrondissant, il monte à 3,0, bien plus proche."
+      },
+      "correction": "Arrondir peut faire monter le dernier chiffre ; couper ne le fait jamais.",
+      "misconceptionId": "rounding_always_cuts_down"
+    },
+    {
+      "id": "M2-REE-D06-REV-06",
+      "order": 6,
+      "statement": "Pour arrondir, on regarde le chiffre juste après la coupe : 5 ou plus fait monter.",
+      "answer": "carre",
+      "concept": "rounding_rule",
+      "difficulty": 1,
+      "tags": ["Règle"],
+      "feedback": {
+        "correct": "Et seulement celui-là : les chiffres encore plus loin ne votent pas.",
+        "incorrect": "C'est la règle, et elle ne regarde qu'un seul chiffre : celui qui suit immédiatement la coupe."
+      }
+    },
+    {
+      "id": "M2-REE-D06-REV-07",
+      "order": 7,
+      "statement": "2,50 m et 2,5 m annoncent la même précision de mesure.",
+      "answer": "intox",
+      "concept": "precision_fits_situation",
+      "difficulty": 3,
+      "tags": ["Zéro final"],
+      "feedback": {
+        "correct": "Même valeur, pas même promesse : le zéro final dit qu'on est allé voir le centimètre.",
+        "incorrect": "Le zéro final est un engagement sur la finesse de la mesure. 2,5 ne s'engage que jusqu'au décimètre."
+      },
+      "correction": "2,50 annonce une mesure au centimètre, 2,5 une mesure au décimètre.",
+      "misconceptionId": "significant_digits_are_decimals"
+    },
+    {
+      "id": "M2-REE-D06-REV-08",
+      "order": 8,
+      "statement": "Toutes les décimales affichées par la calculatrice sont justifiées par les mesures.",
+      "answer": "intox",
+      "concept": "precision_fits_situation",
+      "difficulty": 3,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "Elle calcule juste, mais elle ignore d'où viennent les nombres qu'on lui donne.",
+        "incorrect": "Un calcul propage la précision, il n'en fabrique pas : le résultat ne peut pas être plus fin que l'instrument."
+      },
+      "correction": "Un résultat ne peut pas être plus précis que les mesures qui l'ont produit.",
+      "misconceptionId": "calculator_digits_are_justified"
+    },
+    {
+      "id": "M2-REE-D06-REV-09",
+      "order": 9,
+      "statement": "Le programme demande une précision adaptée à la situation étudiée.",
+      "answer": "carre",
+      "concept": "precision_fits_situation",
+      "difficulty": 1,
+      "tags": ["Programme"],
+      "feedback": {
+        "correct": "Ce sont les mots du texte officiel : la précision n'est pas une règle fixe, elle se choisit.",
+        "incorrect": "C'est écrit tel quel dans le programme : la précision se choisit en fonction de ce qu'on étudie."
+      }
+    }
+  ]
+}

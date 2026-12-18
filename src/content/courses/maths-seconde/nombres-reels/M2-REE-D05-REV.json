@@ -1,0 +1,133 @@
+{
+  "id": "M2-REE-D05-REV",
+  "declicId": "M2-REE-D05",
+  "chapterId": "M2-REE",
+  "title": "Révision : coincer un nombre entre deux virgules",
+  "cards": [
+    {
+      "id": "M2-REE-D05-REV-01",
+      "order": 1,
+      "statement": "Un nombre décimal s'écrit avec un nombre fini de chiffres après la virgule.",
+      "answer": "carre",
+      "concept": "decimal_numbers",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "C'est la définition, et elle inclut les entiers : 7 s'écrit 7,0.",
+        "incorrect": "C'est bien ça : ce qui fait un décimal, c'est que l'écriture s'arrête."
+      }
+    },
+    {
+      "id": "M2-REE-D05-REV-02",
+      "order": 2,
+      "statement": "Tout nombre écrit en fraction n'est pas décimal.",
+      "answer": "intox",
+      "concept": "decimal_numbers",
+      "difficulty": 2,
+      "tags": ["Fractions"],
+      "feedback": {
+        "correct": "La forme ne décide rien : 1/4 est écrit en fraction et vaut 0,25.",
+        "incorrect": "1/4 est une fraction, et c'est un décimal : 0,25. C'est le dénominateur qui tranche, pas la forme."
+      },
+      "correction": "Une fraction peut très bien être décimale : 1/4 vaut 0,25.",
+      "misconceptionId": "every_fraction_is_decimal"
+    },
+    {
+      "id": "M2-REE-D05-REV-03",
+      "order": 3,
+      "statement": "Une fraction simplifiée est décimale lorsque son dénominateur ne contient que des 2 et des 5.",
+      "answer": "carre",
+      "concept": "decimal_numbers",
+      "difficulty": 3,
+      "tags": ["Critère"],
+      "feedback": {
+        "correct": "1/8 est décimal parce que 8 = 2 × 2 × 2 ; 1/6 ne l'est pas, à cause du 3.",
+        "incorrect": "C'est le critère qui sert en contrôle : 1/8 passe, 1/6 non, à cause du 3."
+      }
+    },
+    {
+      "id": "M2-REE-D05-REV-04",
+      "order": 4,
+      "statement": "Un tiers vaut exactement 0,33.",
+      "answer": "intox",
+      "concept": "decimal_numbers",
+      "difficulty": 2,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "3 × 0,33 = 0,99 : il manque 0,01 pour refaire un entier.",
+        "incorrect": "Trois parts de 0,33 font 0,99, pas 1. Aucune écriture à virgule qui s'arrête ne donne un tiers."
+      },
+      "correction": "Un tiers n'est pas décimal : aucune écriture à virgule finie ne lui est égale.",
+      "misconceptionId": "every_fraction_is_decimal"
+    },
+    {
+      "id": "M2-REE-D05-REV-05",
+      "order": 5,
+      "statement": "L'amplitude d'un encadrement est l'écart entre ses deux bornes.",
+      "answer": "carre",
+      "concept": "decimal_framing",
+      "difficulty": 1,
+      "tags": ["Amplitude"],
+      "feedback": {
+        "correct": "Pour 2,3 ⩽ x ⩽ 2,4, elle vaut 0,1.",
+        "incorrect": "C'est bien l'écart entre les bornes : 2,4 − 2,3 = 0,1."
+      }
+    },
+    {
+      "id": "M2-REE-D05-REV-06",
+      "order": 6,
+      "statement": "Un encadrement et une valeur approchée donnent la même information.",
+      "answer": "intox",
+      "concept": "decimal_framing",
+      "difficulty": 2,
+      "tags": ["Encadrement"],
+      "feedback": {
+        "correct": "L'encadrement donne deux bornes, donc il dit de combien on peut se tromper.",
+        "incorrect": "Une valeur approchée donne un seul nombre. L'encadrement en donne deux, et c'est ça qui dit la marge."
+      },
+      "correction": "Un encadrement donne deux bornes, une valeur approchée un seul nombre.",
+      "misconceptionId": "truncation_replaces_framing"
+    },
+    {
+      "id": "M2-REE-D05-REV-07",
+      "order": 7,
+      "statement": "Au centième, 0,4987 est encadré par 0,5 et 0,51.",
+      "answer": "intox",
+      "concept": "decimal_framing",
+      "difficulty": 3,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "0,4987 est plus petit que 0,5 : la borne basse le dépasse déjà.",
+        "incorrect": "C'est l'arrondi qui monte à 0,5. Un encadrement coupe : la borne basse est 0,49."
+      },
+      "correction": "Au centième, 0,4987 est encadré par 0,49 et 0,5.",
+      "misconceptionId": "truncation_replaces_framing"
+    },
+    {
+      "id": "M2-REE-D05-REV-08",
+      "order": 8,
+      "statement": "Les deux bornes d'un encadrement doivent être des décimaux voisins du même rang.",
+      "answer": "carre",
+      "concept": "decimal_framing",
+      "difficulty": 2,
+      "tags": ["Bornes"],
+      "feedback": {
+        "correct": "Sinon l'amplitude annoncée ne correspond à rien : 7,06 et 7,0610 ne sont pas au même rang.",
+        "incorrect": "Deux bornes de rangs différents, et l'amplitude ne veut plus rien dire."
+      }
+    },
+    {
+      "id": "M2-REE-D05-REV-09",
+      "order": 9,
+      "statement": "Les entiers sont des nombres décimaux.",
+      "answer": "carre",
+      "concept": "decimal_numbers",
+      "difficulty": 2,
+      "tags": ["Ensembles"],
+      "feedback": {
+        "correct": "7 s'écrit 7,0 : zéro chiffre après la virgule, c'est bien un nombre fini. D'où ℤ ⊂ 𝔻.",
+        "incorrect": "7 s'écrit 7,0, donc son écriture s'arrête. Tout entier est décimal : ℤ ⊂ 𝔻."
+      }
+    }
+  ]
+}

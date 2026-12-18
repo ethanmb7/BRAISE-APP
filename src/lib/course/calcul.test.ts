@@ -5,7 +5,13 @@ import type { DeclicDef, ReviewDeckDef } from "./types";
 
 const declic = (cards: unknown[]) => ({ cards }) as unknown as DeclicDef;
 const reveal = (text: string) => ({ id: "C1", order: 1, type: "reveal", text });
-const choix = (text: string, bonne: string, mauvaise: string, fbBonne: string, fbMauvaise: string) => ({
+const choix = (
+  text: string,
+  bonne: string,
+  mauvaise: string,
+  fbBonne: string,
+  fbMauvaise: string,
+) => ({
   id: "C2",
   order: 2,
   type: "choice",
@@ -54,21 +60,51 @@ describe("les calculs écrits dans un Déclic", () => {
   // Un Déclic montre des choses fausses : c'est son métier.
   it("ne traite pas en faute l'erreur qu'une question met en scène", () => {
     const d = declic([
-      choix("Quelqu'un écrit 12/18 = 6/18. C'est juste ?", "Non.", "Oui.", "En divisant les deux : 12/18 = 6/9.", "6/18 = 1/3, pas 2/3."),
+      choix(
+        "Quelqu'un écrit 12/18 = 6/18. C'est juste ?",
+        "Non.",
+        "Oui.",
+        "En divisant les deux : 12/18 = 6/9.",
+        "6/18 = 1/3, pas 2/3.",
+      ),
     ]);
     expect(fautes(d)).toEqual([]);
     expect(calculsFaux(d).map((f) => f.severite)).toContain("a-regarder");
   });
 
   it("traite en faute une erreur dans le retour de la bonne réponse", () => {
-    const d = declic([choix("Combien ?", "7 packs.", "8 packs.", "7 × 7 = 48, ça passe.", "56 > 50.")]);
+    const d = declic([
+      choix("Combien ?", "7 packs.", "8 packs.", "7 × 7 = 48, ça passe.", "56 > 50."),
+    ]);
     expect(fautes(d)).toHaveLength(1);
     expect(fautes(d)[0].vraie).toBe("49");
   });
 
+  it("ne lit pas « √9 = 3 » comme « 9 = 3 »", () => {
+    // Le radical n'est ni une lettre ni un opérateur : sans garde, la chaîne commence au 9 et le
+    // contrôle accuse un Déclic qui a raison. Tout le chapitre des nombres réels écrit des racines.
+    const d = declic([
+      { id: "C1", order: 1, type: "reveal", text: "9 est un carré parfait : √9 = 3 = 3/1." },
+    ]);
+    expect(fautes(d)).toEqual([]);
+  });
+
+  it("attrape encore un calcul faux écrit à côté d'une racine", () => {
+    const d = declic([
+      { id: "C2", order: 2, type: "reveal", text: "√2 est irrationnel, et 3 × 4 = 11." },
+    ]);
+    expect(fautes(d)).toHaveLength(1);
+  });
+
   it("vérifie la légende d'une image, qui affirme", () => {
     const d = declic([
-      { id: "C3", order: 3, type: "reveal", text: "voir", visual: { kind: "number-line", min: 0, max: 10, ariaLabel: "a", caption: "3 × 4 = 11" } },
+      {
+        id: "C3",
+        order: 3,
+        type: "reveal",
+        text: "voir",
+        visual: { kind: "number-line", min: 0, max: 10, ariaLabel: "a", caption: "3 × 4 = 11" },
+      },
     ]);
     expect(fautes(d)).toHaveLength(1);
   });
@@ -78,12 +114,32 @@ describe("les calculs d'un deck de révision", () => {
   const deck = (card: unknown) => ({ cards: [card] }) as unknown as ReviewDeckDef;
 
   it("laisse l'affirmation d'une carte Intox, fausse par construction", () => {
-    const d = deck({ id: "R1", order: 1, statement: "12 × 8 = 94.", answer: "intox", concept: "c", difficulty: 1, tags: [], feedback: { correct: "12 × 8 = 96.", incorrect: "Non : 12 × 8 = 96." }, correction: "12 × 8 = 96." });
+    const d = deck({
+      id: "R1",
+      order: 1,
+      statement: "12 × 8 = 94.",
+      answer: "intox",
+      concept: "c",
+      difficulty: 1,
+      tags: [],
+      feedback: { correct: "12 × 8 = 96.", incorrect: "Non : 12 × 8 = 96." },
+      correction: "12 × 8 = 96.",
+    });
     expect(calculsFauxDeck(d).filter((f) => f.severite === "faute")).toEqual([]);
   });
 
   it("attrape une correction fausse", () => {
-    const d = deck({ id: "R2", order: 1, statement: "12 × 8 = 94.", answer: "intox", concept: "c", difficulty: 1, tags: [], feedback: { correct: "ok", incorrect: "ok" }, correction: "12 × 8 = 95." });
+    const d = deck({
+      id: "R2",
+      order: 1,
+      statement: "12 × 8 = 94.",
+      answer: "intox",
+      concept: "c",
+      difficulty: 1,
+      tags: [],
+      feedback: { correct: "ok", incorrect: "ok" },
+      correction: "12 × 8 = 95.",
+    });
     expect(calculsFauxDeck(d).filter((f) => f.severite === "faute")).toHaveLength(1);
   });
 });

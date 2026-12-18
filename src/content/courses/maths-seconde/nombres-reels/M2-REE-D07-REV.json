@@ -1,0 +1,133 @@
+{
+  "id": "M2-REE-D07-REV",
+  "declicId": "M2-REE-D07",
+  "chapterId": "M2-REE",
+  "title": "Révision : les nombres qui refusent la fraction",
+  "cards": [
+    {
+      "id": "M2-REE-D07-REV-01",
+      "order": 1,
+      "statement": "Un nombre rationnel est un nombre qui s'écrit comme une fraction de deux entiers.",
+      "answer": "carre",
+      "concept": "rational_numbers",
+      "difficulty": 1,
+      "tags": ["Vocabulaire"],
+      "feedback": {
+        "correct": "Avec un dénominateur non nul. C'est la définition de ℚ.",
+        "incorrect": "C'est bien la définition de ℚ, et elle ne dit rien de l'écriture à virgule."
+      }
+    },
+    {
+      "id": "M2-REE-D07-REV-02",
+      "order": 2,
+      "statement": "Un nombre dont les décimales ne s'arrêtent jamais est irrationnel.",
+      "answer": "intox",
+      "concept": "rational_numbers",
+      "difficulty": 3,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "0,3333… ne s'arrête jamais et vaut pourtant 1/3.",
+        "incorrect": "0,3333… est le contre-exemple : des décimales sans fin, et une fraction toute simple."
+      },
+      "correction": "Des décimales sans fin n'empêchent pas d'être rationnel : 0,3333… vaut 1/3.",
+      "misconceptionId": "infinite_decimals_means_irrational"
+    },
+    {
+      "id": "M2-REE-D07-REV-03",
+      "order": 3,
+      "statement": "√2 et π sont les deux exemples d'irrationnels que cite le programme.",
+      "answer": "carre",
+      "concept": "irrational_numbers",
+      "difficulty": 1,
+      "tags": ["Programme"],
+      "feedback": {
+        "correct": "Et le texte précise qu'ils sont « fournis par la géométrie » : la diagonale du carré et le tour du cercle.",
+        "incorrect": "Ce sont bien les deux : √2 pour la diagonale du carré, π pour le cercle."
+      }
+    },
+    {
+      "id": "M2-REE-D07-REV-04",
+      "order": 4,
+      "statement": "π vaut exactement 22/7.",
+      "answer": "intox",
+      "concept": "irrational_numbers",
+      "difficulty": 2,
+      "tags": ["Approximation"],
+      "feedback": {
+        "correct": "Les deux se séparent dès le troisième chiffre après la virgule.",
+        "incorrect": "22/7 commence par 3,142857… et π par 3,141592…. Excellente approximation, pas une égalité."
+      },
+      "correction": "22/7 est une approximation de π, pas sa valeur : aucune fraction n'est égale à π.",
+      "misconceptionId": "pi_equals_22_over_7"
+    },
+    {
+      "id": "M2-REE-D07-REV-05",
+      "order": 5,
+      "statement": "Dès qu'un nombre s'écrit avec un symbole racine, il est irrationnel.",
+      "answer": "intox",
+      "concept": "irrational_numbers",
+      "difficulty": 2,
+      "tags": ["Racines"],
+      "feedback": {
+        "correct": "√9 vaut 3, et 3 est aussi rationnel qu'un nombre peut l'être.",
+        "incorrect": "Les carrés parfaits tombent juste : √9 vaut 3, √16 vaut 4. Le symbole ne décide de rien."
+      },
+      "correction": "La racine d'un carré parfait est un entier : √9 vaut 3.",
+      "misconceptionId": "every_square_root_is_irrational"
+    },
+    {
+      "id": "M2-REE-D07-REV-06",
+      "order": 6,
+      "statement": "Un nombre irrationnel n'a pas de valeur précise.",
+      "answer": "intox",
+      "concept": "irrational_numbers",
+      "difficulty": 3,
+      "tags": ["Piège"],
+      "feedback": {
+        "correct": "√2 est précisément le nombre qui, multiplié par lui-même, donne 2. Rien de flou là-dedans.",
+        "incorrect": "π est le rapport du tour d'un cercle à son diamètre : parfaitement défini. Ce qui lui manque, c'est une écriture à virgule qui s'arrête."
+      },
+      "correction": "Un irrationnel a une valeur parfaitement définie ; c'est son écriture décimale qui ne s'arrête pas.",
+      "misconceptionId": "irrational_means_unknown_value"
+    },
+    {
+      "id": "M2-REE-D07-REV-07",
+      "order": 7,
+      "statement": "Pour une valeur approchée, on écrit π ≈ 3,14 et non π = 3,14.",
+      "answer": "carre",
+      "concept": "approximate_notation",
+      "difficulty": 2,
+      "tags": ["Rédaction"],
+      "feedback": {
+        "correct": "Le signe ≈ annonce l'approximation ; le signe = affirmerait une égalité fausse.",
+        "incorrect": "C'est la rédaction attendue : dès qu'on remplace un irrationnel par des décimales, le signe devient ≈."
+      }
+    },
+    {
+      "id": "M2-REE-D07-REV-08",
+      "order": 8,
+      "statement": "Tout nombre décimal est rationnel.",
+      "answer": "carre",
+      "concept": "rational_numbers",
+      "difficulty": 2,
+      "tags": ["Ensembles"],
+      "feedback": {
+        "correct": "0,25 s'écrit 25/100, donc en fraction d'entiers. D'où 𝔻 ⊂ ℚ.",
+        "incorrect": "Une écriture à virgule qui s'arrête se transforme toujours en fraction : 0,25 vaut 25/100. Donc 𝔻 ⊂ ℚ."
+      }
+    },
+    {
+      "id": "M2-REE-D07-REV-09",
+      "order": 9,
+      "statement": "Un réel est soit rationnel, soit irrationnel, sans troisième possibilité.",
+      "answer": "carre",
+      "concept": "rational_numbers",
+      "difficulty": 2,
+      "tags": ["Ensembles"],
+      "feedback": {
+        "correct": "« Irrationnel » signifie exactement « réel qui n'est pas rationnel » : les deux cas couvrent tout ℝ.",
+        "incorrect": "Il n'y a pas d'entre-deux : soit une fraction d'entiers égale le nombre, soit aucune ne l'égale."
+      }
+    }
+  ]
+}
