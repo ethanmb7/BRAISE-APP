@@ -290,6 +290,9 @@
   align-self: stretch;
   min-height: 52px;
   margin-top: 4px;
+  /* Quand le bouton d'une réaction vient à l'écran, il s'arrête un pouce au-dessus du bord et non
+     collé contre lui : un bouton à ras du bas se lit comme le dernier de la page. */
+  scroll-margin-block-end: 20px;
   border-radius: 12px;
   background: var(--orange-fill);
   box-shadow: 4px 4px 0 var(--neo-ink);

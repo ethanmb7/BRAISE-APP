@@ -63,6 +63,34 @@ const RHYTHM: Record<Beat, string> = {
   trap: "Le piège",
 };
 
+/**
+ * Le bouton de suite d'une réaction, qui vient à l'écran en naissant.
+ *
+ * Mesuré sur 360 × 780 : une réponse fait pousser la bulle de réaction sous les propositions, et
+ * le bouton naît alors sous la ligne de flottaison. L'élève croit le Déclic fini et ferme. C'est
+ * le défaut de mise en page le plus fréquent du moteur — 22 cartes sur 11 Déclics.
+ *
+ * Seulement pour une réaction, jamais pour une révélation : là, le bouton naît avec la carte, et
+ * l'amener à l'écran sauterait par-dessus le texte qu'on vient d'afficher pour être lu.
+ *
+ * `block: "nearest"` déplace le strict minimum : si le bouton est déjà visible, rien ne bouge.
+ */
+function ReactionCta({ label, onClick }: { label: string; onClick: () => void }) {
+  const bring = (el: HTMLButtonElement | null) => {
+    if (!el) return;
+    // Après la peinture : la bulle de réaction vient d'entrer, sa hauteur n'est pas encore posée.
+    requestAnimationFrame(() => {
+      const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "nearest", behavior: doux ? "smooth" : "auto" });
+    });
+  };
+  return (
+    <button type="button" ref={bring} className="declic-cta" onClick={onClick}>
+      {label} <ArrowRight size={18} />
+    </button>
+  );
+}
+
 /** Plays one Déclic from its data. It renders whatever card the engine says is current and sends
  *  every tap back to it; no card, text or answer of any course is known here. Every action is saved
  *  as it happens, so leaving at any moment resumes on the same card. */
@@ -238,9 +266,7 @@ export function CoursePlayer({
         >
           <MathText text={say(choice.feedback)} />
         </p>
-        <button type="button" className="declic-cta" onClick={goNext}>
-          {ctaLabel} <ArrowRight size={18} />
-        </button>
+        <ReactionCta label={ctaLabel} onClick={goNext} />
       </>
     ));
 

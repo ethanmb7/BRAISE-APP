@@ -156,7 +156,7 @@
       "beat": "show",
       "objective": "poser les deux définitions et la place des ensembles",
       "text": {
-        "text": "Un nombre ==rationnel== est un nombre qui s'écrit comme une fraction de deux entiers, le dénominateur non nul. Ils forment l'ensemble ℚ.\nUn nombre réel qui n'y arrive pas est dit ==irrationnel==. Il n'y a pas de troisième cas : un réel est rationnel, ou il ne l'est pas.\nEt la géométrie en fournit sans effort : la diagonale d'un carré de côté 1 vaut √2, et le tour d'un cercle divisé par son diamètre vaut π. Ces deux-là sont irrationnels.",
+        "text": "Un nombre ==rationnel== s'écrit comme une fraction de deux entiers, dénominateur non nul : c'est l'ensemble ℚ.\nUn réel qui n'y arrive pas est dit ==irrationnel==. Pas de troisième cas.\nLa géométrie en fournit deux : √2, la diagonale du carré de côté 1, et π, le tour d'un cercle sur son diamètre.",
         "variants": {
           "savage": "==Rationnel== : s'écrit en fraction de deux entiers. Ensemble ℚ.\n==Irrationnel== : un réel qui n'y arrive pas. Pas de troisième cas.\nLa géométrie en fournit : √2 est la diagonale du carré de côté 1, π le tour d'un cercle sur son diamètre."
         }
