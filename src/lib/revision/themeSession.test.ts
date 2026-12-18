@@ -25,7 +25,10 @@ describe("themeDeck", () => {
   });
 
   it("takes the review deck of a chapter of the programme, as cards that remember where they live", () => {
-    const chapter = COURSE_REGISTRY.chapters[0];
+    // `COURSE_REGISTRY` tient aussi les chapitres esquissés, qui portent les exigences du
+    // programme avant qu'une ligne soit écrite : ceux-là n'ont aucun deck, par construction.
+    const chapter = COURSE_REGISTRY.chapters.find((c) => c.declicIds.length > 0);
+    if (!chapter) throw new Error("aucun chapitre de cours n'a de Déclic");
     const deck = themeDeck(chapter.id, source);
     expect(deck.length).toBeGreaterThan(0);
     expect(deck.every((c) => c.course && c.chapterId === chapter.id)).toBe(true);

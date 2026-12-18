@@ -8,6 +8,7 @@
     "check:conflicts": "node scripts/check-conflict-markers.mjs",
     "declic:check": "node scripts/check-declic-content.ts",
     "course:check": "node scripts/check-course-content.ts",
+    "chapitres:esquisser": "node scripts/esquisser-chapitres.mjs",
     "extraits:creer": "node scripts/extraits.mjs --creer",
     "extraits:verifier": "node scripts/extraits.mjs --verifier",
     "extraits:importer": "node scripts/extraits.mjs --importer",

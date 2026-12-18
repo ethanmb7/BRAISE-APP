@@ -1,0 +1,96 @@
+{
+  "id": "M2-FON",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Lire une fonction",
+  "hook": "Une courbe, c'est quoi exactement ? Un dessin, ou une liste de points ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Fonctions",
+      "Représentation algébrique et graphique des fonctions"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-FON-CONT-01",
+      "requirement": "Fonction à valeurs réelles définie sur un intervalle ou une réunion finie d'intervalles de ℝ.",
+      "type": "direct",
+      "codeOfficiel": "FON-C1"
+    },
+    {
+      "id": "BO26-M2-FON-CONT-02",
+      "requirement": "Recherche de domaine d'étude (ensemble de définition).",
+      "type": "direct",
+      "codeOfficiel": "FON-C2"
+    },
+    {
+      "id": "BO26-M2-FON-CONT-03",
+      "requirement": "Courbe représentative : la courbe d'équation y = f(x) est l'ensemble des points du plan dont les coordonnées (x, y) vérifient y = f(x).",
+      "type": "direct",
+      "codeOfficiel": "FON-C3"
+    },
+    {
+      "id": "BO26-M2-FON-CONT-04",
+      "requirement": "Signe d'une fonction affine et des fonctions de référence.",
+      "type": "direct",
+      "codeOfficiel": "FON-C4"
+    },
+    {
+      "id": "BO26-M2-FON-CONT-05",
+      "requirement": "Tableau de signes pour une fonction produit ou quotient.",
+      "type": "direct",
+      "codeOfficiel": "FON-C5"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-01",
+      "requirement": "Exploiter l'équation y = f(x) d'une courbe : appartenance, calcul de coordonnées.",
+      "type": "direct",
+      "codeOfficiel": "FON-K1"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-02",
+      "requirement": "Modéliser par des fonctions des situations issues des mathématiques, des autres disciplines ou de la vie courante ou citoyenne.",
+      "type": "direct",
+      "codeOfficiel": "FON-K2"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-03",
+      "requirement": "Fonctions valeur absolue, carré, inverse : définitions et courbes représentatives.",
+      "type": "direct",
+      "codeOfficiel": "FON-K3"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-04",
+      "requirement": "Résoudre une équation ou une inéquation du type f(x) = k, f(x) < k, en choisissant une méthode adaptée : graphique, algébrique, logicielle.",
+      "type": "direct",
+      "codeOfficiel": "FON-K4"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-05",
+      "requirement": "Résoudre une équation ou une inéquation de la forme f(x) = 0, f(x) > 0 à l'aide d'un tableau de signes, lorsque f est un produit ou un quotient.",
+      "type": "direct",
+      "codeOfficiel": "FON-K5"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-06",
+      "requirement": "Résoudre, graphiquement ou à l'aide d'un outil numérique, une équation ou inéquation du type f(x) = g(x), f(x) < g(x).",
+      "type": "direct",
+      "codeOfficiel": "FON-K6"
+    },
+    {
+      "id": "BO26-M2-FON-CAP-07",
+      "requirement": "Pour les fonctions affines, valeur absolue, carré, inverse, racine carrée et cube, résoudre graphiquement ou algébriquement une équation ou une inéquation du type f(x) = k, f(x) < k.",
+      "type": "direct",
+      "codeOfficiel": "FON-K7"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

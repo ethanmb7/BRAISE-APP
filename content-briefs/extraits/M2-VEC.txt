@@ -1,0 +1,139 @@
+# Extraits officiels — Vecteurs (M2-VEC)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+#
+# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.
+# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF
+# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent
+# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois
+# été coupé en plusieurs pour qu'il y ait une notion par Déclic.
+#
+# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :
+#     ## BO26-M2-XXX-YYY-NN
+# et colle dessous. L'import te dira qu'elle manque au chapitre.
+#
+# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont
+# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les
+# ai rattachées ici, pas le texte.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf
+
+## BO26-M2-VEC-CONT-01
+# relevé actuel (à remplacer) : Égalité de deux vecteurs. Notation u⃗. Vecteur nul.
+@code VEC-C1
+
+
+## BO26-M2-VEC-CONT-02
+# relevé actuel (à remplacer) : Représentants d'un vecteur.
+@code VEC-C2
+
+
+## BO26-M2-VEC-CONT-03
+# relevé actuel (à remplacer) : Produit d'un vecteur par un nombre réel. Colinéarité de deux vecteurs.
+@code VEC-C3
+
+
+## BO26-M2-VEC-CONT-04
+# relevé actuel (à remplacer) : Représentation d'un vecteur comme combinaison de deux vecteurs non colinéaires.
+@code VEC-C4
+
+
+## BO26-M2-VEC-CONT-05
+# relevé actuel (à remplacer) : Base orthonormée. Coordonnées d'un vecteur. Expression de la norme d'un vecteur.
+@code VEC-C5
+
+
+## BO26-M2-VEC-CONT-06
+# relevé actuel (à remplacer) : Expression des coordonnées de AB⃗ en fonction de celles de A et de B.
+@code VEC-C6
+
+
+## BO26-M2-VEC-CONT-07
+# relevé actuel (à remplacer) : Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l'alignement, au parallélisme.
+@code VEC-C7
+
+
+## BO26-M2-VEC-CONT-08
+# relevé actuel (à remplacer) : Caractérisation vectorielle du milieu d'un segment.
+@code VEC-C8
+
+
+## BO26-M2-VEC-CAP-01
+# relevé actuel (à remplacer) : Représenter la somme de deux vecteurs à partir de représentants de même origine.
+@code VEC-K1
+
+
+## BO26-M2-VEC-CAP-02
+# relevé actuel (à remplacer) : Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d'un vecteur.
+@code VEC-K2
+
+
+## BO26-M2-VEC-CAP-03
+# relevé actuel (à remplacer) : Calculer les coordonnées d'une somme de vecteurs, d'un produit d'un vecteur par un nombre réel.
+@code VEC-K3
+
+
+## BO26-M2-VEC-CAP-04
+# relevé actuel (à remplacer) : Calculer la distance entre deux points. Calculer les coordonnées du milieu d'un segment.
+@code VEC-K4
+
+
+## BO26-M2-VEC-CAP-05
+# relevé actuel (à remplacer) : Caractériser alignement et parallélisme par la colinéarité de vecteurs.
+@code VEC-K5
+
+
+## BO26-M2-VEC-CAP-06
+# relevé actuel (à remplacer) : Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs.
+@code VEC-K6
+
+
+## BO26-M2-VEC-CAP-07
+# relevé actuel (à remplacer) : Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques).
+@code VEC-K7
+
+
+## BO26-M2-VEC-DEM-01
+# relevé actuel (à remplacer) : Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées.
+@code VEC-D1
+
+
+## BO26-M2-VEC-APF-01
+# relevé actuel (à remplacer) : Barycentre de deux ou trois points.
+@code VEC-P1
+
+
+## BO26-M2-VEC-APF-02
+# relevé actuel (à remplacer) : Formule permettant le calcul des coordonnées du milieu d'un segment.
+@code VEC-P2
+
+
+## BO26-M2-VEC-APF-03
+# relevé actuel (à remplacer) : Démontrer que les hauteurs d'un triangle sont concourantes.
+@code VEC-P3
+
+
+## BO26-M2-VEC-APF-04
+# relevé actuel (à remplacer) : Expression de l'aire d'un triangle : ½ ab sin C.
+@code VEC-P4
+
+
+## BO26-M2-VEC-APF-05
+# relevé actuel (à remplacer) : Démontrer que l'isobarycentre de trois points non alignés est l'intersection des médianes.
+@code VEC-P5
+
+
+## BO26-M2-VEC-APF-06
+# relevé actuel (à remplacer) : Démontrer que le point de concours des médiatrices est le centre du cercle circonscrit.
+@code VEC-P6
+
+
+

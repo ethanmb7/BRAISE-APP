@@ -166,6 +166,9 @@ export type AppState = {
   /** Where "back" from a lesson should land when it wasn't reached through a subject (e.g.
    *  "Revoir la notion" mid-session on Réviser). In-memory only, never persisted. */
   lessonReturnTo: ViewId | null;
+  /** Le Déclic à ouvrir dès l'arrivée sur son chapitre, posé par « Revoir ça en Déclic » depuis
+   *  Réviser. En mémoire seulement : consommé à l'ouverture, jamais restauré. */
+  pendingDeclicId: string | null;
   /** In-memory handoff from LessonView to CompleteView; never restored after a reload. */
   lastCompletion: ChapterCompletion | null;
   cardReviews: Record<string, CardReview>;

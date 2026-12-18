@@ -1,0 +1,124 @@
+# Extraits officiels — Calcul et équations (M2-ALG)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+#
+# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.
+# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF
+# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent
+# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois
+# été coupé en plusieurs pour qu'il y ait une notion par Déclic.
+#
+# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :
+#     ## BO26-M2-XXX-YYY-NN
+# et colle dessous. L'import te dira qu'elle manque au chapitre.
+#
+# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont
+# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les
+# ai rattachées ici, pas le texte.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf
+
+## BO26-M2-ALG-CONT-01
+# relevé actuel (à remplacer) : Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √(a²) = |a|.
+@code ALG-C1
+
+
+## BO26-M2-ALG-CONT-02
+# relevé actuel (à remplacer) : Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires.
+@code ALG-C2
+
+
+## BO26-M2-ALG-CONT-03
+# relevé actuel (à remplacer) : Somme d'inégalités. Produit d'une inégalité par un réel positif, négatif, en liaison avec le sens de variation d'une fonction affine.
+@code ALG-C3
+
+
+## BO26-M2-ALG-CONT-04
+# relevé actuel (à remplacer) : Comparaison additive (par différence), comparaison multiplicative (par rapport, pour deux nombres strictement positifs).
+@code ALG-C4
+
+
+## BO26-M2-ALG-CONT-05
+# relevé actuel (à remplacer) : Ensemble des solutions des équations du type ax + b = 0, et des inéquations de la forme ax + b > 0.
+@code ALG-C5
+
+
+## BO26-M2-ALG-CONT-06
+# relevé actuel (à remplacer) : Équation de la forme A(x)B(x) = 0 (équation produit nul).
+@code ALG-C6
+
+
+## BO26-M2-ALG-CONT-07
+# relevé actuel (à remplacer) : En liaison avec la section « Fonctions », étude du signe des expressions de la forme A(x)B(x) et A(x)/B(x).
+@code ALG-C7
+
+
+## BO26-M2-ALG-CONT-08
+# relevé actuel (à remplacer) : Équation A(x)/B(x) = k (équation quotient) en lien avec l'ensemble de définition d'une expression.
+@code ALG-C8
+
+
+## BO26-M2-ALG-CAP-01
+# relevé actuel (à remplacer) : Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires.
+@code ALG-K1
+
+
+## BO26-M2-ALG-CAP-02
+# relevé actuel (à remplacer) : Sur des cas simples de relations entre variables (par exemple U = RI, d = vt, S = πr², V = abc, V = πr²h), exprimer une variable en fonction des autres. Cas d'une relation du premier degré ax + by = c.
+@code ALG-K2
+
+
+## BO26-M2-ALG-CAP-03
+# relevé actuel (à remplacer) : Choisir la forme la plus adaptée (factorisée, développée réduite) d'une expression en vue de la résolution d'un problème.
+@code ALG-K3
+
+
+## BO26-M2-ALG-CAP-04
+# relevé actuel (à remplacer) : Comparer deux quantités en utilisant leur différence, ou leur rapport (ratio) dans le cas de quantités positives. Interpréter, selon le contexte, cette comparaison en termes de variation additive ou multiplicative.
+@code ALG-K4
+
+
+## BO26-M2-ALG-CAP-05
+# relevé actuel (à remplacer) : Modéliser un problème par une inéquation.
+@code ALG-K5
+
+
+## BO26-M2-ALG-CAP-06
+# relevé actuel (à remplacer) : Donner l'ensemble des solutions d'une équation du premier degré du type ax = b, a + x = b, ax + b = cx + d, d'une inéquation du premier degré, d'une équation du type x² = a.
+@code ALG-K6
+
+
+## BO26-M2-ALG-DEM-01
+# relevé actuel (à remplacer) : Quels que soient les réels positifs a et b, on a √(ab) = √a √b.
+@code ALG-D1
+
+
+## BO26-M2-ALG-ALG-01
+# relevé actuel (à remplacer) : Déterminer la première puissance d'un nombre positif donné supérieure ou inférieure à une valeur donnée.
+@code ALG-A1
+
+
+## BO26-M2-ALG-APF-01
+# relevé actuel (à remplacer) : Développement de (a + b + c)².
+@code ALG-P1
+
+
+## BO26-M2-ALG-APF-02
+# relevé actuel (à remplacer) : Développement de (a + b)³.
+@code ALG-P2
+
+
+## BO26-M2-ALG-APF-03
+# relevé actuel (à remplacer) : Inégalité entre moyennes géométrique et arithmétique de deux réels strictement positifs.
+@code ALG-P3
+
+
+

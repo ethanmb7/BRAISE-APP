@@ -1,0 +1,72 @@
+{
+  "id": "M2-STA",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Statistiques",
+  "hook": "Deux classes ont 12 de moyenne. Laquelle préfères-tu rejoindre ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Statistiques et probabilités",
+      "Information chiffrée et statistique descriptive"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-ICS-CONT-04",
+      "requirement": "Linéarité de la moyenne.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C4"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-05",
+      "requirement": "Indicateurs de dispersion : écart type.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C5"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-06",
+      "requirement": "Influence sur la moyenne, la médiane de l'ajout ou de la suppression d'une valeur dans la série.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C6"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-07",
+      "requirement": "Représentation graphique : histogramme, polygone des fréquences cumulées.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C7"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-08",
+      "requirement": "Calcul de la moyenne à partir de la moyenne et des effectifs de chaque classe (moyenne pondérée) ; cas particulier où la répartition est uniforme dans chaque classe.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C8"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-09",
+      "requirement": "Détermination de la classe médiane à partir des effectifs des classes ; estimation de la médiane dans le cas de répartition uniforme dans la classe médiane.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C9"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-05",
+      "requirement": "Pour une série statistique regroupée en classes : calculer la moyenne pondérée ; déterminer la classe médiane et estimer la médiane.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K5"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-06",
+      "requirement": "Décrire les différences entre deux séries statistiques, en s'appuyant sur des indicateurs ou couples d'indicateurs (moyenne-écart type / médiane-écart interquartile), sur des représentations graphiques données.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K6"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

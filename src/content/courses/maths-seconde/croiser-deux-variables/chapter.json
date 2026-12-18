@@ -1,0 +1,60 @@
+{
+  "id": "M2-CVQ",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Croiser deux variables",
+  "hook": "70 % des fumeurs sont des hommes. 70 % des hommes fument. Même phrase ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Statistiques et probabilités",
+      "Croisement de deux variables qualitatives"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-CVQ-CONT-01",
+      "requirement": "Tableau croisé d'effectifs.",
+      "type": "direct",
+      "codeOfficiel": "CVQ-C1"
+    },
+    {
+      "id": "BO26-M2-CVQ-CONT-02",
+      "requirement": "Fréquence conditionnelle, fréquence marginale.",
+      "type": "direct",
+      "codeOfficiel": "CVQ-C2"
+    },
+    {
+      "id": "BO26-M2-CVQ-CAP-01",
+      "requirement": "Calculer des fréquences conditionnelles et des fréquences marginales.",
+      "type": "direct",
+      "codeOfficiel": "CVQ-K1"
+    },
+    {
+      "id": "BO26-M2-CVQ-CAP-02",
+      "requirement": "Compléter un tableau croisé par des raisonnements sur les effectifs ou en utilisant des fréquences conditionnelles.",
+      "type": "direct",
+      "codeOfficiel": "CVQ-K2"
+    },
+    {
+      "id": "BO26-M2-CVQ-ALG-01",
+      "requirement": "À partir de deux listes représentant deux caractères d'individus, déterminer un sous-ensemble d'individus répondant à un critère (filtre, utilisation de ET, OU, NON).",
+      "type": "direct",
+      "codeOfficiel": "CVQ-A1"
+    },
+    {
+      "id": "BO26-M2-CVQ-ALG-02",
+      "requirement": "Dresser le tableau croisé de deux variables qualitatives à partir du fichier des individus et calculer des fréquences conditionnelles ou marginales.",
+      "type": "direct",
+      "codeOfficiel": "CVQ-A2"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

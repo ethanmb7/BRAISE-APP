@@ -1,0 +1,99 @@
+# Extraits officiels — Droites du plan (M2-DRO)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+#
+# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.
+# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF
+# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent
+# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois
+# été coupé en plusieurs pour qu'il y ait une notion par Déclic.
+#
+# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :
+#     ## BO26-M2-XXX-YYY-NN
+# et colle dessous. L'import te dira qu'elle manque au chapitre.
+#
+# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont
+# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les
+# ai rattachées ici, pas le texte.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf
+
+## BO26-M2-DRO-CONT-01
+# relevé actuel (à remplacer) : Vecteur directeur d'une droite.
+@code DRO-C1
+
+
+## BO26-M2-DRO-CONT-02
+# relevé actuel (à remplacer) : Équation de droite : équation cartésienne, équation réduite.
+@code DRO-C2
+
+
+## BO26-M2-DRO-CONT-03
+# relevé actuel (à remplacer) : Pente (ou coefficient directeur) d'une droite non parallèle à l'axe des ordonnées.
+@code DRO-C3
+
+
+## BO26-M2-DRO-CAP-01
+# relevé actuel (à remplacer) : Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente.
+@code DRO-K1
+
+
+## BO26-M2-DRO-CAP-02
+# relevé actuel (à remplacer) : Déterminer la pente ou un vecteur directeur d'une droite donnée par une équation ou une représentation graphique.
+@code DRO-K2
+
+
+## BO26-M2-DRO-CAP-03
+# relevé actuel (à remplacer) : Tracer une droite connaissant son équation cartésienne ou réduite.
+@code DRO-K3
+
+
+## BO26-M2-DRO-CAP-04
+# relevé actuel (à remplacer) : Établir que trois points sont alignés ou non.
+@code DRO-K4
+
+
+## BO26-M2-DRO-CAP-05
+# relevé actuel (à remplacer) : Déterminer si deux droites sont parallèles ou sécantes.
+@code DRO-K5
+
+
+## BO26-M2-DRO-CAP-06
+# relevé actuel (à remplacer) : Déterminer le point d'intersection de deux droites sécantes données par leur équation réduite.
+@code DRO-K6
+
+
+## BO26-M2-DRO-DEM-01
+# relevé actuel (à remplacer) : En utilisant le déterminant, établir la forme générale d'une équation de droite.
+@code DRO-D1
+
+
+## BO26-M2-DRO-ALG-01
+# relevé actuel (à remplacer) : Étudier l'alignement de trois points dans le plan.
+@code DRO-A1
+
+
+## BO26-M2-DRO-ALG-02
+# relevé actuel (à remplacer) : Déterminer une équation de droite passant par deux points donnés.
+@code DRO-A2
+
+
+## BO26-M2-DRO-APF-01
+# relevé actuel (à remplacer) : Ensemble des points équidistants d'un point et de l'axe des abscisses.
+@code DRO-P1
+
+
+## BO26-M2-DRO-APF-02
+# relevé actuel (à remplacer) : Représentation, sur des exemples, de parties du plan décrites par des inégalités sur les coordonnées.
+@code DRO-P2
+
+
+

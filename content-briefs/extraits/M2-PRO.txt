@@ -1,0 +1,64 @@
+# Extraits officiels — Proportions et évolutions (M2-PRO)
+#
+# Colle sous chaque exigence le TEXTE OFFICIEL, mot pour mot, depuis le PDF du Bulletin
+# officiel. Ne reformule pas, ne résume pas, ne complète pas.
+#
+# Le « relevé actuel » en commentaire n'est PAS la source : c'est ce qu'il faut remplacer.
+#
+# ATTENTION — le découpage ci-dessous est le mien, pas celui du texte officiel.
+# Les identifiants, et le nombre même d'exigences, viennent de ma transcription du PDF
+# (content-briefs/maths-seconde/00-carte-programme.md), que personne n'a relue. Ils peuvent
+# être trop nombreux, trop peu nombreux, ou mal découpés — un « Contenu » officiel a parfois
+# été coupé en plusieurs pour qu'il y ait une notion par Déclic.
+#
+# Si le BO contient une exigence qui n'a pas de trou ici, ouvre une section de plus :
+#     ## BO26-M2-XXX-YYY-NN
+# et colle dessous. L'import te dira qu'elle manque au chapitre.
+#
+# Les sections marquées « transversale » ne sont pas des exigences de ce chapitre : ce sont
+# des compétences d'une autre partie du programme que ce chapitre mobilise. C'est moi qui les
+# ai rattachées ici, pas le texte.
+# Une exigence laissée vide reste vide — rien n'est écrasé, et son Déclic ne pourra pas être
+# validé tant qu'elle le reste.
+#
+# Source : BO n°14 du 2 avril 2026 · NOR MENE2602914A · programme applicable 2026-2027
+
+page: 
+archive: content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf
+
+## BO26-M2-ICS-CONT-01
+# relevé actuel (à remplacer) : Ensembles de référence inclus les uns dans les autres : pourcentage de pourcentage.
+@code ICS-C1
+
+
+## BO26-M2-ICS-CONT-02
+# relevé actuel (à remplacer) : variation absolue V₂ – V₁, coefficient multiplicateur V₂/V₁, variation relative (V₂ – V₁)/V₁ (taux d'évolution).
+@code ICS-C2
+
+
+## BO26-M2-ICS-CONT-03
+# relevé actuel (à remplacer) : Évolutions successives, évolution réciproque : relation sur les coefficients multiplicateurs (produit, inverse).
+@code ICS-C3
+
+
+## BO26-M2-ICS-CAP-01
+# relevé actuel (à remplacer) : Exploiter la relation entre effectifs, proportions et pourcentages.
+@code ICS-K1
+
+
+## BO26-M2-ICS-CAP-02
+# relevé actuel (à remplacer) : Traiter des situations simples mettant en jeu des pourcentages de pourcentages.
+@code ICS-K2
+
+
+## BO26-M2-ICS-CAP-03
+# relevé actuel (à remplacer) : Exploiter la relation entre deux valeurs successives et leur taux d'évolution.
+@code ICS-K3
+
+
+## BO26-M2-ICS-CAP-04
+# relevé actuel (à remplacer) : Calculer le taux d'évolution global à partir des taux d'évolution successifs. Calculer un taux d'évolution réciproque.
+@code ICS-K4
+
+
+

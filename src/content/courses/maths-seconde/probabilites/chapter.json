@@ -1,0 +1,78 @@
+{
+  "id": "M2-PRB",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Probabilités",
+  "hook": "Un test fiable à 99 % te dit positif. Tu es malade à 99 % ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Statistiques et probabilités",
+      "Probabilités"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-PRB-CONT-01",
+      "requirement": "Version vulgarisée de la loi des grands nombres : « Lorsque n est grand, sauf exception, la fréquence observée est proche de la probabilité. »",
+      "type": "direct",
+      "codeOfficiel": "PRB-C1"
+    },
+    {
+      "id": "BO26-M2-PRB-CONT-02",
+      "requirement": "Probabilité conditionnelle d'un évènement B sachant un évènement A de probabilité non nulle. Notation P_A(B).",
+      "type": "direct",
+      "codeOfficiel": "PRB-C2"
+    },
+    {
+      "id": "BO26-M2-PRB-CONT-03",
+      "requirement": "Arbres de probabilité, application au calcul de probabilités.",
+      "type": "direct",
+      "codeOfficiel": "PRB-C3"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-01",
+      "requirement": "Observer la loi des grands nombres à l'aide d'une simulation sur Python ou tableur.",
+      "type": "direct",
+      "codeOfficiel": "PRB-K1"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-02",
+      "requirement": "Construire un arbre pondéré ou un tableau en lien avec une situation donnée. Passer du registre de la langue naturelle au registre symbolique et inversement.",
+      "type": "direct",
+      "codeOfficiel": "PRB-K2"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-03",
+      "requirement": "Calculer des probabilités conditionnelles lorsque les évènements sont présentés sous forme de tableau croisé d'effectifs ou d'un arbre de probabilité.",
+      "type": "direct",
+      "codeOfficiel": "PRB-K3"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-04",
+      "requirement": "Interpréter les pondérations de chaque branche d'un arbre en termes de probabilités, et notamment de probabilités conditionnelles.",
+      "type": "direct",
+      "codeOfficiel": "PRB-K4"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-05",
+      "requirement": "Faire le lien entre la définition des probabilités conditionnelles et la multiplication des probabilités des branches du chemin correspondant.",
+      "type": "direct",
+      "codeOfficiel": "PRB-K5"
+    },
+    {
+      "id": "BO26-M2-PRB-CAP-06",
+      "requirement": "Distinguer en situation P_A(B) et P_B(A), par exemple dans des situations de type « faux positifs ».",
+      "type": "direct",
+      "codeOfficiel": "PRB-K6"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

@@ -1,0 +1,156 @@
+{
+  "id": "M2-VEC",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Vecteurs",
+  "hook": "Deux flèches dessinées à deux endroits différents : quand sont-elles le même vecteur ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Géométrie",
+      "Vecteurs et problèmes de géométrie"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-VEC-CONT-01",
+      "requirement": "Égalité de deux vecteurs. Notation u⃗. Vecteur nul.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C1"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-02",
+      "requirement": "Représentants d'un vecteur.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C2"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-03",
+      "requirement": "Produit d'un vecteur par un nombre réel. Colinéarité de deux vecteurs.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C3"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-04",
+      "requirement": "Représentation d'un vecteur comme combinaison de deux vecteurs non colinéaires.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C4"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-05",
+      "requirement": "Base orthonormée. Coordonnées d'un vecteur. Expression de la norme d'un vecteur.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C5"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-06",
+      "requirement": "Expression des coordonnées de AB⃗ en fonction de celles de A et de B.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C6"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-07",
+      "requirement": "Déterminant de deux vecteurs dans une base orthonormée, critère de colinéarité. Application à l'alignement, au parallélisme.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C7"
+    },
+    {
+      "id": "BO26-M2-VEC-CONT-08",
+      "requirement": "Caractérisation vectorielle du milieu d'un segment.",
+      "type": "direct",
+      "codeOfficiel": "VEC-C8"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-01",
+      "requirement": "Représenter la somme de deux vecteurs à partir de représentants de même origine.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K1"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-02",
+      "requirement": "Représenter un vecteur dont on connait les coordonnées. Lire les coordonnées d'un vecteur.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K2"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-03",
+      "requirement": "Calculer les coordonnées d'une somme de vecteurs, d'un produit d'un vecteur par un nombre réel.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K3"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-04",
+      "requirement": "Calculer la distance entre deux points. Calculer les coordonnées du milieu d'un segment.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K4"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-05",
+      "requirement": "Caractériser alignement et parallélisme par la colinéarité de vecteurs.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K5"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-06",
+      "requirement": "Résoudre des problèmes en utilisant la représentation la plus adaptée des vecteurs.",
+      "type": "direct",
+      "codeOfficiel": "VEC-K6"
+    },
+    {
+      "id": "BO26-M2-VEC-CAP-07",
+      "requirement": "Résoudre des problèmes avec des méthodes diverses (méthodes vectorielles, repérées ou non, méthodes géométriques).",
+      "type": "direct",
+      "codeOfficiel": "VEC-K7"
+    },
+    {
+      "id": "BO26-M2-VEC-DEM-01",
+      "requirement": "Caractérisations de la colinéarité de deux vecteurs non nuls : nullité du déterminant ; proportionnalité des coordonnées.",
+      "type": "direct",
+      "codeOfficiel": "VEC-D1"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-01",
+      "requirement": "Barycentre de deux ou trois points.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P1"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-02",
+      "requirement": "Formule permettant le calcul des coordonnées du milieu d'un segment.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P2"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-03",
+      "requirement": "Démontrer que les hauteurs d'un triangle sont concourantes.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P3"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-04",
+      "requirement": "Expression de l'aire d'un triangle : ½ ab sin C.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P4"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-05",
+      "requirement": "Démontrer que l'isobarycentre de trois points non alignés est l'intersection des médianes.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P5"
+    },
+    {
+      "id": "BO26-M2-VEC-APF-06",
+      "requirement": "Démontrer que le point de concours des médiatrices est le centre du cercle circonscrit.",
+      "type": "direct",
+      "codeOfficiel": "VEC-P6"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

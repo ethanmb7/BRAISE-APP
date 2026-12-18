@@ -35,10 +35,18 @@ function onlyReviewed(full: CourseRegistry): CourseRegistry {
 
 const REVIEWED = onlyReviewed(COURSE_REGISTRY);
 
+/** Un chapitre sans Déclic n'est pas un chapitre, c'est un plan : il existe pour que les exigences
+ *  du programme aient un endroit où se poser avant qu'une ligne soit écrite, et `course:check` le
+ *  suit. L'ouvrir ne montrerait rien. Il reste donc hors de l'application, brouillons compris. */
+const DRAFTS: CourseRegistry = {
+  ...COURSE_REGISTRY,
+  chapters: COURSE_REGISTRY.chapters.filter((c) => c.declicIds.length > 0),
+};
+
 /** Ce que l'application a le droit de montrer maintenant. En production `draftsShown()` est figé à
  *  faux, donc cette fonction rend toujours le registre relu. */
 export function visibleRegistry(): CourseRegistry {
-  return draftsShown() ? COURSE_REGISTRY : REVIEWED;
+  return draftsShown() ? DRAFTS : REVIEWED;
 }
 
 export function getCourseChapter(id: string | null | undefined): ChapterDef | undefined {

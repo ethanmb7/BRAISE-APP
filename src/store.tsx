@@ -52,7 +52,14 @@ type Ctx = {
   /** Something important soon in a subject (days from now), or nothing (`null`). See lib/world/soon.ts. */
   setSoon: (subjectId: string, days: number | null) => void;
   openSubject: (subjectId: string, chapterId?: string) => void;
-  openLesson: (subjectId: string, chapterId: string, returnTo?: ViewId) => void;
+  openLesson: (
+    subjectId: string,
+    chapterId: string,
+    returnTo?: ViewId,
+    /** Le Déclic à ouvrir en arrivant, pour un lien direct depuis Réviser. */
+    declicId?: string,
+  ) => void;
+  consumePendingDeclic: () => void;
   completeChapter: (chapterId: string) => void;
   /** `payXp: false` schedules the card without paying for it (see LessonView: finishing a Déclic
    *  seeds its review card, and the chapter's own 50 XP is the whole reward for that moment). */
@@ -96,6 +103,7 @@ const INITIAL: AppState = {
   lastChapterId: null,
   completedChapters: [],
   lessonReturnTo: null,
+  pendingDeclicId: null,
   lastCompletion: null,
   cardReviews: {},
   sessionDate: new Date().toDateString(),
@@ -254,23 +262,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const openLesson = useCallback((subjectId: string, chapterId: string, returnTo?: ViewId) => {
-    setState((s) => ({
-      ...s,
-      ...ensureSession(s),
-      view: "lesson",
-      currentSubjectId: subjectId,
-      currentChapterId: chapterId,
-      lastSubjectId: subjectId,
-      lastChapterId: chapterId,
-      // The moment the chapter was last touched, so the library can say "Reprendre" about an older
-      // chapter the way it already does for a Déclic of the programme. Opening it is the honest
-      // signal: a chapter left halfway stores nothing else on this device.
-      chapterOpenedAt: { ...s.chapterOpenedAt, [chapterId]: Date.now() },
-      // "Revoir la notion" from a Réviser session comes back to the session, not to the
-      // subject page it was never on.
-      lessonReturnTo: returnTo ?? null,
-    }));
+  const openLesson = useCallback(
+    (subjectId: string, chapterId: string, returnTo?: ViewId, declicId?: string) => {
+      setState((s) => ({
+        ...s,
+        ...ensureSession(s),
+        view: "lesson",
+        currentSubjectId: subjectId,
+        currentChapterId: chapterId,
+        lastSubjectId: subjectId,
+        lastChapterId: chapterId,
+        // The moment the chapter was last touched, so the library can say "Reprendre" about an older
+        // chapter the way it already does for a Déclic of the programme. Opening it is the honest
+        // signal: a chapter left halfway stores nothing else on this device.
+        chapterOpenedAt: { ...s.chapterOpenedAt, [chapterId]: Date.now() },
+        // "Revoir la notion" from a Réviser session comes back to the session, not to the
+        // subject page it was never on.
+        lessonReturnTo: returnTo ?? null,
+        // openLesson sans Déclic visé : on n'hérite pas de celui d'une ouverture précédente.
+        pendingDeclicId: declicId ?? null,
+      }));
+    },
+    [],
+  );
+
+  /** Ce que la carte consomme en arrivant sur le chapitre, pour n'ouvrir le Déclic qu'une fois. */
+  const consumePendingDeclic = useCallback(() => {
+    setState((s) => (s.pendingDeclicId ? { ...s, pendingDeclicId: null } : s));
   }, []);
 
   const completeChapter = useCallback((chapterId: string) => {
@@ -364,6 +382,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setSoon,
         openSubject,
         openLesson,
+        consumePendingDeclic,
         completeChapter,
         reviewCard,
         getDueCards,

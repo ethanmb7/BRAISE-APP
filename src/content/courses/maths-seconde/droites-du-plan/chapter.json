@@ -1,0 +1,108 @@
+{
+  "id": "M2-DRO",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Droites du plan",
+  "hook": "Une droite se décrit par une équation. Laquelle, et pourquoi pas une autre ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Géométrie",
+      "Droites du plan"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-DRO-CONT-01",
+      "requirement": "Vecteur directeur d'une droite.",
+      "type": "direct",
+      "codeOfficiel": "DRO-C1"
+    },
+    {
+      "id": "BO26-M2-DRO-CONT-02",
+      "requirement": "Équation de droite : équation cartésienne, équation réduite.",
+      "type": "direct",
+      "codeOfficiel": "DRO-C2"
+    },
+    {
+      "id": "BO26-M2-DRO-CONT-03",
+      "requirement": "Pente (ou coefficient directeur) d'une droite non parallèle à l'axe des ordonnées.",
+      "type": "direct",
+      "codeOfficiel": "DRO-C3"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-01",
+      "requirement": "Déterminer une équation de droite à partir de deux points, un point et un vecteur directeur ou un point et la pente.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K1"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-02",
+      "requirement": "Déterminer la pente ou un vecteur directeur d'une droite donnée par une équation ou une représentation graphique.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K2"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-03",
+      "requirement": "Tracer une droite connaissant son équation cartésienne ou réduite.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K3"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-04",
+      "requirement": "Établir que trois points sont alignés ou non.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K4"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-05",
+      "requirement": "Déterminer si deux droites sont parallèles ou sécantes.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K5"
+    },
+    {
+      "id": "BO26-M2-DRO-CAP-06",
+      "requirement": "Déterminer le point d'intersection de deux droites sécantes données par leur équation réduite.",
+      "type": "direct",
+      "codeOfficiel": "DRO-K6"
+    },
+    {
+      "id": "BO26-M2-DRO-DEM-01",
+      "requirement": "En utilisant le déterminant, établir la forme générale d'une équation de droite.",
+      "type": "direct",
+      "codeOfficiel": "DRO-D1"
+    },
+    {
+      "id": "BO26-M2-DRO-ALG-01",
+      "requirement": "Étudier l'alignement de trois points dans le plan.",
+      "type": "direct",
+      "codeOfficiel": "DRO-A1"
+    },
+    {
+      "id": "BO26-M2-DRO-ALG-02",
+      "requirement": "Déterminer une équation de droite passant par deux points donnés.",
+      "type": "direct",
+      "codeOfficiel": "DRO-A2"
+    },
+    {
+      "id": "BO26-M2-DRO-APF-01",
+      "requirement": "Ensemble des points équidistants d'un point et de l'axe des abscisses.",
+      "type": "direct",
+      "codeOfficiel": "DRO-P1"
+    },
+    {
+      "id": "BO26-M2-DRO-APF-02",
+      "requirement": "Représentation, sur des exemples, de parties du plan décrites par des inégalités sur les coordonnées.",
+      "type": "direct",
+      "codeOfficiel": "DRO-P2"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

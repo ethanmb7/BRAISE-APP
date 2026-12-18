@@ -1,0 +1,66 @@
+{
+  "id": "M2-PRO",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Proportions et évolutions",
+  "hook": "−50 % puis +50 %, tu reviens au prix de départ ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Statistiques et probabilités",
+      "Information chiffrée et statistique descriptive"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-ICS-CONT-01",
+      "requirement": "Ensembles de référence inclus les uns dans les autres : pourcentage de pourcentage.",
+      "type": "direct",
+      "codeOfficiel": "ICS-C1"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-02",
+      "requirement": "variation absolue V₂ – V₁, coefficient multiplicateur V₂/V₁, variation relative (V₂ – V₁)/V₁ (taux d'évolution).",
+      "type": "direct",
+      "codeOfficiel": "ICS-C2"
+    },
+    {
+      "id": "BO26-M2-ICS-CONT-03",
+      "requirement": "Évolutions successives, évolution réciproque : relation sur les coefficients multiplicateurs (produit, inverse).",
+      "type": "direct",
+      "codeOfficiel": "ICS-C3"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-01",
+      "requirement": "Exploiter la relation entre effectifs, proportions et pourcentages.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K1"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-02",
+      "requirement": "Traiter des situations simples mettant en jeu des pourcentages de pourcentages.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K2"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-03",
+      "requirement": "Exploiter la relation entre deux valeurs successives et leur taux d'évolution.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K3"
+    },
+    {
+      "id": "BO26-M2-ICS-CAP-04",
+      "requirement": "Calculer le taux d'évolution global à partir des taux d'évolution successifs. Calculer un taux d'évolution réciproque.",
+      "type": "direct",
+      "codeOfficiel": "ICS-K4"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

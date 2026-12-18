@@ -60,6 +60,9 @@ function baseState(overrides: Partial<AppState>): AppState {
     soonBy: {},
     chapterOpenedAt: {},
     ...overrides,
+    // `Partial<AppState>` rend ce champ facultatif, donc l'étalement le ramène à `undefined` :
+    // on le repose explicitement pour que l'état de test reste un AppState complet.
+    pendingDeclicId: overrides.pendingDeclicId ?? null,
   };
 }
 

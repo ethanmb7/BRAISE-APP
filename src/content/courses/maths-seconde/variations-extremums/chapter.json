@@ -1,0 +1,126 @@
+{
+  "id": "M2-VEX",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Variations et extrémums",
+  "hook": "Le meilleur prix, le plus court chemin : où une courbe fait-elle demi-tour ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Fonctions",
+      "Variations et extrémums d’une fonction"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-VEX-CONT-01",
+      "requirement": "Croissance, décroissance, monotonie d'une fonction définie sur un intervalle. Tableau de variations.",
+      "type": "direct",
+      "codeOfficiel": "VEX-C1"
+    },
+    {
+      "id": "BO26-M2-VEX-CONT-02",
+      "requirement": "Maximum, minimum d'une fonction sur un intervalle.",
+      "type": "direct",
+      "codeOfficiel": "VEX-C2"
+    },
+    {
+      "id": "BO26-M2-VEX-CONT-03",
+      "requirement": "Pour une fonction affine donnée par f(x) = mx + p, interprétation de m comme taux d'accroissement et de p comme ordonnée à l'origine.",
+      "type": "direct",
+      "codeOfficiel": "VEX-C3"
+    },
+    {
+      "id": "BO26-M2-VEX-CONT-04",
+      "requirement": "Variations d'une fonction affine selon le signe du coefficient directeur.",
+      "type": "direct",
+      "codeOfficiel": "VEX-C4"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-01",
+      "requirement": "Relier représentation graphique et tableau de variations.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K1"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-02",
+      "requirement": "Déterminer graphiquement les extrémums d'une fonction sur un intervalle.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K2"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-03",
+      "requirement": "Exploiter un logiciel de géométrie dynamique ou de calcul formel, la calculatrice ou Python pour décrire les variations d'une fonction donnée par une formule.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K3"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-04",
+      "requirement": "Pour une fonction affine, relier sens de variation, signe de la fonction et droite représentative.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K4"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-05",
+      "requirement": "Traiter de problèmes d'optimisation.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K5"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-06",
+      "requirement": "Fonctions valeur absolue, carré : signe et variations.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K6"
+    },
+    {
+      "id": "BO26-M2-VEX-CAP-07",
+      "requirement": "Pour deux nombres a et b donnés et une fonction de référence f, comparer f(a) et f(b) numériquement ou graphiquement.",
+      "type": "direct",
+      "codeOfficiel": "VEX-K7"
+    },
+    {
+      "id": "BO26-M2-VEX-DEM-01",
+      "requirement": "Variations des fonctions affines.",
+      "type": "direct",
+      "codeOfficiel": "VEX-D1"
+    },
+    {
+      "id": "BO26-M2-VEX-DEM-02",
+      "requirement": "Position relative des courbes d'équation y = x, y = x², pour x ⩾ 0.",
+      "type": "direct",
+      "codeOfficiel": "VEX-D2"
+    },
+    {
+      "id": "BO26-M2-VEX-DEM-03",
+      "requirement": "Variations des fonctions carré, inverse.",
+      "type": "direct",
+      "codeOfficiel": "VEX-D3"
+    },
+    {
+      "id": "BO26-M2-VEX-ALG-01",
+      "requirement": "Pour une fonction dont le tableau de variations est donné, algorithmes d'approximation numérique d'un extrémum (balayage, dichotomie).",
+      "type": "direct",
+      "codeOfficiel": "VEX-A1"
+    },
+    {
+      "id": "BO26-M2-VEX-ALG-02",
+      "requirement": "Algorithme de calcul approché de longueur d'une portion de courbe représentative de fonction.",
+      "type": "direct",
+      "codeOfficiel": "VEX-A2"
+    },
+    {
+      "id": "BO26-M2-VEX-APF-01",
+      "requirement": "Relier les courbes représentatives de la fonction racine carrée et de la fonction carré sur ℝ⁺.",
+      "type": "direct",
+      "codeOfficiel": "VEX-P1"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}

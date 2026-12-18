@@ -1,0 +1,138 @@
+{
+  "id": "M2-ALG",
+  "subjectId": "maths",
+  "level": "seconde",
+  "title": "Calcul et équations",
+  "hook": "Pourquoi « x² = 9 » a deux réponses et « 2x = 9 » une seule ?",
+  "source": {
+    "authority": "Ministère de l’Éducation nationale",
+    "programme": "Mathématiques, Seconde générale et technologique",
+    "applicationYear": "2026-2027",
+    "bulletin": "BO n°14 du 2 avril 2026",
+    "nor": "MENE2602914A",
+    "archive": "content-briefs/_sources/BO26-maths-seconde-annexe-515402.pdf",
+    "path": [
+      "Programme de mathématiques",
+      "Nombres et calculs, algèbre",
+      "Algèbre"
+    ]
+  },
+  "mappings": [
+    {
+      "id": "BO26-M2-ALG-CONT-01",
+      "requirement": "Règles de calcul sur les puissances entières relatives, sur les racines carrées. Relation √(a²) = |a|.",
+      "type": "direct",
+      "codeOfficiel": "ALG-C1"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-02",
+      "requirement": "Exemples simples de calcul sur des expressions algébriques, en particulier sur des expressions fractionnaires.",
+      "type": "direct",
+      "codeOfficiel": "ALG-C2"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-03",
+      "requirement": "Somme d'inégalités. Produit d'une inégalité par un réel positif, négatif, en liaison avec le sens de variation d'une fonction affine.",
+      "type": "direct",
+      "codeOfficiel": "ALG-C3"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-04",
+      "requirement": "Comparaison additive (par différence), comparaison multiplicative (par rapport, pour deux nombres strictement positifs).",
+      "type": "direct",
+      "codeOfficiel": "ALG-C4"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-05",
+      "requirement": "Ensemble des solutions des équations du type ax + b = 0, et des inéquations de la forme ax + b > 0.",
+      "type": "direct",
+      "codeOfficiel": "ALG-C5"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-06",
+      "requirement": "Équation de la forme A(x)B(x) = 0 (équation produit nul).",
+      "type": "direct",
+      "codeOfficiel": "ALG-C6"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-07",
+      "requirement": "En liaison avec la section « Fonctions », étude du signe des expressions de la forme A(x)B(x) et A(x)/B(x).",
+      "type": "direct",
+      "codeOfficiel": "ALG-C7"
+    },
+    {
+      "id": "BO26-M2-ALG-CONT-08",
+      "requirement": "Équation A(x)/B(x) = k (équation quotient) en lien avec l'ensemble de définition d'une expression.",
+      "type": "direct",
+      "codeOfficiel": "ALG-C8"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-01",
+      "requirement": "Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées, des écritures fractionnaires.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K1"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-02",
+      "requirement": "Sur des cas simples de relations entre variables (par exemple U = RI, d = vt, S = πr², V = abc, V = πr²h), exprimer une variable en fonction des autres. Cas d'une relation du premier degré ax + by = c.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K2"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-03",
+      "requirement": "Choisir la forme la plus adaptée (factorisée, développée réduite) d'une expression en vue de la résolution d'un problème.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K3"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-04",
+      "requirement": "Comparer deux quantités en utilisant leur différence, ou leur rapport (ratio) dans le cas de quantités positives. Interpréter, selon le contexte, cette comparaison en termes de variation additive ou multiplicative.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K4"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-05",
+      "requirement": "Modéliser un problème par une inéquation.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K5"
+    },
+    {
+      "id": "BO26-M2-ALG-CAP-06",
+      "requirement": "Donner l'ensemble des solutions d'une équation du premier degré du type ax = b, a + x = b, ax + b = cx + d, d'une inéquation du premier degré, d'une équation du type x² = a.",
+      "type": "direct",
+      "codeOfficiel": "ALG-K6"
+    },
+    {
+      "id": "BO26-M2-ALG-DEM-01",
+      "requirement": "Quels que soient les réels positifs a et b, on a √(ab) = √a √b.",
+      "type": "direct",
+      "codeOfficiel": "ALG-D1"
+    },
+    {
+      "id": "BO26-M2-ALG-ALG-01",
+      "requirement": "Déterminer la première puissance d'un nombre positif donné supérieure ou inférieure à une valeur donnée.",
+      "type": "direct",
+      "codeOfficiel": "ALG-A1"
+    },
+    {
+      "id": "BO26-M2-ALG-APF-01",
+      "requirement": "Développement de (a + b + c)².",
+      "type": "direct",
+      "codeOfficiel": "ALG-P1"
+    },
+    {
+      "id": "BO26-M2-ALG-APF-02",
+      "requirement": "Développement de (a + b)³.",
+      "type": "direct",
+      "codeOfficiel": "ALG-P2"
+    },
+    {
+      "id": "BO26-M2-ALG-APF-03",
+      "requirement": "Inégalité entre moyennes géométrique et arithmétique de deux réels strictement positifs.",
+      "type": "direct",
+      "codeOfficiel": "ALG-P3"
+    }
+  ],
+  "misconceptions": [],
+  "declicIds": []
+}
