@@ -361,16 +361,25 @@ Onze chapitres couvrent les quatre parties thématiques. Les trois parties trans
 | #   | chapitre BRAISE           | sections du programme                 | état                                                  |
 | --- | ------------------------- | ------------------------------------- | ----------------------------------------------------- |
 | 1   | Arithmétique              | `ARI`                                 | **7 Déclics écrits sur 9** (`M2-ARI`) — porte le test |
-| 2   | Nombres réels             | `REE`                                 | à écrire                                              |
-| 3   | Calcul et équations       | `ALG`                                 | à écrire                                              |
-| 4   | Vecteurs                  | `VEC`                                 | à écrire                                              |
-| 5   | Droites du plan           | `DRO`                                 | à écrire                                              |
-| 6   | Lire une fonction         | `FON`                                 | à écrire                                              |
-| 7   | Variations et extrémums   | `VEX`                                 | à écrire                                              |
-| 8   | Proportions et évolutions | `ICS` (proportions, évolution)        | à écrire                                              |
-| 9   | Statistiques              | `ICS` (série à une variable, classes) | à écrire                                              |
-| 10  | Croiser deux variables    | `CVQ`                                 | à écrire                                              |
-| 11  | Probabilités              | `PRB`                                 | à écrire                                              |
+| 2   | Nombres réels             | `REE`                                 | **7 Déclics écrits sur 9** (`M2-REE`) — extraits posés |
+| 3   | Calcul et équations       | `ALG`                                 | esquissé (`M2-ALG`) — attend ses extraits             |
+| 4   | Vecteurs                  | `VEC`                                 | esquissé (`M2-VEC`) — attend ses extraits             |
+| 5   | Droites du plan           | `DRO`                                 | esquissé (`M2-DRO`) — attend ses extraits             |
+| 6   | Lire une fonction         | `FON`                                 | esquissé (`M2-FON`) — attend ses extraits             |
+| 7   | Variations et extrémums   | `VEX`                                 | esquissé (`M2-VEX`) — attend ses extraits             |
+| 8   | Proportions et évolutions | `ICS` (proportions, évolution)        | esquissé (`M2-PRO`) — attend ses extraits             |
+| 9   | Statistiques              | `ICS` (série à une variable, classes) | esquissé (`M2-STA`) — attend ses extraits             |
+| 10  | Croiser deux variables    | `CVQ`                                 | esquissé (`M2-CVQ`) — attend ses extraits             |
+| 11  | Probabilités              | `PRB`                                 | esquissé (`M2-PRB`) — attend ses extraits             |
+
+« Esquissé » veut dire : le `chapter.json` existe, il porte les exigences du programme avec leurs
+identifiants, et il ne cite pas une ligne du texte officiel. `npm run chapitres:esquisser` fabrique
+ces esquisses à partir des tableaux ci-dessus ; un chapitre sans Déclic n'entre pas dans
+l'application. Le fichier à trous de chacun attend dans `content-briefs/extraits/`.
+
+**Collision à régler avant d'écrire `M2-STA`** : un chapitre hérité s'appelle déjà « Statistiques »
+dans la matière Maths. Deux chapitres du même nom se retrouveraient côte à côte le jour où `M2-STA`
+reçoit son premier Déclic.
 
 Le découpage de `ICS` en deux chapitres n'est pas dans le texte : c'est un choix de volume (la
 section est la plus chargée du programme) et de sens (une proportion et un écart type ne
