@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { recapTrophyLine } from "./braiseVoice";
 
 // The rules of the voice, kept as a test because they are easy to break one line at a time: Braise teases
 // the trap, never the person (PRODUCT_VISION.md, "Coach énergie"), never guilts, and the app is called
@@ -57,5 +58,50 @@ describe("the voice", () => {
       /bats[- ](mon|le|moi)|bats mon score|meilleur score|fais mieux que moi|défie[sz]? tes/i;
     const hits = files.filter((f) => BAD.test(code(f)));
     expect(hits).toEqual([]);
+  });
+});
+
+// Braise ne ment pas sur ce qui vient de se passer. Féliciter une série où rien n'est passé
+// (« C'EST DANS LA POCHE » après trois cartes ratées sur trois) coûte plus que ça ne donne :
+// l'élève sait, et toutes les autres félicitations deviennent du bruit. L'autre registre ne
+// punit pas pour autant — il dit que ce n'est pas fini, et que ça revient.
+describe("le récap d'une série", () => {
+  const VOICES = [
+    { personality: "chill", age: "college" },
+    { personality: "chill", age: "lycee" },
+    { personality: "savage", age: "college" },
+    { personality: "savage", age: "lycee" },
+  ] as const;
+  // Les lignes sont tirées au hasard dans leur registre : on tire assez pour les voir toutes.
+  const TIRAGES = 60;
+
+  it("ne déclare pas une série réussie quand quelque chose a été raté", () => {
+    const REUSSITE = /dans la poche|validée|bouclée|c'est fait|réglé|plié|une de faite/i;
+    for (const ctx of VOICES) {
+      for (let i = 0; i < TIRAGES; i++) {
+        const { title } = recapTrophyLine(ctx, false);
+        expect(title, `${ctx.personality}-${ctx.age} : « ${title} »`).not.toMatch(REUSSITE);
+      }
+    }
+  });
+
+  it("ne reproche rien et ne compte aucune faute quand quelque chose a été raté", () => {
+    const REPROCHE = /faute|erreur|échec|raté|nul|perdu|\bmauvais|dommage|tu aurais/i;
+    for (const ctx of VOICES) {
+      for (let i = 0; i < TIRAGES; i++) {
+        const { title, sub } = recapTrophyLine(ctx, false);
+        expect(`${title} ${sub}`).not.toMatch(REPROCHE);
+      }
+    }
+  });
+
+  it("garde la félicitation pour une série passée sans rien rater", () => {
+    for (const ctx of VOICES) {
+      const titles = new Set(
+        Array.from({ length: TIRAGES }, () => recapTrophyLine(ctx, true).title),
+      );
+      expect(titles.size).toBeGreaterThan(0);
+      for (const t of titles) expect(t).toMatch(/[A-ZÉÈÀ]/);
+    }
   });
 });

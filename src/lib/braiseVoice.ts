@@ -533,8 +533,41 @@ export function recapComboLine(ctx: VoiceCtx, maxCombo: number): string {
 
 /** BraiseRecap's final trophy card — title + closing line. "Série", not "streak": the rest of
  *  the app (TodayStrip, Profil) never uses the English loanword, this line shouldn't be the one
- *  exception. */
-export function recapTrophyLine(ctx: VoiceCtx): { title: string; sub: string } {
+ *  exception.
+ *
+ *  `clean` dit si la série est passée sans rien rater. Sans lui, l'écran disait « C'EST DANS LA
+ *  POCHE » après une série ratée de bout en bout : une félicitation que l'élève sait fausse, et
+ *  qui décrédibilise toutes les autres. Rien à voir avec une punition — l'autre registre ne juge
+ *  pas, il dit seulement que ce n'est pas fini et que ça revient. */
+export function recapTrophyLine(ctx: VoiceCtx, clean = true): { title: string; sub: string } {
+  if (!clean) {
+    return {
+      title: byCombo(ctx, {
+        "chill-college": ["ON Y REVIENT.", "IL EN RESTE UN BOUT."],
+        "chill-lycee": ["ON Y REVIENT.", "IL EN RESTE DEUX-TROIS."],
+        "savage-college": ["PAS TOUT. PAS GRAVE.", "ON REPASSERA DESSUS."],
+        "savage-lycee": ["ON REPASSE DESSUS.", "IL EN RESTE."],
+      }),
+      sub: byCombo(ctx, {
+        "chill-college": [
+          "Ce qui a glissé revient demain — c'est comme ça que ça rentre.",
+          "Les cartes manquées reviennent. C'est prévu.",
+        ],
+        "chill-lycee": [
+          "Ce qui a glissé revient demain — c'est comme ça que ça rentre.",
+          "Celles qui ont glissé reviennent, c'est le principe.",
+        ],
+        "savage-college": [
+          "Elles reviennent demain. Tu les auras.",
+          "Rendez-vous demain avec celles-là.",
+        ],
+        "savage-lycee": [
+          "Elles reviennent demain. On verra bien.",
+          "Demain, les mêmes. Prépare-toi.",
+        ],
+      }),
+    };
+  }
   return {
     title: byCombo(ctx, {
       "chill-college": ["C'EST DANS LA POCHE.", "SESSION VALIDÉE."],

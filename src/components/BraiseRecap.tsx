@@ -5,6 +5,7 @@ import { useApp } from "@/store";
 import { sfx } from "@/lib/sound";
 import { getAgeGroup, recapCardsLine, recapComboLine, recapTrophyLine } from "@/lib/braiseVoice";
 import { useCountUp } from "@/lib/useCountUp";
+import type { DeclicToRevisit } from "@/lib/revision/missedDeclic";
 
 type Slide =
   | { key: "cards"; bg: "ink"; title: string; sub: string }
@@ -24,6 +25,8 @@ export function BraiseRecap({
   maxCombo,
   xpEarned,
   theme = null,
+  declicToRevisit = null,
+  onReviewDeclic,
   onReviewNotion,
   onRestart,
   onGoHome,
@@ -34,6 +37,10 @@ export function BraiseRecap({
   xpEarned: number;
   /** The series was one chapter tried before any lesson: what came back is told, not what was missed. */
   theme?: { title: string } | null;
+  /** Après une série mélangée : le Déclic d'où venaient les cartes ratées, s'il y en a un. */
+  declicToRevisit?: DeclicToRevisit | null;
+  /** Rouvre ce Déclic. */
+  onReviewDeclic?: (d: DeclicToRevisit) => void;
   /** After a series of one chapter where something slipped: the lesson, the one thing to do next. */
   onReviewNotion?: () => void;
   onRestart: () => void;
@@ -47,7 +54,13 @@ export function BraiseRecap({
     () => ({ personality: state.user.personality, age: getAgeGroup(state.user.level) }),
     [state.user.personality, state.user.level],
   );
-  const generalTrophy = useMemo(() => recapTrophyLine(voiceCtx), [voiceCtx]);
+  const generalTrophy = useMemo(
+    () => recapTrophyLine(voiceCtx, wrongCount === 0),
+    [voiceCtx, wrongCount],
+  );
+  // Une série d'un seul chapitre a déjà « Revoir la notion » : les deux boutons diraient la même
+  // chose, et le récap n'a qu'une action principale.
+  const revisit = theme ? null : declicToRevisit;
   // "Dans la poche" is a status earned over several days (see statusLabels), so a series that only
   // tried a chapter once never claims it: it says what happens next.
   const trophy = theme
@@ -178,6 +191,22 @@ export function BraiseRecap({
               <>
                 <button className="btn-block recap-btn" onClick={onReviewNotion}>
                   Revoir la notion
+                </button>
+                <button type="button" className="recap-link" onClick={onRestart}>
+                  Enchaîner une autre série
+                </button>
+              </>
+            ) : revisit && onReviewDeclic ? (
+              <>
+                {/* Le Déclic nommé, pas « revoir la notion » : l'élève sait à quoi il revient avant
+                    de taper. Le titre est celui du Déclic, donc une phrase de Braise, pas un
+                    intitulé de chapitre. */}
+                <button
+                  className="btn-block recap-btn recap-btn-declic"
+                  onClick={() => onReviewDeclic(revisit)}
+                >
+                  <span className="recap-btn-kicker">Reprendre</span>
+                  <span className="recap-btn-name">{revisit.title}</span>
                 </button>
                 <button type="button" className="recap-link" onClick={onRestart}>
                   Enchaîner une autre série

@@ -73,3 +73,10 @@ export function declicsOfChapter(chapter: ChapterDef): DeclicDef[] {
 export function getDeck(id: string): ReviewDeckDef | undefined {
   return visibleRegistry().decks.get(id);
 }
+
+/** Le chapitre qui tient ce Déclic. Une carte de Réviser ne connaît que l'id du Déclic d'où elle
+ *  vient : pour rouvrir le Déclic il faut d'abord le chapitre qui le porte, puisque c'est lui que
+ *  l'application ouvre. */
+export function chapterOfDeclic(declicId: string): ChapterDef | undefined {
+  return visibleRegistry().chapters.find((c) => c.declicIds.includes(declicId));
+}

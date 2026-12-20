@@ -12,6 +12,9 @@ export type SessionSnapshot = {
   xpEarned: number;
   reviewed: number;
   wrongCount: number;
+  /** Les Déclics d'où venaient les cartes ratées, dans l'ordre, un id par ratage. Facultatif : une
+   *  série déjà en cours quand ce champ est né n'en a pas, et elle doit pouvoir reprendre. */
+  missedDeclics?: string[];
   jokerCharge: number;
   at: number;
 };

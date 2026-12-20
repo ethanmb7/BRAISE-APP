@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { useApp } from "@/store";
 import { sfx } from "@/lib/sound";
@@ -38,10 +38,25 @@ const COVERAGE_LABEL = {
 /** A chapter of the official programme: its Déclics, each with where the student stands, then the
  *  review deck. Built from the chapter's data; a new Déclic shows up here by being added to it. */
 export function ChapterView({ chapter }: { chapter: ChapterDef }) {
-  const { state, goBack } = useApp();
+  const { state, goBack, consumePendingDeclic } = useApp();
   const progress = useCourseProgress();
-  const [active, setActive] = useState<Active>(null);
   const declics = declicsOfChapter(chapter);
+  // Réviser peut viser un Déclic précis : une carte ratée vient de celui-là, et le rouvrir est le
+  // seul geste proposé. On le lit à la première image plutôt que dans un effet, sinon la liste du
+  // chapitre s'affiche un instant avant d'être remplacée — l'élève verrait un écran clignoter là
+  // où il a demandé une seule chose.
+  const [active, setActive] = useState<Active>(() => {
+    const aimed = state.pendingDeclicId;
+    return aimed && declics.some((d) => d.id === aimed) ? { kind: "declic", id: aimed } : null;
+  });
+  // Consommé dans tous les cas, même si le Déclic visé n'est pas de ce chapitre : un id qui reste
+  // en mémoire rouvrirait ce Déclic à la prochaine ouverture d'un chapitre, sans que rien ne
+  // l'ait demandé.
+  useEffect(() => {
+    if (state.pendingDeclicId) consumePendingDeclic();
+    // Une seule fois, à l'arrivée : c'est l'intention du passage, pas un état à suivre.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const now = Date.now();
 
   if (active?.kind === "declic") {

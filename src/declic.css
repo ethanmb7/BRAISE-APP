@@ -27,6 +27,18 @@
   background: var(--neo-orange);
 }
 
+/* Le bandeau ci-dessus est un `::before` absolu : dans l'ordre de peinture il passe au-dessus de
+   tout enfant de la scène qui n'est pas positionné. Le HUD et la carte s'en sortaient par leur
+   z-index ; ces trois-là n'en avaient aucun, et disparaissaient donc derrière l'orange — chacun
+   au moment précis où il devait se lire : le tout premier Déclic pour l'info-bulle, un renvoi en
+   arrière pour la note de reprise, un contenu que personne n'a relu pour la bannière. */
+.declic-stage > .declic-draft,
+.declic-stage > .course-replay-note,
+.declic-stage > .ui-tip {
+  position: relative;
+  z-index: 5;
+}
+
 .declic-hud {
   position: relative;
   z-index: 5;

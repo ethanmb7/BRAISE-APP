@@ -2361,6 +2361,32 @@ select {
     transform 0.12s ease,
     box-shadow 0.12s ease;
 }
+.recap-btn-declic {
+  /* Deux lignes : le geste au-dessus, le nom du Déclic en dessous. Un seul libellé « Reprendre
+     « L'écart, sans le signe » » tiendrait sur trois lignes de guillemets et se lirait mal au
+     pouce ; séparer les deux fait du nom l'élément qu'on lit, et du verbe une étiquette. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.15;
+  padding-block: 11px;
+}
+.recap-btn-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Sur le vert du bouton, pas de gris : l'encre à 65 % garde le contraste du noir sur #22c55e. */
+  opacity: 0.65;
+}
+.recap-btn-name {
+  font-size: 15px;
+  font-weight: 900;
+  /* Un titre de Déclic est une phrase : coupée en deux parts égales plutôt qu'en une ligne pleine
+     et un mot orphelin. */
+  text-wrap: balance;
+}
 .recap-btn:active {
   transform: translate(3px, 3px);
   box-shadow: 2px 2px 0 #000;

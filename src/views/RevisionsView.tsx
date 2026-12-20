@@ -34,6 +34,7 @@ import {
   type CourseSource,
 } from "@/lib/revision/courseCards";
 import { readSnapshot, writeSnapshot, type SessionSnapshot } from "@/lib/revisionSession";
+import { declicToRevisit } from "@/lib/revision/missedDeclic";
 import {
   clearThemeRequest,
   peekThemeRequest,
@@ -282,6 +283,10 @@ function SwipeDeck({
   const [xpEarned, setXpEarned] = useState(resume?.xpEarned ?? 0);
   const [reviewed, setReviewed] = useState(resume?.reviewed ?? 0);
   const [wrongCount, setWrongCount] = useState(resume?.wrongCount ?? 0);
+  // Les Déclics derrière les cartes ratées de la série, un id par ratage. Le récap s'en sert pour
+  // proposer de rouvrir celui où ça a le plus glissé, au lieu de laisser l'élève chercher lui-même
+  // d'où venait la carte.
+  const [missedDeclics, setMissedDeclics] = useState<string[]>(resume?.missedDeclics ?? []);
   const [speaking, setSpeaking] = useState(false);
   const [typing, setTyping] = useState(true);
   const [reported, setReported] = useState(false);
@@ -418,10 +423,11 @@ function SwipeDeck({
       xpEarned,
       reviewed,
       wrongCount,
+      missedDeclics,
       jokerCharge,
       at: Date.now(),
     });
-  }, [cards, index, combo, maxCombo, xpEarned, reviewed, wrongCount, jokerCharge]);
+  }, [cards, index, combo, maxCombo, xpEarned, reviewed, wrongCount, missedDeclics, jokerCharge]);
 
   // Reports this session's best streak to the store's lifetime record the moment the deck
   // finishes — maxCombo itself is local, per-session state (reset on every restart), so the
@@ -526,6 +532,12 @@ function SwipeDeck({
         maxCombo={maxCombo}
         xpEarned={xpEarned}
         theme={theme}
+        declicToRevisit={theme ? null : declicToRevisit(missedDeclics)}
+        onReviewDeclic={(d) => {
+          sfx.tap(soundOn);
+          writeSnapshot(null);
+          openLesson(d.subjectId, d.chapterId, "revisions", d.declicId);
+        }}
         onReviewNotion={
           theme
             ? () => {
@@ -617,6 +629,7 @@ function SwipeDeck({
     } else {
       sfx.wrong(soundOn);
       setWrongCount((w) => w + 1);
+      if (card.course) setMissedDeclics((m) => [...m, card.course!.declicId]);
       setFeedback(
         isTrueAnswer
           ? {
@@ -657,6 +670,7 @@ function SwipeDeck({
     setWasUnsure(true);
     setArmed(false);
     setWrongCount((w) => w + 1);
+    if (card.course) setMissedDeclics((m) => [...m, card.course!.declicId]);
     sfx.soft(soundOn);
     setFeedback({
       tag: "Pas grave",
@@ -705,6 +719,7 @@ function SwipeDeck({
       xpEarned,
       reviewed: reviewed + 1,
       wrongCount,
+      missedDeclics,
       jokerCharge,
       at: Date.now(),
     });
