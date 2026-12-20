@@ -197,3 +197,23 @@
     line-height: 1.4;
   }
 }
+
+/* La réaction de Braise, sous la bonne réponse et dans la même surface : c'est le commentaire de
+   cette carte-là, pas un deuxième écran. Plus petit que la réponse, et jamais au-dessus d'elle —
+   ce qu'il fallait retrouver se lit d'abord. */
+.rev-answer-reaction {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed color-mix(in srgb, var(--neo-ink) 22%, transparent);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 86%, transparent);
+  overflow-wrap: anywhere;
+}
+.rev-answer-reaction b {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--ink);
+}

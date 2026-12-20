@@ -237,6 +237,19 @@ export function AnswerCard({
           <p className="font-sans font-bold text-sapie-neo-ink">
             <RichText text={truth} markClass={HIGHLIGHT} strongClass={STRONG} />
           </p>
+          {/* Ce que Braise dit de cette carte-là. Pour une carte venue d'un Déclic, ce sont les
+              mots du Déclic lui-même : il explique pourquoi, il ne dit pas « faux ». La refonte
+              de cet écran avait retiré le bloc qui l'affichait sans retirer la donnée — le texte
+              était calculé, passé au composant, et jeté. L'écran disait donc la bonne réponse
+              sans jamais dire pourquoi. */}
+          {result?.text ? (
+            <p className="rev-answer-reaction">
+              {/* L'espace est écrite, pas seulement dessinée par la marge : sans elle une synthèse
+                  vocale lit « pourtantC'est ». */}
+              {result.tag ? <b>{result.tag} </b> : null}
+              <RichText text={result.text} markClass={HIGHLIGHT} strongClass={STRONG} />
+            </p>
+          ) : null}
         </div>
       ) : (
         <p
