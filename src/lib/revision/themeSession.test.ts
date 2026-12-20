@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FLASHCARDS } from "@/data";
+import { repetitions } from "./entrelacer";
+import { notionOf } from "./notion";
 import { COURSE_REGISTRY } from "@/lib/course/registry";
 import {
   THEME_SESSION_SIZE,
@@ -41,11 +43,23 @@ describe("themeDeck", () => {
     expect(new Set(deck.map((c) => c.id)).size).toBe(deck.length);
   });
 
-  it("starts with the easy cards and ends with the hard ones", () => {
-    const chapter = COURSE_REGISTRY.chapters[0];
+  // L'ordre strict du facile vers le dur a été abandonné volontairement : il rangeait les cartes
+  // d'un même Déclic côte à côte, et deux cartes de suite sur la même notion ne demandent plus de
+  // reconnaître de quoi on parle. Restent deux promesses, qui sont celles qui comptent.
+  it("ne pose jamais deux cartes de la même notion l'une après l'autre", () => {
+    const chapter = COURSE_REGISTRY.chapters.find((c) => c.declicIds.length > 1);
+    if (!chapter) throw new Error("aucun chapitre n'a deux Déclics");
+    const deck = themeDeck(chapter.id, source);
+    expect(deck.length).toBeGreaterThan(2);
+    expect(repetitions(deck, notionOf)).toBe(0);
+  });
+
+  it("n'ouvre pas la série sur sa carte la plus dure", () => {
+    const chapter = COURSE_REGISTRY.chapters.find((c) => c.declicIds.length > 1);
+    if (!chapter) throw new Error("aucun chapitre n'a deux Déclics");
     const order = { easy: 0, medium: 1, hard: 2 } as const;
     const levels = themeDeck(chapter.id, source).map((c) => order[c.level]);
-    expect(levels).toEqual([...levels].sort((a, b) => a - b));
+    expect(levels[0]).toBe(Math.min(...levels));
   });
 
   it("gives nothing for a chapter that has no card", () => {

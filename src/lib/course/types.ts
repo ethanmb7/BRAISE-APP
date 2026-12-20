@@ -540,6 +540,10 @@ export type ReviewCardState = {
 
 export type MisconceptionCount = { count: number; lastAt: number };
 
+/** Une carte à réviser avec d'où elle vient. Une série de révision pouvait autrefois se décrire
+ *  par un seul deck ; depuis qu'un chapitre se révise mélangé, chaque carte porte son origine. */
+export type ReviewItem = { def: DeclicDef; deck: ReviewDeckDef; card: ReviewCardDef };
+
 export type CourseProgress = {
   version: 1;
   declics: Record<string, DeclicProgress>;

@@ -993,3 +993,9 @@
   color: var(--coral);
   font-size: 0.8rem;
 }
+
+/* La révision mélangée du chapitre : la même carte que les révisions par Déclic, en papier
+   soutenu, parce que c'est elle qu'on veut voir choisie en premier. */
+.course-item--melange {
+  background: color-mix(in srgb, var(--sun) 24%, var(--paper));
+}

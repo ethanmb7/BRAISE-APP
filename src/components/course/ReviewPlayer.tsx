@@ -7,25 +7,22 @@ import { sfx } from "@/lib/sound";
 import { courseProgressStore } from "@/lib/course/progressStore";
 import { answerReviewCard } from "@/lib/course/session";
 import { daysUntil, soonestDue } from "@/lib/course/review";
-import type { DeclicDef, ReviewAnswer, ReviewCardDef, ReviewDeckDef } from "@/lib/course/types";
+import type { ReviewAnswer, ReviewItem } from "@/lib/course/types";
 
 const CARD_SPRING = { type: "spring", stiffness: 420, damping: 26 } as const;
 
-/** Carré / Intox on a review deck's cards: Braise states a claim, the student says whether it holds.
+/** Carré / Intox on review cards: Braise states a claim, the student says whether it holds.
  *  Every answer is saved with its spaced-repetition schedule (lib/course/session.ts); points are
  *  not granted yet — the economy decides that later, from the reward each answer reports. Used for
- *  the whole deck and, with two cards, for the quick situations after a validation. */
+ *  a whole deck, for a chapter's mixed review, and with two cards for the quick situations after a
+ *  validation. */
 export function ReviewPlayer({
-  def,
-  deck,
-  cards,
+  items,
   heading,
   soundOn,
   onDone,
 }: {
-  def: DeclicDef;
-  deck: ReviewDeckDef;
-  cards: ReviewCardDef[];
+  items: ReviewItem[];
   heading: string;
   soundOn: boolean;
   onDone: (correct: number) => void;
@@ -35,8 +32,9 @@ export function ReviewPlayer({
   const [given, setGiven] = useState<ReviewAnswer | null>(null);
   const [hits, setHits] = useState(0);
 
-  const finished = index >= cards.length;
-  const card = cards[index];
+  const finished = index >= items.length;
+  const item = items[index];
+  const card = item?.card;
 
   const motionProps = reducedMotion
     ? {
@@ -52,8 +50,8 @@ export function ReviewPlayer({
       };
 
   const answer = (choice: ReviewAnswer) => {
-    if (given || !card) return;
-    const result = answerReviewCard(def, deck, card, choice, courseProgressStore);
+    if (given || !item) return;
+    const result = answerReviewCard(item.def, item.deck, item.card, choice, courseProgressStore);
     // Inside a course it is Braise's review, not a verdict: a miss gets the soft "hm".
     sfx[result.correct ? "correct" : "soft"](soundOn);
     setGiven(choice);
@@ -67,14 +65,19 @@ export function ReviewPlayer({
   };
 
   if (finished) {
-    const soonest = soonestDue(deck, courseProgressStore.get().reviewCards);
+    // La prochaine échéance de la série, pas celle d'un seul deck : un mélange en traverse
+    // plusieurs, et annoncer la date d'un seul serait faux pour toutes les autres cartes.
+    const etats = courseProgressStore.get().reviewCards;
+    const decks = [...new Map(items.map((i) => [i.deck.id, i.deck])).values()];
+    const dates = decks.map((d) => soonestDue(d, etats)).filter((t): t is number => t !== null);
+    const soonest = dates.length > 0 ? Math.min(...dates) : null;
     const days = soonest === null ? null : daysUntil(soonest, Date.now());
     return (
       <div className="declic-stage declic-stage--declic">
         <motion.div className="declic-step" {...motionProps}>
           <DeclicAsk mood="proud" scene="reveal" bubbleClassName="course-bubble">
             <MathText
-              text={`🔥 ${hits} sur ${cards.length}.\n${
+              text={`🔥 ${hits} sur ${items.length}.\n${
                 days === null || days === 0
                   ? "Ces cartes reviendront très vite."
                   : `On te les remontre dans ${days} jour${days > 1 ? "s" : ""}, pour voir ce qui est resté.`
@@ -103,18 +106,18 @@ export function ReviewPlayer({
           <b>Carré ou Intox</b>
         </div>
         <span className="declic-hud-count">
-          {index + 1}/{cards.length}
+          {index + 1}/{items.length}
         </span>
         <div
           className="declic-hud-track"
           role="progressbar"
           aria-label="Progression de la révision"
           aria-valuemin={1}
-          aria-valuemax={cards.length}
+          aria-valuemax={items.length}
           aria-valuenow={index + 1}
         >
           <motion.span
-            animate={{ width: `${((index + (given ? 1 : 0.5)) / cards.length) * 100}%` }}
+            animate={{ width: `${((index + (given ? 1 : 0.5)) / items.length) * 100}%` }}
             transition={{ duration: reducedMotion ? 0 : 0.3 }}
           />
         </div>
@@ -161,7 +164,7 @@ export function ReviewPlayer({
                 <MathText text={correct ? card.feedback.correct : card.feedback.incorrect} />
               </p>
               <button type="button" className="declic-cta" onClick={next}>
-                {index + 1 < cards.length ? "Carte suivante" : "Voir le bilan"}{" "}
+                {index + 1 < items.length ? "Carte suivante" : "Voir le bilan"}{" "}
                 <ArrowRight size={18} />
               </button>
             </>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Shuffle } from "lucide-react";
 import { useApp } from "@/store";
 import { sfx } from "@/lib/sound";
 import { TopBar } from "@/components/TopBar";
@@ -12,15 +12,18 @@ import { displayStatus } from "@/lib/course/engine";
 import { courseSlides } from "@/lib/course/slides";
 import { daysUntil, dueCards, soonestDue } from "@/lib/course/review";
 import { declicsOfChapter, getDeck } from "@/lib/course/registry";
+import { MELANGE_SIZE, duesDuChapitre, melangeDuChapitre } from "@/lib/course/melange";
 import { DraftBanner } from "@/components/course/DraftBanner";
 import { coverageReport } from "@/lib/course/validate";
 import { useCourseProgress } from "@/lib/course/useCourseProgress";
-import type { ChapterDef } from "@/lib/course/types";
+import { useScrollMemory } from "@/lib/world/useScroll";
+import type { ChapterDef, ReviewItem } from "@/lib/course/types";
 
 type Active =
   | { kind: "declic"; id: string }
   | { kind: "cours"; id: string }
   | { kind: "deck"; id: string }
+  | { kind: "melange"; items: ReviewItem[] }
   | null;
 
 const LEVEL_LABEL: Record<ChapterDef["level"], string> = {
@@ -57,6 +60,11 @@ export function ChapterView({ chapter }: { chapter: ChapterDef }) {
     // Une seule fois, à l'arrivée : c'est l'intention du passage, pas un état à suivre.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Ouvrir un Déclic ou une révision depuis le bas de la liste ouvrait l'écran déjà déroulé : la
+  // barre de progression naissait sous la barre de titre, qui est collante, et la première carte
+  // arrivait au milieu. Chaque sous-écran s'ouvre donc en haut ; revenir rend à la liste la
+  // position qu'on y avait laissée, ce qui est l'inverse exact du même réglage.
+  useScrollMemory(active ? null : `chapitre:${chapter.id}`);
   const now = Date.now();
 
   if (active?.kind === "declic") {
@@ -106,9 +114,7 @@ export function ChapterView({ chapter }: { chapter: ChapterDef }) {
           <TopBar title={deck.title} onBack={() => setActive(null)} />
           <div className="view is-active">
             <ReviewPlayer
-              def={def}
-              deck={deck}
-              cards={deck.cards}
+              items={deck.cards.map((card) => ({ def, deck, card }))}
               heading="Révision"
               soundOn={state.soundOn}
               onDone={() => setActive(null)}
@@ -119,6 +125,26 @@ export function ChapterView({ chapter }: { chapter: ChapterDef }) {
     }
   }
 
+  // La série est tirée au moment où on la lance, et gardée telle quelle. La recalculer à chaque
+  // rendu serait un piège : répondre à une carte la retire des cartes dues, donc la liste se
+  // décale sous l'index, et l'élève voit la carte suivante avec le retour de la précédente.
+  if (active?.kind === "melange" && active.items.length > 0) {
+    return (
+      <div>
+        <TopBar title={`${chapter.title} — mélange`} onBack={() => setActive(null)} />
+        <div className="view is-active">
+          <ReviewPlayer
+            items={active.items}
+            heading="Tout le chapitre"
+            soundOn={state.soundOn}
+            onDone={() => setActive(null)}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const dues = duesDuChapitre(chapter, declics, getDeck, progress.reviewCards, now);
   const report = coverageReport(chapter, declics);
 
   return (
@@ -202,6 +228,45 @@ export function ChapterView({ chapter }: { chapter: ChapterDef }) {
             );
           })}
         </section>
+
+        {/* Le mélange passe avant les révisions Déclic par Déclic : c'est celui-là qu'on veut
+            voir choisi. Il n'apparaît qu'avec au moins deux Déclics et des cartes qui attendent —
+            un mélange d'une seule notion n'est pas un mélange, et un chapitre à jour n'a rien à
+            proposer. */}
+        {declics.length > 1 && dues > 1 && (
+          <section className="course-item course-item--deck course-item--melange">
+            <span className="course-item-num" aria-hidden="true">
+              <Shuffle size={20} />
+            </span>
+            <div className="course-item-body">
+              <div className="course-item-top">
+                <span className="course-item-kicker">Révision · tout le chapitre</span>
+              </div>
+              <h2>Tout mélangé</h2>
+              {/* Le compte annoncé est celui de la série, pas celui du chapitre : dire « 58 à
+                  revoir » devant une série de douze est faux, et c'est le genre de petit mensonge
+                  qui apprend à ne plus lire les chiffres de l'application. */}
+              <p className="course-item-meta">
+                {Math.min(dues, MELANGE_SIZE)} cartes
+                {dues > MELANGE_SIZE ? ` sur les ${dues} qui attendent` : ""}, tirées de tous les
+                Déclics — jamais deux fois la même notion de suite.
+              </p>
+              <button
+                type="button"
+                className="declic-cta course-item-cta"
+                onClick={() => {
+                  sfx.tap(state.soundOn);
+                  setActive({
+                    kind: "melange",
+                    items: melangeDuChapitre(chapter, declics, getDeck, progress.reviewCards, now),
+                  });
+                }}
+              >
+                Mélanger <ArrowRight size={18} />
+              </button>
+            </div>
+          </section>
+        )}
 
         {declics.map((def) => {
           const deck = getDeck(def.deckId);

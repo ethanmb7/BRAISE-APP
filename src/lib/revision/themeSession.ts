@@ -7,6 +7,8 @@
 // tested without a screen.
 import { FLASHCARDS } from "@/data";
 import { courseCardToFlashcard, type CourseSource } from "@/lib/revision/courseCards";
+import { entrelacer } from "@/lib/revision/entrelacer";
+import { notionOf } from "@/lib/revision/notion";
 import type { Flashcard } from "@/types";
 
 /** A short series: the chapter's cards, never a whole library. */
@@ -38,7 +40,13 @@ const LEVEL_ORDER = { easy: 0, medium: 1, hard: 2 } as const;
 
 /** The cards of one chapter, from both content systems. Random inside each level, easy ones first: a
  *  series that starts with what the student can find again is the one they carry on with (the first card
- *  is never the hardest one). */
+ *  is never the hardest one).
+ *
+ *  Le niveau choisit QUI entre dans la série ; l'entrelacement choisit DANS QUEL ORDRE elles
+ *  passent. Les deux ne disent pas la même chose : trier du facile au dur mettait côte à côte les
+ *  cartes d'un même Déclic, et deux cartes de suite sur la même notion ne demandent plus à l'élève
+ *  de reconnaître de quoi on parle — il le sait, c'était la précédente. Le niveau reste ce qui
+ *  départage, donc la série n'ouvre toujours pas sur sa carte la plus dure. */
 export function themeDeck(
   chapterId: string,
   source: CourseSource,
@@ -65,5 +73,6 @@ export function themeDeck(
     [all[i], all[j]] = [all[j], all[i]];
   }
   // A stable sort keeps the shuffle inside each level.
-  return all.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]).slice(0, size);
+  const choisies = all.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]).slice(0, size);
+  return entrelacer(choisies, notionOf, (c) => LEVEL_ORDER[c.level]);
 }

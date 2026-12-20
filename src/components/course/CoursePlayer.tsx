@@ -185,9 +185,7 @@ export function CoursePlayer({
   if (run.phase === "followup" && assessment) {
     return (
       <ReviewPlayer
-        def={def}
-        deck={deck}
-        cards={followUpCards(def, deck, assessment)}
+        items={followUpCards(def, deck, assessment).map((card) => ({ def, deck, card }))}
         heading="Deux situations rapides"
         soundOn={soundOn}
         onDone={() => setRun(endFollowUp(def, run, courseProgressStore))}
