@@ -321,4 +321,3 @@ de toi ou d'un enseignant. Je signale seulement ce qui me paraît faux ou ambigu
 Variante si l'IA sait produire du JSON : lui donner `src/lib/course/types.ts` et le Déclic
 d'exemple, et lui demander directement les fichiers JSON. `npm run course:check` dit tout de suite
 ce qui ne respecte pas le standard.
-
