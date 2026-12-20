@@ -217,6 +217,91 @@ window.__audit = () => {
   if (document.documentElement.scrollWidth > window.innerWidth + 1) {
     out.push({ kind: "débordement horizontal", line: String(document.documentElement.scrollWidth) + " px" });
   }
+
+  // Du contenu recouvert par un décor.
+  //
+  // Un ::before absolu se peint APRÈS les enfants non positionnés de son élément. Un décor avec un
+  // fond opaque recouvre donc en silence tout frère resté statique : l'élément est dans le DOM, il
+  // a une taille, les tests le trouvent, il répond même au clic quand le décor est en
+  // pointer-events: none — et personne ne le voit. C'est ainsi que l'info-bulle du premier Déclic
+  // est passée sous le bandeau orange sans qu'aucun contrôle ne bronche.
+  //
+  // On ne regarde que les décors qui peignent quelque chose : un ::before absolu sans fond ni image
+  // ne cache rien, et les compter rendrait le relevé illisible — presque toute carte en a un.
+  const decors = [];
+  for (const el of document.querySelectorAll(".declic-stage, .declic-stage *")) {
+    for (const quoi of ["::before", "::after"]) {
+      const cs = getComputedStyle(el, quoi);
+      if (cs.content === "none" || cs.content === "normal") continue;
+      if (cs.position !== "absolute" && cs.position !== "fixed") continue;
+      const peint =
+        (cs.backgroundColor &&
+          cs.backgroundColor !== "transparent" &&
+          cs.backgroundColor !== "rgba(0, 0, 0, 0)") ||
+        (cs.backgroundImage && cs.backgroundImage !== "none");
+      if (!peint) continue;
+      if (Number(cs.opacity) < 0.5) continue;
+      decors.push({ el, quoi });
+    }
+  }
+
+  if (decors.length > 0) {
+    // Le relevé : on retire le clic à l'hôte et on le donne à son seul décor. Alors
+    // elementFromPoint ne rend l'hôte que si c'est son décor qui occupe le point — sa propre
+    // boîte, elle, ne répond plus. Sans cette inversion, le moindre creux de rembourrage d'une
+    // bulle comptait pour un recouvrement.
+    const regles = [];
+    for (let i = 0; i < decors.length; i++) {
+      decors[i].el.setAttribute("data-audit-decor", String(i));
+      const sel = '[data-audit-decor="' + i + '"]';
+      // La boîte de l'hôte ne répond plus, son décor et ses descendants répondent. Sans la
+      // deuxième règle, pointer-events s'hérite : tout le contenu de la scène devenait sourd, et
+      // le décor gagnait partout — y compris là où le HUD, lui, se peint bien par-dessus.
+      regles.push(sel + " { pointer-events: none !important }");
+      regles.push(sel + " * { pointer-events: auto !important }");
+      regles.push(sel + decors[i].quoi + " { pointer-events: auto !important }");
+    }
+    const franchise = document.createElement("style");
+    franchise.textContent = regles.join(" ");
+    document.head.appendChild(franchise);
+    const hotes = new Set(decors.map((d) => d.el));
+    try {
+      for (const el of document.querySelectorAll(".declic-stage *")) {
+        if (hotes.has(el)) continue;
+        const propre = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        if (!propre && el.tagName !== "BUTTON" && el.tagName !== "A") continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 8 || r.height < 8) continue;
+        if (r.bottom <= 0 || r.top >= window.innerHeight) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || Number(cs.opacity) < 0.05) continue;
+        // Plusieurs points : un décor peut n'en couvrir qu'une partie, et c'est déjà un défaut —
+        // la première ligne d'une info-bulle disparue vaut l'info-bulle entière.
+        let par = null;
+        for (const fx of [0.15, 0.5, 0.85]) {
+          for (const fy of [0.15, 0.5, 0.85]) {
+            const x = Math.min(window.innerWidth - 1, Math.max(0, r.left + r.width * fx));
+            const y = Math.min(window.innerHeight - 1, Math.max(0, r.top + r.height * fy));
+            const hit = document.elementFromPoint(x, y);
+            if (hit && hotes.has(hit) && hit !== el && !el.contains(hit)) par = hit;
+            if (par) break;
+          }
+          if (par) break;
+        }
+        if (par) {
+          out.push({
+            kind: "recouvert par un décor",
+            line: el.textContent.trim().slice(0, 40),
+            par: (par.className || par.tagName || "?").toString().trim().slice(0, 40),
+          });
+        }
+      }
+    } finally {
+      franchise.remove();
+      for (const d of decors) d.el.removeAttribute("data-audit-decor");
+    }
+  }
+
   return out;
 };
 true
@@ -354,13 +439,31 @@ try {
   })()`);
   if (!opened) throw new Error(`Déclic ${num} introuvable dans la page du chapitre`);
   await waitFor(`document.querySelector(".declic-stage")`, "la première carte du Déclic");
-  // Le bandeau d'astuce recouvre la carte au premier lancement.
+
+  // Le tout premier écran, avec son info-bulle d'accueil. Il était sauté : l'outil congédiait
+  // l'astuce avant de mesurer quoi que ce soit, au motif qu'elle « recouvre la carte ». Or elle ne
+  // recouvre rien — c'est l'écran qui change de forme, et c'est l'écran que tout élève voit en
+  // premier. Le sauter, c'est ne jamais mesurer la seule version de cette carte que personne ne
+  // reverra. C'est ainsi que l'astuce a pu passer sous le bandeau de la scène sans que rien ne le
+  // dise. On le mesure donc, puis on congédie et la suite ne change pas d'un pixel.
+  await sleep(1200);
+  await ev(AUDIT);
+  {
+    const premiers = await ev("__audit()");
+    for (const p of premiers)
+      findings.push({ carte: declic.cards[0]?.id ?? "?", ecran: "00-premier-lancement", ...p });
+    sheet.push({
+      file: await shot("00-premier-lancement"),
+      name: "00-premier-lancement",
+      card: declic.cards[0]?.id ?? "?",
+      problems: premiers.length,
+    });
+  }
   await ev(`(() => {
     const b = [...document.querySelectorAll("button")].find((e) => e.textContent.trim() === "OK");
     if (b) b.click();
   })()`);
-  await sleep(1200);
-  await ev(AUDIT);
+  await sleep(600);
 
   const total = declic.cards.length;
   let guard = 0;
@@ -536,7 +639,9 @@ if (findings.length === 0) {
 } else {
   report.push(`## ${findings.length} problème(s)`, "");
   for (const f of findings) {
-    report.push(`- **${f.kind}** — ${f.carte} (${f.ecran}) : ${f.line}`);
+    report.push(
+      `- **${f.kind}** — ${f.carte} (${f.ecran}) : ${f.line}${f.par ? ` — par ${f.par}` : ""}`,
+    );
   }
 }
 writeFileSync(join(OUT, "rapport.md"), report.join("\n") + "\n");
@@ -546,7 +651,8 @@ if (findings.length === 0) {
   console.log("Mise en page : rien à signaler.");
 } else {
   console.log(`\n${findings.length} problème(s) de mise en page :`);
-  for (const f of findings) console.log(`  ${f.kind} — ${f.carte} : ${f.line}`);
+  for (const f of findings)
+    console.log(`  ${f.kind} — ${f.carte} : ${f.line}${f.par ? ` — par ${f.par}` : ""}`);
   process.exitCode = 1;
 }
 console.log(`Rapport : ${OUT}/rapport.md`);

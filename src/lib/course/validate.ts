@@ -34,6 +34,8 @@ const MIN_FEEDBACK_CHARS = 24;
 // A picture is drawn in a few centimetres of a phone: past these it is unreadable, not just busy.
 const MAX_LINE_TICKS = 60;
 const MAX_GROUP_ITEMS = 40;
+/** Au-delà, les carreaux d'un repère sont plus fins que le trait qui les dessine. */
+const MAX_PLANE_TICKS = 24;
 const BEATS: readonly string[] = ["show", "together", "you", "trap"];
 const VISUAL_TIMINGS: readonly string[] = ["before", "after-answer"];
 
@@ -359,6 +361,13 @@ function versionsOf(card: MultiStepCard): { id: string; steps: Step[] }[] {
   ];
 }
 
+/** Tout ce qui cloche dans une figure, sans le reste d'un chapitre autour. Vide = valide. */
+export function visualProblems(v: Visual): string[] {
+  const out: string[] = [];
+  checkVisual(v, "figure", (_where, msg) => out.push(msg));
+  return out;
+}
+
 function checkVisual(
   v: Visual | undefined,
   where: string,
@@ -422,6 +431,59 @@ function checkVisual(
       const among = v.shareAmong ?? 0;
       if (!(Number.isInteger(among) && among >= 1 && among <= v.total))
         err(where, "groupes : shareAmong doit être un entier entre 1 et le total");
+    }
+  } else if (v.kind === "plane") {
+    const xStep = v.xStep ?? 1;
+    const yStep = v.yStep ?? 1;
+    if (!(v.xMin < v.xMax) || !(v.yMin < v.yMax)) {
+      err(where, "repère : xMin < xMax et yMin < yMax");
+    } else if (!(xStep > 0) || !(yStep > 0)) {
+      err(where, "repère : les pas doivent être positifs");
+    } else {
+      if (
+        (v.xMax - v.xMin) / xStep > MAX_PLANE_TICKS ||
+        (v.yMax - v.yMin) / yStep > MAX_PLANE_TICKS
+      )
+        err(
+          where,
+          `repère : plus de ${MAX_PLANE_TICKS} carreaux sur un axe, illisible sur un téléphone`,
+        );
+      // Un point hors du cadre n'est pas dessiné : la carte parlerait de ce que l'élève ne voit
+      // pas. Une droite fait exception — elle est définie par deux points qui peuvent très bien
+      // être hors du cadre, puisqu'on ne trace que ce qui le traverse.
+      const dedans = (x: number, y: number) =>
+        x >= v.xMin && x <= v.xMax && y >= v.yMin && y <= v.yMax;
+      if ((v.points ?? []).some((p) => !dedans(p.x, p.y)))
+        err(where, "repère : un point est hors du cadre");
+      for (const seg of v.segments ?? []) {
+        if (seg.from.x === seg.to.x && seg.from.y === seg.to.y)
+          err(where, "repère : un trait a ses deux bouts au même endroit");
+        else if (
+          seg.kind !== "line" &&
+          (!dedans(seg.from.x, seg.from.y) || !dedans(seg.to.x, seg.to.y))
+        )
+          err(where, "repère : un segment ou un vecteur sort du cadre");
+      }
+      for (const c of v.curves ?? []) {
+        if (c.points.length < 2) err(where, "repère : une courbe demande au moins deux points");
+        else if (c.points.some((p) => !dedans(p.x, p.y)))
+          err(where, "repère : une courbe sort du cadre");
+        else {
+          // Une abscisse donnée deux fois n'est pas une courbe de fonction : le tracé reviendrait
+          // sur lui-même, et c'est toujours une faute de saisie plutôt qu'une intention.
+          const abscisses = c.points.map((p) => p.x);
+          if (new Set(abscisses).size !== abscisses.length)
+            err(where, "repère : une courbe repasse par la même abscisse");
+        }
+      }
+      const band = v.xBand;
+      if (band) {
+        if (!(band.from < band.to)) err(where, "repère : la bande doit aller de gauche à droite");
+        else if (band.from < v.xMin || band.to > v.xMax)
+          err(where, "repère : la bande sort du cadre");
+        if (!(v.yMin <= 0 && v.yMax >= 0))
+          err(where, "repère : une bande se pose sur l'axe des abscisses, qui doit être visible");
+      }
     }
   }
 }

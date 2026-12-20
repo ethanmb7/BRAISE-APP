@@ -252,7 +252,7 @@ Une image se décrit en données, jamais en dessin, et porte toujours sa phrase 
 | `number-line`               | droite graduée, multiples, bornes, sauts | ✅ — sert aussi aux intervalles (`REE`) |
 | `groups`                    | partages, lots, restes, parité           | ✅                                      |
 | `nested-boxes`              | ensembles emboîtés (ℕ ⊂ ℤ)               | ✅                                      |
-| **repère**                  | points, vecteurs, droites, courbes       | ❌                                      |
+| `plane` (repère)            | points, vecteurs, droites, courbes       | ✅ — `scales: "equal"` ou `"fit"`       |
 | **tableau**                 | variations, signes, effectifs            | ❌                                      |
 | **diagrammes statistiques** | histogramme, boîte à moustaches, nuage   | ❌                                      |
 | **barre de proportion**     | pourcentages, évolutions                 | ❌                                      |

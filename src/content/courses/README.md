@@ -113,8 +113,14 @@ ne donne aucun point.
   `practice`). Seul un essai `evidence` (variante jamais vue) change `understandingStatus` ; un essai
   `practice` n'en change aucun.
 - **Images** (`visual`) : sur une carte, une étape ou un choix. Types : `nested-boxes`,
-  `number-line`, `groups`, dessinés depuis leurs paramètres. Le validateur exige un `ariaLabel` et
-  refuse ce qui ne se dessine pas (min ≥ max, plus de 60 graduations, point hors de la droite…).
+  `number-line`, `groups`, `plane`, dessinés depuis leurs paramètres. Le validateur exige un
+  `ariaLabel` et refuse ce qui ne se dessine pas (min ≥ max, plus de 60 graduations, point hors de
+  la droite…). Le repère (`plane`) prend des points, des traits droits (`segment`, `vector`,
+  `line`), des courbes données par les points qu'elles traversent, et une bande sur l'axe des
+  abscisses ; `read: "both"` sur un point trace les pointillés de lecture vers les deux axes.
+  Aucune formule : une courbe arrive par ses points, pour qu'un humain puisse la relire.
+  En développement, Réglages › **Les figures du moteur** montre une figure de chaque sorte à la
+  taille réelle.
 
 ## Ajouter un nouveau type de carte
 

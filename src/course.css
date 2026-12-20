@@ -852,3 +852,144 @@
 .declic-draft b {
   letter-spacing: 0.08em;
 }
+
+/* ===== Le repère du plan =====
+   Même langage que la droite graduée : papier, trait noir épais, les accents du reste de
+   l'application. Le quadrillage est pâle parce qu'on compte dessus sans jamais le lire ; ce que la
+   carte pose dessus, lui, est au plein contraste. */
+.course-plane {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  overflow: visible;
+}
+.course-plane-paper {
+  fill: var(--paper);
+}
+.course-plane-grid {
+  stroke: var(--neo-ink);
+  stroke-width: 1;
+  opacity: 0.17;
+}
+.course-plane-frame {
+  fill: none;
+  stroke: var(--neo-ink);
+  stroke-width: 2.5;
+}
+.course-plane-axis {
+  stroke: var(--neo-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.course-plane-head {
+  fill: var(--neo-ink);
+}
+.course-plane-axis-name,
+.course-plane-label {
+  fill: var(--ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  /* Un trait du repère peut passer juste derrière une étiquette : le liseré papier la détache
+     sans boîte, qui elle masquerait la figure. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.course-plane-tick-label {
+  fill: var(--ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.72;
+  /* La dernière graduation tombe pile sur le cadre : le liseré papier la détache du trait. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.course-plane-band {
+  fill: color-mix(in srgb, var(--sun) 72%, var(--paper));
+  stroke: var(--neo-ink);
+  stroke-width: 2;
+}
+.course-plane-band-label {
+  fill: var(--ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.course-plane-curve {
+  fill: none;
+  stroke: var(--neo-orange);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.course-plane-segment {
+  stroke: var(--neo-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.course-plane-segment.is-dashed {
+  stroke-dasharray: 7 5;
+}
+.course-plane-read {
+  stroke: var(--neo-orange);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+.course-plane-point {
+  fill: var(--coral);
+  stroke: var(--neo-ink);
+  stroke-width: 2.5;
+}
+/* Le point qu'on montre pour ne pas le confondre avec le bon : présent, pas vedette. */
+.course-plane-point.is-muted {
+  fill: var(--paper);
+}
+
+/* La planche des figures, en développement seulement (voir FigureGallery). */
+.figure-gallery {
+  display: grid;
+  gap: 18px;
+}
+.figure-gallery-item {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 12px 10px 14px;
+  border: 2px solid var(--neo-ink);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.figure-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+}
+.figure-gallery-head b {
+  font-size: 0.92rem;
+}
+.figure-gallery-head span {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+.figure-gallery-errors {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--coral);
+  font-size: 0.8rem;
+}

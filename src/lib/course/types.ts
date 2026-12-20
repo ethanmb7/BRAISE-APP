@@ -104,7 +104,7 @@ export type ChapterDef = {
  *  added; every kind is drawn from the parameters below, so the next chapter's picture is data, not
  *  a new component. A picture cannot be read from its shape, so each one carries the sentence a
  *  screen reader says in its place. */
-export type Visual = NestedBoxesVisual | NumberLineVisual | GroupsVisual;
+export type Visual = NestedBoxesVisual | NumberLineVisual | GroupsVisual | PlaneVisual;
 
 /** What every picture carries. */
 type VisualBase = {
@@ -153,6 +153,66 @@ export type NumberLineVisual = VisualBase & {
   /** Draw a jump between each pair of consecutive marks, labelled with its length: what "multiples
    *  of 4" looks like as steps of 4. Needs at least two marks. */
   jumps?: boolean;
+};
+
+/** Un repère du plan.
+ *
+ *  C'est la figure que quatre chapitres du programme réclament et qu'aucune des trois autres ne
+ *  sait faire : lire une fonction sur sa courbe, suivre ses variations, poser un vecteur, tracer
+ *  une droite. Elle est volontairement étroite — ni grapheur, ni géométrie dynamique. Elle dessine
+ *  ce qu'un élève doit lire sur une figure de cours, et rien de plus : des points, des traits
+ *  droits, une courbe donnée par les points qu'elle traverse, et de quoi montrer une lecture.
+ *
+ *  La courbe est donnée par ses points, jamais par une formule : une formule obligerait le moteur
+ *  à évaluer des maths, et c'est exactement ce qu'on refuse ailleurs — une figure doit être
+ *  relisible par un humain avant d'être affichée. */
+export type PlaneVisual = VisualBase & {
+  kind: "plane";
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  /** Écart entre deux graduations ; 1 par défaut. */
+  xStep?: number;
+  yStep?: number;
+  /** "equal" (par défaut) : un carreau est un carré, donc un vecteur garde sa direction et un
+   *  angle droit en est un. "fit" : chaque axe s'étire pour remplir le cadre, ce qu'on veut d'une
+   *  courbe dont les ordonnées n'ont pas la même unité que les abscisses. */
+  scales?: "equal" | "fit";
+  points?: PlanePoint[];
+  /** Les traits droits : un segment, un vecteur (avec sa flèche) ou une droite entière. */
+  segments?: PlaneSegment[];
+  curves?: PlaneCurve[];
+  /** Une portion de l'axe des abscisses soulignée : l'intervalle sur lequel on dit quelque chose
+   *  (« croissante sur [−1, 2] »). */
+  xBand?: { from: number; to: number; label?: string };
+};
+
+/** `read` trace les pointillés du point vers un axe, ou vers les deux : c'est le geste même de
+ *  « lire f(2) sur la courbe ». */
+export type PlanePoint = {
+  x: number;
+  y: number;
+  label?: string;
+  read?: "x" | "y" | "both";
+  /** Un point à ne pas confondre avec les autres : l'erreur montrée de face. */
+  muted?: boolean;
+};
+
+/** `kind` : "segment" s'arrête aux deux bouts, "vector" ajoute une flèche au bout, "line" prolonge
+ *  des deux côtés jusqu'aux bords du repère. */
+export type PlaneSegment = {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  kind?: "segment" | "vector" | "line";
+  label?: string;
+  dashed?: boolean;
+};
+
+/** Une courbe, donnée par les points qu'elle traverse, dans l'ordre des abscisses. */
+export type PlaneCurve = {
+  points: { x: number; y: number }[];
+  label?: string;
 };
 
 /** `total` items, either cut into groups of `groupSize` (the complete groups, then what is left
